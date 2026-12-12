@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+
+  /* Core Obsidian, Charcoal & Parchment Palette */
+  --color-obsidian: #0A0908;
+  --color-charcoal: #141210;
+  --color-charcoal-elevated: #1C1916;
+  --color-charcoal-border: #2C2620;
+  --color-parchment: #F1EADF;
+  --color-parchment-deep: #E5DAC8;
+  --color-parchment-border: #CFC2AD;
+
+  /* Ink */
+  --color-ivory: #F4EFE6;
+  --color-ivory-muted: #B8AE9E;
+  --color-ink-dark: #181410;
+  --color-ink-muted: #584E43;
+
+  /* Curated Metallic & Museum Accents */
+  --color-gold: #C69C4E;
+  --color-gold-bright: #DDB66A;
+  --color-bronze: #9C6B3B;
+  --color-crimson: #8C2D2D;
+  --color-terracotta: #A24A2E;
+}
+
+:root {
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-editorial: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Mobile-native & base platform layer */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background-color: #0A0908;
+  color: #F4EFE6;
+}
+
+body {
+  background-color: #0A0908;
+  color: #F4EFE6;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent iOS zoom on form controls */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* Immediate touch response & prevent long-press selection on controls */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Subtle archival stone grain overlay (very low opacity, museum monograph texture) */
+.surface-grain {
+  position: relative;
+}
+
+.surface-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(244, 239, 230, 0.45) 0.5px, transparent 0.5px);
+  background-size: 18px 18px;
+}
+
+.parchment-grain {
+  position: relative;
+  background-color: #F1EADF;
+  color: #181410;
+}
+
+.parchment-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(24, 20, 16, 0.55) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+/* Editorial typography utilities */
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Tactile button press physics (emil-design-eng) */
+.btn-tactile {
+  transition:
+    transform 150ms var(--ease-out-expo),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.975);
+}
+
+/* Capability-gated hover interactions (no sticky hover on touch devices!) */
+@media (hover: hover) and (pointer: fine) {
+  .card-lift {
+    transition:
+      transform 220ms var(--ease-out-expo),
+      border-color 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .media-zoom {
+    transition: transform 420ms var(--ease-out-expo);
+  }
+
+  .group:hover .media-zoom {
+    transform: scale(1.03);
+  }
+}
+
+/* Reveal ceremony transitions */
+@keyframes revealPlate {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-reveal-plate {
+  animation: revealPlate 620ms var(--ease-out-expo) both;
+}
+
+@keyframes subtlePulseLine {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-ceremony-line {
+  animation: subtlePulseLine 2.4s ease-in-out infinite;
+}
+
+/* Focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #C69C4E;
+  outline-offset: 3px;
+}
+
+/* Safe-area padding helpers */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-reveal-plate,
+  .animate-ceremony-line {
+    animation: none !important;
+  }
+
+  .btn-tactile,
+  .card-lift,
+  .media-zoom {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
