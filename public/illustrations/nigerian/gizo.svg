@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="gizo">
+  <defs>
+    <pattern id="grain-gizo" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.7" fill="#1B1815" fill-opacity="0.12"/>
+      <circle cx="7" cy="7" r="0.7" fill="#9B3522" fill-opacity="0.11"/>
+    </pattern>
+    <clipPath id="inner-gizo"><rect x="20" y="20" width="360" height="460" rx="2"/></clipPath>
+  </defs>
+  <rect width="400" height="500" fill="#F5EFE3"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1B1815" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1B1815" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-gizo)">
+    
+    <rect x="20" y="44" width="360" height="412" fill="url(#grain-gizo)"/>
+    <!-- Moonlit Tatsuniya Crescent at top right -->
+    <g transform="translate(316,96)">
+      <path d="M10 -24 A24 24 0 1 0 10 24 A18 18 0 1 1 10 -24 Z" fill="#BD8431" stroke="#1B1815" stroke-width="1.4"/>
+    </g>
+
+    <line x1="200" y1="224" x2="364.0" y2="224.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="342.0" y2="306.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="282.0" y2="366.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="200.0" y2="388.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="118.0" y2="366.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="58.0" y2="306.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="36.0" y2="224.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="58.0" y2="142.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="118.0" y2="82.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="200.0" y2="60.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="282.0" y2="82.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><line x1="200" y1="224" x2="342.0" y2="142.0" stroke="#203A5A" stroke-width="0.95" stroke-opacity="0.5"/><polygon points="236.0,224.0 231.2,242.0 218.0,255.2 200.0,260.0 182.0,255.2 168.8,242.0 164.0,224.0 168.8,206.0 182.0,192.8 200.0,188.0 218.0,192.8 231.2,206.0" fill="none" stroke="#203A5A" stroke-width="1" stroke-opacity="0.62"/><polygon points="268.0,224.0 258.9,258.0 234.0,282.9 200.0,292.0 166.0,282.9 141.1,258.0 132.0,224.0 141.1,190.0 166.0,165.1 200.0,156.0 234.0,165.1 258.9,190.0" fill="none" stroke="#BD8431" stroke-width="1" stroke-opacity="0.62"/><polygon points="302.0,224.0 288.3,275.0 251.0,312.3 200.0,326.0 149.0,312.3 111.7,275.0 98.0,224.0 111.7,173.0 149.0,135.7 200.0,122.0 251.0,135.7 288.3,173.0" fill="none" stroke="#203A5A" stroke-width="1" stroke-opacity="0.62"/><polygon points="336.0,224.0 317.8,292.0 268.0,341.8 200.0,360.0 132.0,341.8 82.2,292.0 64.0,224.0 82.2,156.0 132.0,106.2 200.0,88.0 268.0,106.2 317.8,156.0" fill="none" stroke="#BD8431" stroke-width="1" stroke-opacity="0.62"/><polygon points="364.0,224.0 342.0,306.0 282.0,366.0 200.0,388.0 118.0,366.0 58.0,306.0 36.0,224.0 58.0,142.0 118.0,82.0 200.0,60.0 282.0,82.0 342.0,142.0" fill="none" stroke="#203A5A" stroke-width="1.5" stroke-opacity="0.62"/>
+    <line x1="200" y1="44" x2="200" y2="150" stroke="#1B1815" stroke-width="1.6"/>
+
+    <!-- ARTISANAL WOODBLOCK GIZO SPIDER (Brass-inlaid fine-art silhouette, no cartoonish grin!) -->
+    <g transform="translate(200,224)">
+      <!-- Graceful slender tapered artisanal spider legs -->
+      <g fill="none" stroke="#1B1815" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-20 -26 L-76 -66 L-114 -34"/>
+        <path d="M-24 -8 L-94 -24 L-126 16"/>
+        <path d="M-22 10 L-88 28 L-112 72"/>
+        <path d="M-16 24 L-64 66 L-76 108"/>
+        <path d="M20 -26 L76 -66 L114 -34"/>
+        <path d="M24 -8 L94 -24 L126 16"/>
+        <path d="M22 10 L88 28 L112 72"/>
+        <path d="M16 24 L64 66 L76 108"/>
+      </g>
+      <g fill="#BD8431" stroke="#1B1815" stroke-width="1">
+        <circle cx="-76" cy="-66" r="3.4"/><circle cx="76" cy="-66" r="3.4"/>
+        <circle cx="-94" cy="-24" r="3.4"/><circle cx="94" cy="-24" r="3.4"/>
+        <circle cx="-88" cy="28" r="3.4"/><circle cx="88" cy="28" r="3.4"/>
+        <circle cx="-64" cy="66" r="3.4"/><circle cx="64" cy="66" r="3.4"/>
+      </g>
+
+      <!-- Sculpted Ornate Abdomen carrying Northern Dagi Medallion -->
+      <ellipse cx="0" cy="-24" rx="38" ry="44" fill="#1B1815"/>
+      <ellipse cx="0" cy="-24" rx="30" ry="36" fill="#9B3522" stroke="#F5EFE3" stroke-width="1.2"/>
+      <g transform="translate(0,-24)">
+    <path d="M0 -17 C14.45 -17 17 -14.45 17 0 C17 14.45 14.45 17 0 17 C-14.45 17 -17 14.45 -17 0 C-17 -14.45 -14.45 -17 0 -17 Z" fill="none" stroke="#F5EFE3" stroke-width="1.5"/>
+    <rect x="-10.54" y="-10.54" width="21.08" height="21.08" transform="rotate(45)" fill="none" stroke="#F5EFE3" stroke-width="1.5"/>
+    <circle cx="0" cy="-17" r="3.74" fill="none" stroke="#F5EFE3" stroke-width="1.275"/>
+    <circle cx="17" cy="0" r="3.74" fill="none" stroke="#F5EFE3" stroke-width="1.275"/>
+    <circle cx="0" cy="17" r="3.74" fill="none" stroke="#F5EFE3" stroke-width="1.275"/>
+    <circle cx="-17" cy="0" r="3.74" fill="none" stroke="#F5EFE3" stroke-width="1.275"/>
+    <circle cx="0" cy="0" r="2.72" fill="#F5EFE3"/>
+  </g>
+
+      <!-- Angular Sculpted Cephalothorax (pure refined woodblock jewelry — four gleaming golden ocelli dots, zero smiley face!) -->
+      <path d="M-18 22 C-18 10 18 10 18 22 L14 44 L0 52 L-14 44 Z" fill="#1B1815"/>
+      <path d="M-10 48 L-16 60 L-6 54 M10 48 L16 60 L6 54" fill="none" stroke="#1B1815" stroke-width="2" stroke-linecap="round"/>
+      <!-- Four subtle geometric gold spider eyes -->
+      <circle cx="-6" cy="36" r="2.2" fill="#BD8431"/><circle cx="6" cy="36" r="2.2" fill="#BD8431"/>
+      <circle cx="-11" cy="31" r="1.4" fill="#F5EFE3"/><circle cx="11" cy="31" r="1.4" fill="#F5EFE3"/>
+      <!-- Golden diamond inlay on thorax -->
+      <polygon points="0,18 6,25 0,32 -6,25" fill="#BD8431"/>
+    </g>
+
+    <!-- Carved Calabash of Stories (Kwarya) with woven threads -->
+    <g transform="translate(200,404)">
+      <path d="M-54 -12 Q0 -24 54 -12 C52 26 28 42 0 42 C-28 42 -52 26 -54 -12 Z" fill="#BD8431" stroke="#1B1815" stroke-width="1.8"/>
+      <path d="M-48 2 L-32 18 L-16 2 L0 18 L16 2 L32 18 L48 2" fill="none" stroke="#1B1815" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-12" rx="54" ry="8" fill="#F5EFE3" stroke="#1B1815" stroke-width="1.6"/>
+      <path d="M-20 -16 Q-30 -44 -14 -68 M0 -18 L0 -68 M20 -16 Q30 -44 14 -68" fill="none" stroke="#9B3522" stroke-width="1.3" stroke-dasharray="3 3"/>
+    </g>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#1B1815" fill-opacity="0.06"/><line x1="20" y1="20" x2="380" y2="20" stroke="#1B1815" stroke-width="0.9" stroke-opacity="0.55"/><line x1="20" y1="44" x2="380" y2="44" stroke="#1B1815" stroke-width="0.9" stroke-opacity="0.55"/><path d="M26 38 L26 31 L32 31 L36 25 L40 31 L46 31 L46 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="36" cy="35" r="1.8" fill="#9B3522"/><path d="M58 38 L58 31 L64 31 L68 25 L72 31 L78 31 L78 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="68" cy="35" r="1.8" fill="#9B3522"/><path d="M90 38 L90 31 L96 31 L100 25 L104 31 L110 31 L110 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="100" cy="35" r="1.8" fill="#9B3522"/><path d="M122 38 L122 31 L128 31 L132 25 L136 31 L142 31 L142 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="132" cy="35" r="1.8" fill="#9B3522"/><path d="M154 38 L154 31 L160 31 L164 25 L168 31 L174 31 L174 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="164" cy="35" r="1.8" fill="#9B3522"/><path d="M186 38 L186 31 L192 31 L196 25 L200 31 L206 31 L206 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="196" cy="35" r="1.8" fill="#9B3522"/><path d="M218 38 L218 31 L224 31 L228 25 L232 31 L238 31 L238 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="228" cy="35" r="1.8" fill="#9B3522"/><path d="M250 38 L250 31 L256 31 L260 25 L264 31 L270 31 L270 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="260" cy="35" r="1.8" fill="#9B3522"/><path d="M282 38 L282 31 L288 31 L292 25 L296 31 L302 31 L302 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="292" cy="35" r="1.8" fill="#9B3522"/><path d="M314 38 L314 31 L320 31 L324 25 L328 31 L334 31 L334 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="324" cy="35" r="1.8" fill="#9B3522"/><path d="M346 38 L346 31 L352 31 L356 25 L360 31 L366 31 L366 38" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="356" cy="35" r="1.8" fill="#9B3522"/>
+    <rect x="20" y="456" width="360" height="24" fill="#1B1815" fill-opacity="0.06"/><line x1="20" y1="456" x2="380" y2="456" stroke="#1B1815" stroke-width="0.9" stroke-opacity="0.55"/><line x1="20" y1="480" x2="380" y2="480" stroke="#1B1815" stroke-width="0.9" stroke-opacity="0.55"/><path d="M26 474 L26 467 L32 467 L36 461 L40 467 L46 467 L46 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="36" cy="471" r="1.8" fill="#9B3522"/><path d="M58 474 L58 467 L64 467 L68 461 L72 467 L78 467 L78 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="68" cy="471" r="1.8" fill="#9B3522"/><path d="M90 474 L90 467 L96 467 L100 461 L104 467 L110 467 L110 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="100" cy="471" r="1.8" fill="#9B3522"/><path d="M122 474 L122 467 L128 467 L132 461 L136 467 L142 467 L142 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="132" cy="471" r="1.8" fill="#9B3522"/><path d="M154 474 L154 467 L160 467 L164 461 L168 467 L174 467 L174 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="164" cy="471" r="1.8" fill="#9B3522"/><path d="M186 474 L186 467 L192 467 L196 461 L200 467 L206 467 L206 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="196" cy="471" r="1.8" fill="#9B3522"/><path d="M218 474 L218 467 L224 467 L228 461 L232 467 L238 467 L238 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="228" cy="471" r="1.8" fill="#9B3522"/><path d="M250 474 L250 467 L256 467 L260 461 L264 467 L270 467 L270 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="260" cy="471" r="1.8" fill="#9B3522"/><path d="M282 474 L282 467 L288 467 L292 461 L296 467 L302 467 L302 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="292" cy="471" r="1.8" fill="#9B3522"/><path d="M314 474 L314 467 L320 467 L324 461 L328 467 L334 467 L334 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="324" cy="471" r="1.8" fill="#9B3522"/><path d="M346 474 L346 467 L352 467 L356 461 L360 467 L366 467 L366 474" fill="none" stroke="#1B1815" stroke-width="1.15"/><circle cx="356" cy="471" r="1.8" fill="#9B3522"/>
+  </g>
+  <g stroke="#1B1815" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

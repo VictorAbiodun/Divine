@@ -4,6 +4,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "thoth",
     slug: "thoth",
+    imagePath: "/illustrations/world/thoth.svg",
     code: "THOTH",
     name: "Thoth",
     nativeName: "Djehuty (ḏḥwty)",
@@ -64,6 +65,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "ra",
     slug: "ra",
+    imagePath: "/illustrations/world/ra.svg",
     code: "RA",
     name: "Ra",
     nativeName: "Rꜥ (Re)",
@@ -124,6 +126,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "anubis",
     slug: "anubis",
+    imagePath: "/illustrations/world/anubis.svg",
     code: "ANUBIS",
     name: "Anubis",
     nativeName: "Inpu (Jnpw)",
@@ -184,6 +187,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "horus",
     slug: "horus",
+    imagePath: "/illustrations/world/horus.svg",
     code: "HORUS",
     name: "Horus",
     nativeName: "Heru (Ḥr)",
@@ -244,6 +248,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "isis",
     slug: "isis",
+    imagePath: "/illustrations/world/isis.svg",
     code: "ISIS",
     name: "Isis",
     nativeName: "Aset (ꜣst)",
@@ -304,6 +309,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "osiris",
     slug: "osiris",
+    imagePath: "/illustrations/world/osiris.svg",
     code: "OSIRIS",
     name: "Osiris",
     nativeName: "Ausar / Wesir (Wsjr)",
@@ -364,6 +370,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "sekhmet",
     slug: "sekhmet",
+    imagePath: "/illustrations/world/sekhmet.svg",
     code: "SEKHMET",
     name: "Sekhmet",
     nativeName: "Sḫmt (The Powerful One)",
@@ -424,6 +431,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "bastet",
     slug: "bastet",
+    imagePath: "/illustrations/world/bastet.svg",
     code: "BASTET",
     name: "Bastet",
     nativeName: "Bꜣstt",
@@ -484,6 +492,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "ptah",
     slug: "ptah",
+    imagePath: "/illustrations/world/ptah.svg",
     code: "PTAH",
     name: "Ptah",
     nativeName: "Ptḥ",
@@ -544,6 +553,7 @@ export const EGYPTIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "set",
     slug: "set",
+    imagePath: "/illustrations/world/set.svg",
     code: "SET",
     name: "Set",
     nativeName: "Sutekh (Stẖ)",

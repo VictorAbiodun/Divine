@@ -1,16 +1,30 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { MYTHOLOGIES, NIGERIAN_TRADITIONS } from "@/data/mythologies";
 import { FIGURES_BY_MYTHOLOGY, NIGERIAN_FIGURES } from "@/data/figures";
-import { CulturalMotif } from "@/components/ui/CulturalMotif";
-import { MythologyCardArt } from "@/components/ui/MythologyCardArt";
 
 export const metadata: Metadata = {
-  title: "Atlas of Mythologies — Nigerian & World Traditions",
+  title: "Atlas of mythologies — Nigerian & world traditions",
   description:
     "Explore Nigerian mythology (Yoruba, Igbo, Hausa, and Edo traditions) alongside Greek, Egyptian, Norse, Hindu, Chinese, Korean, and Japanese mythological personality tests.",
+};
+
+const WORLD_SAMPLE_SRC: Record<string, string> = {
+  greek: "/illustrations/world/athena.svg",
+  egyptian: "/illustrations/world/thoth.svg",
+  norse: "/illustrations/world/odin.svg",
+  hindu: "/illustrations/world/saraswati.svg",
+  chinese: "/illustrations/world/sun-wukong.svg",
+  korean: "/illustrations/world/dangun.svg",
+  japanese: "/illustrations/world/amaterasu.svg",
+};
+
+const TRADITION_SAMPLE_SRC: Record<string, string> = {
+  yoruba: "/illustrations/nigerian/orunmila.svg",
+  igbo: "/illustrations/nigerian/ikenga.svg",
+  hausa: "/illustrations/nigerian/amina.svg",
+  edo: "/illustrations/nigerian/idia.svg",
 };
 
 export default function MythologiesAtlasPage() {
@@ -18,66 +32,64 @@ export default function MythologiesAtlasPage() {
   const worldMythologies = MYTHOLOGIES.filter((m) => m.id !== "nigerian");
 
   return (
-    <div className="bg-[#0A0908] text-[#F4EFE6]">
-      {/* Opening Header */}
-      <section className="surface-grain border-b border-[#26201A] bg-[#0F0D0B] py-16 sm:py-24">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 space-y-6">
-          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#C69C4E]">
-            Complete Cultural Atlas
+    <div className="bg-[#F3EFE8] text-[#1D1B18]">
+      {/* Opening header */}
+      <section className="border-b border-[#1D1B18]/12 py-14 lg:py-20">
+        <div className="wrap space-y-5">
+          <p className="font-mono text-xs text-[#9E3B24]">
+            Cultural atlas · 8 mythologies · 75 documented figures
           </p>
-          <h1 className="font-display text-4xl sm:text-6xl font-medium leading-[1.06] max-w-3xl">
-            Every Personality Has a Mythology.
+          <h1 className="font-display text-5xl sm:text-6xl leading-[1.04] tracking-[-0.025em] max-w-3xl">
+            Every personality has a mythology.
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[#C2B8A8]">
-            Begin with our flagship Nigerian Mythology reading or step into any
-            of seven world traditions—each built with its own scenario test,
-            researched cultural lineage, and distinct visual identity.
+          <p className="max-w-2xl text-[17px] leading-[1.6] text-[#4E4B47]">
+            Start with our flagship Nigerian mythology test or choose any of
+            seven world traditions — each with its own quick scenario quiz,
+            handcrafted editorial plates, and published cultural sources.
           </p>
         </div>
       </section>
 
-      {/* Flagship Nigerian Feature Banner */}
-      <section className="border-b border-[#26201A] bg-[#12100E] py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
-          <div className="grid grid-cols-1 gap-8 border border-[#322A21] bg-[#171411] p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
+      {/* Flagship Nigerian Banner + 4 Sub-Traditions */}
+      <section className="border-b border-[#1D1B18]/12 bg-[#E7E3DC] py-16">
+        <div className="wrap space-y-12">
+          <div className="grid grid-cols-1 gap-8 rounded-xl border border-[#1D1B18]/16 bg-[#FAF8F3] p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8 space-y-4">
-              <span className="inline-block border border-[#C69C4E]/50 bg-[#C69C4E]/12 px-3 py-1 text-xs font-semibold text-[#DDB66A]">
-                Primary Featured Experience — {NIGERIAN_FIGURES.length} Figures ·{" "}
-                {nigerianMeta.questionCount} Scenarios
-              </span>
-              <h2 className="font-display text-4xl sm:text-5xl text-[#F4EFE6]">
+              <p className="font-mono text-xs text-[#9E3B24]">
+                Featured experience · {NIGERIAN_FIGURES.length} figures ·{" "}
+                {nigerianMeta.questionCount} quick scenarios
+              </p>
+              <h2 className="font-display text-4xl sm:text-5xl tracking-[-0.02em]">
                 {nigerianMeta.name}
               </h2>
-              <p className="text-base leading-relaxed text-[#C7BCAE]">
+              <p className="text-[16px] leading-relaxed text-[#4E4B47]">
                 {nigerianMeta.description}
               </p>
-              <p className="text-xs leading-relaxed text-[#9C8F7D]">
+              <p className="text-xs leading-relaxed text-[#66635F]">
                 {nigerianMeta.culturalNote}
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col gap-3">
               <Link
                 href="/test/nigerian"
-                className="btn-tactile inline-flex items-center justify-center gap-2 bg-[#C69C4E] px-6 py-4 text-xs font-semibold tracking-[0.13em] uppercase text-[#0A0908] hover:bg-[#DDB66A]"
+                className="btn-primary h-12 px-6 text-sm"
               >
-                Take Nigerian Mythology Test
-                <ArrowRight className="h-4 w-4" />
+                Take the Nigerian test →
               </Link>
               <Link
                 href="/mythology/nigerian"
-                className="btn-tactile inline-flex items-center justify-center border border-[#3B3329] px-6 py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-[#F4EFE6] hover:border-[#C69C4E]"
+                className="btn-secondary h-11 px-6 text-sm"
               >
-                Browse All 18 Nigerian Figures
+                Browse all {NIGERIAN_FIGURES.length} figures
               </Link>
             </div>
           </div>
 
-          {/* Individual Nigerian Sub-Traditions */}
-          <div className="space-y-4">
-            <h3 className="font-display text-2xl sm:text-3xl text-[#F4EFE6]">
-              Explore Individual Nigerian Cultural Traditions
+          <div className="space-y-6">
+            <h3 className="font-display text-3xl tracking-[-0.015em]">
+              Explore individual Nigerian cultural traditions
             </h3>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {NIGERIAN_TRADITIONS.map((trad) => {
                 const count = NIGERIAN_FIGURES.filter(
                   (f) => f.subTradition === trad.id,
@@ -85,37 +97,52 @@ export default function MythologiesAtlasPage() {
                 return (
                   <div
                     key={trad.id}
-                    className="flex flex-col justify-between border border-[#2B251E] bg-[#141210] p-5 space-y-4"
+                    className="flex flex-col justify-between gap-4 rounded-xl border border-[#1D1B18]/14 bg-[#FAF8F3] p-5"
                   >
-                    <div className="space-y-2.5">
-                      <p className="text-[11px] text-[#9E9180]">{trad.region}</p>
-                      <h4 className="font-display text-2xl text-[#F4EFE6]">
-                        {trad.name}
-                      </h4>
-                      <div style={{ color: trad.accentHex }}>
-                        <CulturalMotif
-                          variant={trad.motifKey}
-                          className="w-full h-4"
-                        />
-                      </div>
-                      <p className="text-xs leading-relaxed text-[#B5AA9A]">
-                        {trad.description}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-[#241F1A] pt-3.5 text-xs">
+                    <div className="space-y-3">
                       <Link
                         href={`/tradition/${trad.id}`}
-                        className="font-semibold text-[#DDB66A] hover:text-[#F4EFE6]"
+                        className="block aspect-[4/5] overflow-hidden rounded-[4px] border border-[#1D1B18]/10 bg-[#FAF7F0]"
                       >
-                        Explore ({count})
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={TRADITION_SAMPLE_SRC[trad.id]}
+                          alt={`${trad.name} print plate`}
+                          className="h-full w-full object-contain block"
+                        />
+                      </Link>
+                      <div>
+                        <p className="font-mono text-[11px] text-[#9E3B24]">
+                          {count} {count === 1 ? "figure" : "figures"} ·{" "}
+                          {trad.region}
+                        </p>
+                        <h4 className="font-display text-2xl mt-1">
+                          <Link
+                            href={`/tradition/${trad.id}`}
+                            className="hover:text-[#9E3B24]"
+                          >
+                            {trad.name}
+                          </Link>
+                        </h4>
+                        <p className="text-sm leading-relaxed text-[#66635F] mt-1.5">
+                          {trad.tagline}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-3 pt-3 border-t border-[#1D1B18]/10 text-sm">
+                      <Link
+                        href={`/tradition/${trad.id}`}
+                        className="link-editorial text-xs"
+                      >
+                        View archive →
                       </Link>
                       {trad.hasDedicatedTest && (
                         <Link
                           href={`/test/${trad.id}`}
-                          className="text-[#B8AE9E] hover:text-[#F4EFE6]"
+                          className="text-xs font-medium text-[#9E3B24] hover:underline"
                         >
-                          Take Test →
+                          Take test →
                         </Link>
                       )}
                     </div>
@@ -127,67 +154,71 @@ export default function MythologiesAtlasPage() {
         </div>
       </section>
 
-      {/* World Mythologies Grid */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
+      {/* Seven World Mythologies Ledger */}
+      <section className="py-16 lg:py-20">
+        <div className="wrap space-y-8">
           <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#C69C4E]">
-              Seven World Traditions
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl text-[#F4EFE6]">
-              World Mythological Tests
+            <h2 className="font-display text-4xl tracking-[-0.02em]">
+              World mythologies
             </h2>
+            <p className="text-base text-[#66635F]">
+              Seven additional mythologies, each with twelve quick scenarios and
+              handcrafted print plates rooted in its regional art tradition.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="border-t border-[#1D1B18]/14">
             {worldMythologies.map((myth) => {
-              const figures = FIGURES_BY_MYTHOLOGY[myth.id];
+              const figs = FIGURES_BY_MYTHOLOGY[myth.id];
               return (
                 <div
                   key={myth.id}
-                  className="card-lift flex flex-col justify-between border border-[#2A241E] bg-[#13110F] hover:border-[#C69C4E]/60"
+                  className="grid grid-cols-1 gap-5 border-b border-[#1D1B18]/12 py-6 md:grid-cols-[84px_1fr_auto] md:items-center"
                 >
-                  <div>
-                    <MythologyCardArt
-                      mythologyId={myth.id}
-                      accentHex={myth.accentHex}
-                      secondaryHex={myth.secondaryHex}
+                  <Link
+                    href={`/mythology/${myth.id}`}
+                    className="h-[104px] w-[84px] overflow-hidden rounded-[4px] border border-[#1D1B18]/14 bg-[#FAF7F0] block shrink-0"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={WORLD_SAMPLE_SRC[myth.id]}
+                      alt={`${myth.name} print sample`}
+                      className="h-full w-full object-contain block"
                     />
-                    <div className="p-6 space-y-3">
-                      <div className="flex items-center justify-between text-xs text-[#9C8F7D]">
-                        <span>{myth.region}</span>
-                        <span>
-                          {figures.length} figures · {myth.questionCount} Qs
-                        </span>
-                      </div>
-                      <h3 className="font-display text-3xl text-[#F4EFE6]">
-                        {myth.name}
+                  </Link>
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-baseline gap-3">
+                      <h3 className="font-display text-2xl sm:text-3xl">
+                        <Link
+                          href={`/mythology/${myth.id}`}
+                          className="hover:text-[#9E3B24]"
+                        >
+                          {myth.name}
+                        </Link>
                       </h3>
-                      <p
-                        className="text-xs font-medium"
-                        style={{ color: myth.accentHex }}
-                      >
-                        {myth.subtitle}
-                      </p>
-                      <p className="text-sm leading-relaxed text-[#B8AE9E]">
-                        {myth.description}
-                      </p>
+                      <span className="font-mono text-xs text-[#9E3B24]">
+                        {figs.length} figures · {myth.questionCount} scenarios
+                      </span>
                     </div>
+                    <p className="text-sm leading-relaxed text-[#4E4B47] max-w-2xl">
+                      {myth.description}
+                    </p>
+                    <p className="text-xs text-[#66635F]">
+                      Figures: {figs.map((f) => f.name).join(", ")}
+                    </p>
                   </div>
-
-                  <div className="flex items-center justify-between border-t border-[#241F1A] px-6 py-4">
+                  <div className="flex flex-wrap gap-3 md:flex-col md:items-end">
                     <Link
                       href={`/test/${myth.id}`}
-                      className="btn-tactile inline-flex items-center gap-1.5 bg-[#C69C4E] px-4 py-2 text-xs font-semibold tracking-[0.1em] uppercase text-[#0A0908] hover:bg-[#DDB66A]"
+                      className="btn-primary h-10 px-5 text-sm whitespace-nowrap"
                     >
-                      Start Test
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      Take test →
                     </Link>
                     <Link
                       href={`/mythology/${myth.id}`}
-                      className="text-xs font-medium text-[#C9C0B1] hover:text-[#DDB66A]"
+                      className="link-editorial text-xs whitespace-nowrap"
                     >
-                      Explore Figures →
+                      Browse figures
                     </Link>
                   </div>
                 </div>

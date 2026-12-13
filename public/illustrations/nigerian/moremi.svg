@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="moremi">
+  <defs>
+    <pattern id="hatch-moremi" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#1B1816" stroke-width="0.65" stroke-opacity="0.13"/>
+    </pattern>
+    <pattern id="hatch2-moremi" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#1B1816" stroke-width="0.6" stroke-opacity="0.11"/>
+    </pattern>
+    <pattern id="woodcut-moremi" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#1B1816" stroke-width="0.55" stroke-opacity="0.15"/>
+    </pattern>
+    <pattern id="adire-dots-moremi" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.85" fill="#1B1816" fill-opacity="0.17"/>
+      <circle cx="9" cy="9" r="0.85" fill="#1B1816" fill-opacity="0.17"/>
+    </pattern>
+    <clipPath id="inner-moremi">
+      <rect x="20" y="20" width="360" height="460" rx="2"/>
+    </clipPath>
+    
+  </defs>
+  <rect width="400" height="500" fill="#F5EFE5"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1B1816" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-moremi)">
+    
+    <rect x="20" y="44" width="360" height="412" fill="url(#hatch-moremi)"/>
+    <path d="M30 418 Q16 320 38 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.36"/><path d="M39 418 Q25 320 47 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.33"/><path d="M48 418 Q34 320 56 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.31"/><path d="M57 418 Q43 320 65 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.28"/><path d="M66 418 Q52 320 74 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.26"/><path d="M75 418 Q61 320 83 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.23"/><path d="M84 418 Q70 320 92 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.21"/><path d="M93 418 Q79 320 101 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.18"/><path d="M102 418 Q88 320 110 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.16"/><path d="M111 418 Q97 320 119 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.13"/><path d="M120 418 Q106 320 128 210" fill="none" stroke="#1B1816" stroke-width="1.2" stroke-opacity="0.11"/>
+
+    <!-- Blazing Edi Festival Torch Illumination -->
+    <circle cx="284" cy="148" r="114" fill="#C58C36" fill-opacity="0.14"/>
+    <circle cx="284" cy="148" r="76" fill="#9E3B24" fill-opacity="0.12"/>
+    <line x1="318.0" y1="148.0" x2="432.0" y2="148.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="317.3" y1="155.1" x2="428.8" y2="178.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="315.1" y1="161.8" x2="419.2" y2="208.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="311.5" y1="168.0" x2="403.7" y2="235.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="306.8" y1="173.3" x2="383.0" y2="258.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="301.0" y1="177.4" x2="358.0" y2="276.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="294.5" y1="180.3" x2="329.7" y2="288.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="287.6" y1="181.8" x2="299.5" y2="295.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="280.4" y1="181.8" x2="268.5" y2="295.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="273.5" y1="180.3" x2="238.3" y2="288.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="267.0" y1="177.4" x2="210.0" y2="276.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="261.2" y1="173.3" x2="185.0" y2="258.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="256.5" y1="168.0" x2="164.3" y2="235.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="252.9" y1="161.8" x2="148.8" y2="208.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="250.7" y1="155.1" x2="139.2" y2="178.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="250.0" y1="148.0" x2="136.0" y2="148.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="250.7" y1="140.9" x2="139.2" y2="117.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="252.9" y1="134.2" x2="148.8" y2="87.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="256.5" y1="128.0" x2="164.3" y2="61.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="261.2" y1="122.7" x2="185.0" y2="38.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="267.0" y1="118.6" x2="210.0" y2="19.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="273.5" y1="115.7" x2="238.3" y2="7.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="280.4" y1="114.2" x2="268.5" y2="0.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="287.6" y1="114.2" x2="299.5" y2="0.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="294.5" y1="115.7" x2="329.7" y2="7.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="301.0" y1="118.6" x2="358.0" y2="19.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="306.8" y1="122.7" x2="383.0" y2="38.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="311.5" y1="128.0" x2="403.7" y2="61.0" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="315.1" y1="134.2" x2="419.2" y2="87.8" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/><line x1="317.3" y1="140.9" x2="428.8" y2="117.2" stroke="#9E3B24" stroke-width="1.1" stroke-opacity="0.34"/>
+
+    <!-- Blazing Edi Raffia Torch -->
+    <g transform="translate(284,158)">
+      <path d="M0 -72 C24 -44 32 -14 14 6 C12 -14 5 -26 0 -40 C-5 -26 -12 -14 -14 6 C-32 -14 -24 -44 0 -72 Z" fill="#9E3B24" stroke="#1B1816" stroke-width="1.6"/>
+      <path d="M0 -48 C11 -28 13 -10 0 4 C-13 -10 -11 -28 0 -48 Z" fill="#C58C36"/>
+      <path d="M-12 6 L12 6 L7 190 L-7 190 Z" fill="#1B1816"/>
+      <path d="M-11 16 L11 22 M-10 30 L10 36 M-9 44 L9 50 M-8 58 L8 64 M-7 72 L7 78" stroke="#C58C36" stroke-width="1.8"/>
+    </g>
+
+    <!-- ANATOMICALLY GRACEFUL NOBLE ILE-IFE QUEEN SILHOUETTE (Clean woodcut profile — no crude eye dot!) -->
+    <g>
+      <!-- Sculpted Royal Ile-Ife Coiffure & Coral-Beaded Crown -->
+      <path d="M104 176 C100 120 144 96 184 114 C202 122 212 142 210 162 C188 148 150 152 130 184 Z" fill="#1B1816"/>
+      <path d="M114 146 Q158 118 202 144 M120 132 Q158 110 194 130" fill="none" stroke="#C58C36" stroke-width="1.7"/>
+      <circle cx="142" cy="116" r="4" fill="#9E3B24"/><circle cx="156" cy="111" r="4" fill="#9E3B24"/>
+      <circle cx="170" cy="113" r="4" fill="#9E3B24"/><circle cx="184" cy="120" r="4" fill="#9E3B24"/>
+
+      <!-- Classical Graceful Side Profile (smooth brow, nose bridge, composed lips & jawline) -->
+      <path d="M128 180 C142 152 186 150 202 172 L204 182 L214 196 L204 202 L207 210 L203 216 L205 222 C202 232 190 238 174 238 L168 250 L134 250 L136 226 C126 212 122 196 128 180 Z" fill="#1B1816"/>
+      <!-- Subtle gold earring & incised profile highlight -->
+      <circle cx="154" cy="214" r="5" fill="none" stroke="#C58C36" stroke-width="1.8"/>
+      <path d="M186 182 Q194 179 198 184" fill="none" stroke="#F5EFE5" stroke-width="1.3"/>
+
+      <!-- Layered Royal Coral Bead Choker -->
+      <path d="M134 248 Q154 256 174 248 L178 266 Q154 274 130 266 Z" fill="#9E3B24" stroke="#1B1816" stroke-width="1.4"/>
+      <path d="M133 255 Q154 263 175 255 M132 261 Q154 269 176 261" fill="none" stroke="#F5EFE5" stroke-width="1.1"/>
+
+      <!-- Royal Indigo Wrapper & Aso-Oke Sash extending gracefully toward the torch -->
+      <path d="M84 416 C92 324 112 270 154 266 C196 266 216 302 224 344 L278 318 L284 334 L222 374 L226 416 Z" fill="#24344C" stroke="#1B1816" stroke-width="1.8"/>
+      <path d="M116 280 L216 378 M104 296 L208 398 M132 272 L220 358" stroke="#C58C36" stroke-width="2" stroke-opacity="0.85"/>
+    </g>
+
+    <!-- Esinmirin River ripples at base -->
+    <rect x="20" y="414" width="360" height="42" fill="#24344C" fill-opacity="0.12"/>
+    <path d="M20 420 Q110 406 200 420 T380 420" fill="none" stroke="#24344C" stroke-width="2"/>
+    <path d="M20 434 Q110 422 200 434 T380 434" fill="none" stroke="#9E3B24" stroke-width="1.2"/>
+    <path d="M20 446 Q110 436 200 446 T380 446" fill="none" stroke="#24344C" stroke-width="1.2"/>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#9E3B24" fill-opacity="0.06"/><line x1="20" y1="20" x2="380" y2="20" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.5"/><line x1="20" y1="44" x2="380" y2="44" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.5"/><polygon points="30,24 38,32 30,40 22,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="30" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="54,24 62,32 54,40 46,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="54" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="78,24 86,32 78,40 70,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="78" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="102,24 110,32 102,40 94,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="102" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="126,24 134,32 126,40 118,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="126" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="150,24 158,32 150,40 142,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="150" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="174,24 182,32 174,40 166,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="174" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="198,24 206,32 198,40 190,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="198" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="222,24 230,32 222,40 214,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="222" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="246,24 254,32 246,40 238,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="246" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="270,24 278,32 270,40 262,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="270" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="294,24 302,32 294,40 286,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="294" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="318,24 326,32 318,40 310,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="318" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="342,24 350,32 342,40 334,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="342" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="366,24 374,32 366,40 358,32" fill="none" stroke="#9E3B24" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="366" cy="32" r="1.8" fill="#C58C36" fill-opacity="0.8"/><rect x="20" y="456" width="360" height="24" fill="#24344C" fill-opacity="0.06"/><line x1="20" y1="456" x2="380" y2="456" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.5"/><line x1="20" y1="480" x2="380" y2="480" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.5"/><polygon points="30,460 38,468 30,476 22,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="30" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="54,460 62,468 54,476 46,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="54" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="78,460 86,468 78,476 70,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="78" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="102,460 110,468 102,476 94,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="102" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="126,460 134,468 126,476 118,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="126" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="150,460 158,468 150,476 142,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="150" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="174,460 182,468 174,476 166,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="174" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="198,460 206,468 198,476 190,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="198" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="222,460 230,468 222,476 214,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="222" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="246,460 254,468 246,476 238,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="246" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="270,460 278,468 270,476 262,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="270" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="294,460 302,468 294,476 286,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="294" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="318,460 326,468 318,476 310,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="318" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="342,460 350,468 342,476 334,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="342" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/><polygon points="366,460 374,468 366,476 358,468" fill="none" stroke="#24344C" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="366" cy="468" r="1.8" fill="#C58C36" fill-opacity="0.8"/>
+  </g>
+  <g stroke="#1B1816" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

@@ -1,110 +1,122 @@
 import React from "react";
 import Link from "next/link";
-import { MYTHOLOGIES, NIGERIAN_TRADITIONS } from "@/data/mythologies";
-import { CulturalMotif } from "@/components/ui/CulturalMotif";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#25201B] bg-[#080706] text-[#B8AE9E] safe-bottom">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          {/* Brand colophon */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center border border-[#C69C4E]/60 text-[#C69C4E] font-display text-base font-semibold"
-              >
-                DA
-              </span>
-              <span className="font-display text-xl font-semibold tracking-[0.14em] text-[#F4EFE6]">
-                DIVINE ARCHETYPE
-              </span>
-            </div>
-            <p className="font-display text-lg italic text-[#D9CEBC]">
-              Discover the divine force that mirrors your nature.
-            </p>
-            <p className="max-w-md text-sm leading-relaxed text-[#9B9080]">
-              An interactive cultural discovery archive pairing modern
-              multi-dimensional personality assessment with researched Nigerian
-              and world mythological traditions.
+    <footer className="border-t border-[#1D1B18]/12 bg-[#E7E3DC] text-[#1D1B18]">
+      <div className="wrap py-16 lg:py-20">
+        {/* Closing editorial statement */}
+        <div className="flex flex-col gap-6 pb-12 border-b border-[#1D1B18]/14 md:flex-row md:items-end md:justify-between">
+          <h2 className="font-display text-4xl sm:text-5xl leading-[1.06] tracking-[-0.02em] max-w-[18ch]">
+            Start with the Nigerian mythology test.
+          </h2>
+          <Link
+            href="/test/nigerian"
+            className="btn-primary h-14 px-7 text-base shrink-0 self-start md:self-auto"
+          >
+            <span>Take the test</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        {/* Footer links */}
+        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-3">
+            <h3 className="text-sm font-medium text-[#1D1B18]">Divine Archetype</h3>
+            <p className="text-sm leading-relaxed text-[#66635F] max-w-[34ch]">
+              An editorial personality platform built around Nigerian cultural
+              traditions and seven additional world mythologies.
             </p>
           </div>
 
-          {/* Nigerian Traditions */}
-          <div className="md:col-span-3 space-y-3">
-            <h3 className="font-display text-lg text-[#F4EFE6]">
-              Nigerian Heritage
-            </h3>
-            <ul className="space-y-2.5 text-sm">
+          <div className="space-y-3">
+            <h3 className="text-sm font-medium text-[#1D1B18]">Nigerian traditions</h3>
+            <ul className="space-y-2 text-sm text-[#66635F]">
               <li>
-                <Link
-                  href="/test/nigerian"
-                  className="text-[#C69C4E] hover:text-[#DDB66A] transition-colors"
-                >
-                  Nigerian Mythology Test
+                <Link href="/tradition/yoruba" className="hover:text-[#1D1B18]">
+                  Yoruba tradition
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/mythology/nigerian"
-                  className="hover:text-[#F4EFE6] transition-colors"
-                >
-                  All Nigerian Figures
+                <Link href="/tradition/igbo" className="hover:text-[#1D1B18]">
+                  Igbo cosmology
                 </Link>
               </li>
-              {NIGERIAN_TRADITIONS.map((tradition) => (
-                <li key={tradition.id}>
-                  <Link
-                    href={`/tradition/${tradition.id}`}
-                    className="hover:text-[#F4EFE6] transition-colors"
-                  >
-                    {tradition.name}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link href="/tradition/hausa" className="hover:text-[#1D1B18]">
+                  Hausa &amp; Northern folklore
+                </Link>
+              </li>
+              <li>
+                <Link href="/tradition/edo" className="hover:text-[#1D1B18]">
+                  Edo &amp; Benin heritage
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* World Mythologies */}
-          <div className="md:col-span-4 space-y-3">
-            <h3 className="font-display text-lg text-[#F4EFE6]">
-              World Mythologies
-            </h3>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
-              {MYTHOLOGIES.filter((m) => m.id !== "nigerian").map((myth) => (
-                <li key={myth.id}>
-                  <Link
-                    href={`/mythology/${myth.id}`}
-                    className="hover:text-[#F4EFE6] transition-colors"
-                  >
-                    {myth.name}
-                  </Link>
-                </li>
-              ))}
+          <div className="space-y-3">
+            <h3 className="text-sm font-medium text-[#1D1B18]">World mythologies</h3>
+            <ul className="space-y-2 text-sm text-[#66635F]">
+              <li>
+                <Link href="/mythology/greek" className="hover:text-[#1D1B18]">
+                  Greek &amp; Egyptian
+                </Link>
+              </li>
+              <li>
+                <Link href="/mythology/norse" className="hover:text-[#1D1B18]">
+                  Norse &amp; Hindu
+                </Link>
+              </li>
+              <li>
+                <Link href="/mythology/chinese" className="hover:text-[#1D1B18]">
+                  Chinese, Korean &amp; Japanese
+                </Link>
+              </li>
+              <li>
+                <Link href="/mythologies" className="hover:text-[#1D1B18]">
+                  Full mythology atlas
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-sm font-medium text-[#1D1B18]">Take a test</h3>
+            <ul className="space-y-2 text-sm text-[#66635F]">
+              <li>
+                <Link href="/test/nigerian" className="hover:text-[#1D1B18]">
+                  Nigerian mythology (16 scenarios)
+                </Link>
+              </li>
+              <li>
+                <Link href="/test/yoruba" className="hover:text-[#1D1B18]">
+                  Focused Yoruba test
+                </Link>
+              </li>
+              <li>
+                <Link href="/test/igbo" className="hover:text-[#1D1B18]">
+                  Focused Igbo test
+                </Link>
+              </li>
+              <li>
+                <Link href="/test/hausa" className="hover:text-[#1D1B18]">
+                  Focused Hausa test
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="my-10 text-[#C69C4E]">
-          <CulturalMotif variant="nigerian" className="w-full h-5" />
-        </div>
-
-        {/* Cultural & Editorial Disclaimer */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between text-xs leading-relaxed text-[#877C6C]">
-          <p className="max-w-3xl">
-            <strong className="font-medium text-[#B8AE9E]">
-              Cultural &amp; Editorial Note:
-            </strong>{" "}
-            Divine Archetype is a personality exploration and cultural
-            storytelling platform created for reflection and entertainment. It
-            is not a religious consultation, divination service, or assignment
-            of real spiritual identity. Yoruba, Igbo, Hausa, Edo, and world
-            traditions are presented as distinct cultural lineages rather than
-            one interchangeable belief system.
+        {/* Honest cultural methodology line */}
+        <div className="flex flex-col gap-3 border-t border-[#1D1B18]/12 pt-6 text-[13px] leading-relaxed text-[#66635F] sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            Cultural personality storytelling for reflection and entertainment —
+            not a religious consultation or spiritual determination.
           </p>
-          <p className="shrink-0 text-[#7A7061]">
-            © {new Date().getFullYear()} Divine Archetype
+          <p>
+            All 19 Nigerian figures &amp; 56 world figures researched from published
+            historical and museum sources.
           </p>
         </div>
       </div>

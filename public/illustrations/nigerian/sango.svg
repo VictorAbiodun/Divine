@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="sango">
+  <defs>
+    <pattern id="hatch-sango" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#1B1715" stroke-width="0.65" stroke-opacity="0.13"/>
+    </pattern>
+    <pattern id="hatch2-sango" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#1B1715" stroke-width="0.6" stroke-opacity="0.11"/>
+    </pattern>
+    <pattern id="woodcut-sango" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#1B1715" stroke-width="0.55" stroke-opacity="0.15"/>
+    </pattern>
+    <pattern id="adire-dots-sango" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.85" fill="#1B1715" fill-opacity="0.17"/>
+      <circle cx="9" cy="9" r="0.85" fill="#1B1715" fill-opacity="0.17"/>
+    </pattern>
+    <clipPath id="inner-sango">
+      <rect x="20" y="20" width="360" height="460" rx="2"/>
+    </clipPath>
+    
+  </defs>
+  <rect width="400" height="500" fill="#F5EFE5"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1B1715" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1B1715" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-sango)">
+    
+    <rect x="28" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="54" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="80" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="106" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="132" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="158" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="184" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="210" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="236" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="262" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="288" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="314" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="340" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/><rect x="366" y="44" width="10" height="412" fill="#9A2B1F" fill-opacity="0.09"/>
+    <circle cx="200" cy="196" r="128" fill="#F5EFE5" stroke="#1B1715" stroke-width="1.6"/>
+    <circle cx="200" cy="196" r="118" fill="#9A2B1F" fill-opacity="0.1" stroke="#9A2B1F" stroke-width="1" stroke-dasharray="6 4"/>
+    <line x1="328.0" y1="196.0" x2="410.0" y2="196.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="325.5" y1="221.0" x2="406.0" y2="237.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="318.3" y1="245.0" x2="394.0" y2="276.4" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="306.4" y1="267.1" x2="374.6" y2="312.7" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="290.5" y1="286.5" x2="348.5" y2="344.5" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="271.1" y1="302.4" x2="316.7" y2="370.6" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="249.0" y1="314.3" x2="280.4" y2="390.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="225.0" y1="321.5" x2="241.0" y2="402.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="200.0" y1="324.0" x2="200.0" y2="406.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="175.0" y1="321.5" x2="159.0" y2="402.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="151.0" y1="314.3" x2="119.6" y2="390.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="128.9" y1="302.4" x2="83.3" y2="370.6" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="109.5" y1="286.5" x2="51.5" y2="344.5" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="93.6" y1="267.1" x2="25.4" y2="312.7" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="81.7" y1="245.0" x2="6.0" y2="276.4" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="74.5" y1="221.0" x2="-6.0" y2="237.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="72.0" y1="196.0" x2="-10.0" y2="196.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="74.5" y1="171.0" x2="-6.0" y2="155.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="81.7" y1="147.0" x2="6.0" y2="115.6" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="93.6" y1="124.9" x2="25.4" y2="79.3" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="109.5" y1="105.5" x2="51.5" y2="47.5" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="128.9" y1="89.6" x2="83.3" y2="21.4" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="151.0" y1="77.7" x2="119.6" y2="2.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="175.0" y1="70.5" x2="159.0" y2="-10.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="200.0" y1="68.0" x2="200.0" y2="-14.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="225.0" y1="70.5" x2="241.0" y2="-10.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="249.0" y1="77.7" x2="280.4" y2="2.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="271.1" y1="89.6" x2="316.7" y2="21.4" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="290.5" y1="105.5" x2="348.5" y2="47.5" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="306.4" y1="124.9" x2="374.6" y2="79.3" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="318.3" y1="147.0" x2="394.0" y2="115.6" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/><line x1="325.5" y1="171.0" x2="406.0" y2="155.0" stroke="#9A2B1F" stroke-width="1.2" stroke-opacity="0.28"/>
+
+    <!-- Jagged woodcut thunderbolts -->
+    <polygon points="84,82 110,82 94,132 118,132 72,208 88,148 68,148" fill="#9A2B1F" stroke="#1B1715" stroke-width="1.4"/>
+    <polygon points="316,82 290,82 306,132 282,132 328,208 312,148 332,148" fill="#9A2B1F" stroke="#1B1715" stroke-width="1.4"/>
+
+    <!-- OSHE SANGO — Museum-quality Carved Double-Headed Thunder-Axe Dance Wand -->
+    <g>
+      <!-- Sculptural sweeping double axe celts -->
+      <path d="M188 158 C142 150 96 120 78 76 C112 96 154 114 192 126 Z" fill="#9A2B1F" stroke="#1B1715" stroke-width="2.2"/>
+      <path d="M212 158 C258 150 304 120 322 76 C288 96 246 114 208 126 Z" fill="#9A2B1F" stroke="#1B1715" stroke-width="2.2"/>
+      <!-- Engraved woodblock geometric ornament on axe blades -->
+      <path d="M98 92 L182 134 M110 112 L184 144 M302 92 L218 134 M290 112 L216 144" stroke="#F5EFE5" stroke-width="1.3"/>
+      <polygon points="146,120 156,115 162,126 152,131" fill="#C18B34"/>
+      <polygon points="254,120 244,115 238,126 248,131" fill="#C18B34"/>
+      <!-- Central finial spire -->
+      <path d="M192 128 L200 88 L208 128 Z" fill="#1B1715"/>
+      <circle cx="200" cy="120" r="3.6" fill="#C18B34"/>
+
+      <!-- Sculptural Carved Wooden Yoruba Head (serene downward-cast carved eyelids, zero googly dots!) -->
+      <path d="M174 166 C174 140 226 140 226 166 L222 212 C216 232 184 232 178 212 Z" fill="#1B1715"/>
+      <!-- Carved tiered crest grooves -->
+      <path d="M176 164 Q200 152 224 164 M176 172 Q200 160 224 172" fill="none" stroke="#F5EFE5" stroke-width="1.2"/>
+      <!-- Sculpted wooden brow ridge & serene half-closed almond eyes -->
+      <path d="M180 184 Q188 179 196 184 M204 184 Q212 179 220 184" fill="none" stroke="#F5EFE5" stroke-width="1.5"/>
+      <path d="M182 188 Q189 192 195 188 M205 188 Q211 192 218 188" fill="none" stroke="#C18B34" stroke-width="1.2"/>
+      <!-- Carved angular wooden nose & calm sculptural lips -->
+      <path d="M200 178 L196 202 L204 202 Z" fill="#F5EFE5" fill-opacity="0.85"/>
+      <path d="M191 213 Q200 217 209 213 M193 216 Q200 220 207 216" fill="none" stroke="#F5EFE5" stroke-width="1.2"/>
+      <!-- Subtle Oyo Abaja cheek incisions -->
+      <path d="M179 198 L186 198 M179 202 L186 202 M214 198 L221 198 M214 202 L221 202" stroke="#C18B34" stroke-width="1"/>
+
+      <!-- Carved neck & iconic Kele red-and-white beaded collar -->
+      <rect x="190" y="226" width="20" height="22" fill="#1B1715"/>
+      <path d="M168 248 Q200 266 232 248 L228 264 Q200 282 172 264 Z" fill="#9A2B1F" stroke="#1B1715" stroke-width="1.6"/>
+      <circle cx="180" cy="258" r="3" fill="#F5EFE5"/><circle cx="190" cy="263" r="3" fill="#F5EFE5"/>
+      <circle cx="200" cy="265" r="3" fill="#F5EFE5"/><circle cx="210" cy="263" r="3" fill="#F5EFE5"/><circle cx="220" cy="258" r="3" fill="#F5EFE5"/>
+
+      <!-- Carved handle with woodcut grip incisions -->
+      <path d="M186 270 L214 270 L209 412 L191 412 Z" fill="#1B1715"/>
+      <path d="M188 288 L212 296 M188 304 L212 312 M189 320 L211 328 M190 336 L210 344 M190 352 L210 360 M191 368 L209 376" stroke="#F5EFE5" stroke-width="1.2"/>
+      <polygon points="182,412 218,412 224,428 176,428" fill="#9A2B1F" stroke="#1B1715" stroke-width="1.6"/>
+    </g>
+
+    <!-- Shere Sango carved gourd rattle (left) & Neolithic Edun Ara thunderstone (right) -->
+    <g transform="translate(96,348) rotate(-14)">
+      <ellipse cx="0" cy="-16" rx="22" ry="26" fill="#C18B34" fill-opacity="0.3" stroke="#1B1715" stroke-width="1.8"/>
+      <path d="M-20 -16 Q0 -8 20 -16 M-18 -26 Q0 -18 18 -26 M-18 -6 Q0 2 18 -6" fill="none" stroke="#9A2B1F" stroke-width="1.2"/>
+      <rect x="-5" y="10" width="10" height="44" rx="4" fill="#1B1715"/>
+    </g>
+    <g transform="translate(304,352) rotate(12)">
+      <path d="M0 -36 C16 -22 22 8 18 32 L-18 32 C-22 8 -16 -22 0 -36 Z" fill="#1B1715"/>
+      <path d="M0 -30 C10 -14 14 8 11 26 L0 26 Z" fill="#47423E"/>
+      <path d="M-24 44 L24 44" stroke="#9A2B1F" stroke-width="2"/>
+    </g>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#9A2B1F" fill-opacity="0.06"/><line x1="20" y1="20" x2="380" y2="20" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.5"/><line x1="20" y1="44" x2="380" y2="44" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.5"/><polygon points="30,24 38,32 30,40 22,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="30" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="54,24 62,32 54,40 46,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="54" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="78,24 86,32 78,40 70,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="78" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="102,24 110,32 102,40 94,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="102" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="126,24 134,32 126,40 118,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="126" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="150,24 158,32 150,40 142,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="150" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="174,24 182,32 174,40 166,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="174" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="198,24 206,32 198,40 190,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="198" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="222,24 230,32 222,40 214,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="222" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="246,24 254,32 246,40 238,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="246" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="270,24 278,32 270,40 262,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="270" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="294,24 302,32 294,40 286,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="294" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="318,24 326,32 318,40 310,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="318" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="342,24 350,32 342,40 334,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="342" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="366,24 374,32 366,40 358,32" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="366" cy="32" r="1.8" fill="#C18B34" fill-opacity="0.8"/><rect x="20" y="456" width="360" height="24" fill="#9A2B1F" fill-opacity="0.06"/><line x1="20" y1="456" x2="380" y2="456" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.5"/><line x1="20" y1="480" x2="380" y2="480" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.5"/><polygon points="30,460 38,468 30,476 22,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="30" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="54,460 62,468 54,476 46,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="54" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="78,460 86,468 78,476 70,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="78" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="102,460 110,468 102,476 94,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="102" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="126,460 134,468 126,476 118,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="126" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="150,460 158,468 150,476 142,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="150" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="174,460 182,468 174,476 166,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="174" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="198,460 206,468 198,476 190,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="198" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="222,460 230,468 222,476 214,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="222" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="246,460 254,468 246,476 238,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="246" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="270,460 278,468 270,476 262,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="270" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="294,460 302,468 294,476 286,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="294" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="318,460 326,468 318,476 310,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="318" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="342,460 350,468 342,476 334,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="342" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/><polygon points="366,460 374,468 366,476 358,468" fill="none" stroke="#9A2B1F" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="366" cy="468" r="1.8" fill="#C18B34" fill-opacity="0.8"/>
+  </g>
+  <g stroke="#1B1715" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

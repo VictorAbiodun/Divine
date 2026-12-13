@@ -4,6 +4,7 @@ export const HINDU_FIGURES: MythologicalFigure[] = [
   {
     id: "vishwakarma",
     slug: "vishwakarma",
+    imagePath: "/illustrations/world/vishwakarma.svg",
     code: "VISHWAKARMA",
     name: "Vishwakarma",
     nativeName: "विश्वकर्मा",
@@ -64,6 +65,7 @@ export const HINDU_FIGURES: MythologicalFigure[] = [
   {
     id: "saraswati",
     slug: "saraswati",
+    imagePath: "/illustrations/world/saraswati.svg",
     code: "SARASWATI",
     name: "Saraswati",
     nativeName: "सरस्वती",
@@ -124,6 +126,7 @@ export const HINDU_FIGURES: MythologicalFigure[] = [
   {
     id: "krishna",
     slug: "krishna",
+    imagePath: "/illustrations/world/krishna.svg",
     code: "KRISHNA",
     name: "Krishna",
     nativeName: "कृष्ण",
@@ -184,6 +187,7 @@ export const HINDU_FIGURES: MythologicalFigure[] = [
   {
     id: "ganesha",
     slug: "ganesha",
+    imagePath: "/illustrations/world/ganesha.svg",
     code: "GANESHA",
     name: "Ganesha",
     nativeName: "गणेश",
@@ -244,6 +248,7 @@ export const HINDU_FIGURES: MythologicalFigure[] = [
   {
     id: "shiva",
     slug: "shiva",
+    imagePath: "/illustrations/world/shiva.svg",
     code: "SHIVA",
     name: "Shiva",
     nativeName: "शिव",
@@ -304,6 +309,7 @@ export const HINDU_FIGURES: MythologicalFigure[] = [
   {
     id: "vishnu",
     slug: "vishnu",
+    imagePath: "/illustrations/world/vishnu.svg",
     code: "VISHNU",
     name: "Vishnu",
     nativeName: "विष्णु",
@@ -364,6 +370,7 @@ export const HINDU_FIGURES: MythologicalFigure[] = [
   {
     id: "lakshmi",
     slug: "lakshmi",
+    imagePath: "/illustrations/world/lakshmi.svg",
     code: "LAKSHMI",
     name: "Lakshmi",
     nativeName: "लक्ष्मी",
@@ -424,6 +431,7 @@ export const HINDU_FIGURES: MythologicalFigure[] = [
   {
     id: "durga",
     slug: "durga",
+    imagePath: "/illustrations/world/durga.svg",
     code: "DURGA",
     name: "Durga",
     nativeName: "दुर्गा",

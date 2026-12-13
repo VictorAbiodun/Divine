@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="amadioha">
+  <defs>
+    <pattern id="uli-dots-amadioha" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.85" fill="#1A1817" fill-opacity="0.14"/>
+      <circle cx="10" cy="10" r="0.85" fill="#A22E21" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="inner-amadioha"><rect x="20" y="20" width="360" height="460" rx="2"/></clipPath>
+  </defs>
+  <rect width="400" height="500" fill="#F7F3EA"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1A1817" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1A1817" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-amadioha)">
+    
+    <rect x="20" y="44" width="360" height="412" fill="url(#uli-dots-amadioha)"/>
+    <rect x="20" y="44" width="360" height="184" fill="#A22E21" fill-opacity="0.12"/>
+    <circle cx="200" cy="116" r="136" fill="none" stroke="#A22E21" stroke-width="1.1" stroke-opacity="0.4"/>
+    <circle cx="200" cy="116" r="98" fill="none" stroke="#1A1817" stroke-width="1" stroke-dasharray="6 4"/>
+
+    <!-- Descending Sky-Bolt Spear & Twin Jagged Thunderbolts -->
+    <polygon points="200,56 212,114 203,114 214,166 200,204 186,166 197,114 188,114" fill="#A22E21" stroke="#1A1817" stroke-width="1.8"/>
+    <line x1="200" y1="68" x2="200" y2="194" stroke="#FFFFFF" stroke-width="1.4"/>
+    <polygon points="98,74 120,74 102,126 122,126 82,184 98,136 80,136" fill="#1A1817"/>
+    <polygon points="302,74 280,74 298,126 278,126 318,184 302,136 320,136" fill="#1A1817"/>
+
+    <!-- MONUMENTAL SYMMETRICAL HERALDIC SACRED WHITE RAM (EBULE) MASK/HEAD IN NZU RELIEF -->
+    <g transform="translate(200,308)">
+      <!-- Dark charcoal Igbo ceremonial shield medallion -->
+      <circle cx="0" cy="0" r="102" fill="#1A1817"/>
+      <circle cx="0" cy="0" r="94" fill="none" stroke="#F7F3EA" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Majestic Sweeping Coiled Ram Horns (symmetrical museum woodcut geometry) -->
+      <path d="M-24 -38 C-58 -68 -102 -40 -94 4 C-86 42 -42 52 -32 22 C-26 6 -42 -4 -52 6 C-58 14 -50 22 -42 18" fill="none" stroke="#BD8836" stroke-width="12" stroke-linecap="round"/>
+      <path d="M24 -38 C58 -68 102 -40 94 4 C86 42 42 52 32 22 C26 6 42 -4 52 6 C58 14 50 22 42 18" fill="none" stroke="#BD8836" stroke-width="12" stroke-linecap="round"/>
+      <!-- Crisp dark woodcut ridges across horns -->
+      <path d="M-24 -38 C-58 -68 -102 -40 -94 4 C-86 42 -42 52 -32 22 C-26 6 -42 -4 -52 6" fill="none" stroke="#1A1817" stroke-width="1.6" stroke-dasharray="3 7"/>
+      <path d="M24 -38 C58 -68 102 -40 94 4 C86 42 42 52 32 22 C26 6 42 -4 52 6" fill="none" stroke="#1A1817" stroke-width="1.6" stroke-dasharray="3 7"/>
+
+      <!-- Proud Angular Sculpted White Ram Head (Nzu chalk relief) -->
+      <path d="M-34 -34 C-18 -50 18 -50 34 -34 L40 -4 L24 54 L0 68 L-24 54 L-40 -4 Z" fill="#FFFFFF" stroke="#1A1817" stroke-width="2"/>
+      <!-- Angular sculpted ears -->
+      <polygon points="-34,-28 -64,-18 -40,-6" fill="#F7F3EA" stroke="#1A1817" stroke-width="1.6"/>
+      <polygon points="34,-28 64,-18 40,-6" fill="#F7F3EA" stroke="#1A1817" stroke-width="1.6"/>
+      <!-- Uhie crimson forehead lightning diamond & sculptural planes -->
+      <polygon points="0,-34 10,-16 0,4 -10,-16" fill="#A22E21"/>
+      <path d="M-28 -6 L-12 2 L-24 8 Z M28 -6 L12 2 L24 8 Z" fill="#1A1817"/>
+      <line x1="0" y1="8" x2="0" y2="54" stroke="#1A1817" stroke-width="1.4"/>
+      <path d="M-12 46 Q0 56 12 46" fill="none" stroke="#1A1817" stroke-width="1.8"/>
+    </g>
+
+    <!-- Carved Ofo Justice Staff resting horizontally beneath -->
+    <g transform="translate(200,432)">
+      <rect x="-118" y="-5" width="212" height="10" rx="5" fill="#1A1817"/>
+      <polygon points="94,-7 120,0 94,7" fill="#A22E21" stroke="#1A1817" stroke-width="1.4"/>
+      <line x1="-88" y1="-5" x2="-88" y2="5" stroke="#F7F3EA" stroke-width="2"/>
+      <line x1="-54" y1="-5" x2="-54" y2="5" stroke="#F7F3EA" stroke-width="2"/>
+      <line x1="50" y1="-5" x2="50" y2="5" stroke="#F7F3EA" stroke-width="2"/>
+      <line x1="78" y1="-5" x2="78" y2="5" stroke="#F7F3EA" stroke-width="2"/>
+    </g>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#1A1817" fill-opacity="0.05"/><line x1="20" y1="20" x2="380" y2="20" stroke="#1A1817" stroke-width="0.9" stroke-opacity="0.55"/><line x1="20" y1="44" x2="380" y2="44" stroke="#1A1817" stroke-width="0.9" stroke-opacity="0.55"/><path d="M29 32 A7 7 0 1 1 43 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="36" cy="35" r="2.1" fill="#A22E21"/><circle cx="54" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="54" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M65 32 A7 7 0 1 1 79 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="72" cy="35" r="2.1" fill="#A22E21"/><circle cx="90" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="90" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M101 32 A7 7 0 1 1 115 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="108" cy="35" r="2.1" fill="#A22E21"/><circle cx="126" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="126" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M137 32 A7 7 0 1 1 151 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="144" cy="35" r="2.1" fill="#A22E21"/><circle cx="162" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="162" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M173 32 A7 7 0 1 1 187 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="180" cy="35" r="2.1" fill="#A22E21"/><circle cx="198" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="198" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M209 32 A7 7 0 1 1 223 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="216" cy="35" r="2.1" fill="#A22E21"/><circle cx="234" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="234" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M245 32 A7 7 0 1 1 259 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="252" cy="35" r="2.1" fill="#A22E21"/><circle cx="270" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="270" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M281 32 A7 7 0 1 1 295 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="288" cy="35" r="2.1" fill="#A22E21"/><circle cx="306" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="306" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M317 32 A7 7 0 1 1 331 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="324" cy="35" r="2.1" fill="#A22E21"/><circle cx="342" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="342" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M353 32 A7 7 0 1 1 367 32" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="360" cy="35" r="2.1" fill="#A22E21"/><circle cx="378" cy="28" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="378" cy="36" r="1.1" fill="#1A1817" fill-opacity="0.55"/>
+    <rect x="20" y="456" width="360" height="24" fill="#1A1817" fill-opacity="0.05"/><line x1="20" y1="456" x2="380" y2="456" stroke="#1A1817" stroke-width="0.9" stroke-opacity="0.55"/><line x1="20" y1="480" x2="380" y2="480" stroke="#1A1817" stroke-width="0.9" stroke-opacity="0.55"/><path d="M29 468 A7 7 0 1 1 43 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="36" cy="471" r="2.1" fill="#A22E21"/><circle cx="54" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="54" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M65 468 A7 7 0 1 1 79 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="72" cy="471" r="2.1" fill="#A22E21"/><circle cx="90" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="90" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M101 468 A7 7 0 1 1 115 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="108" cy="471" r="2.1" fill="#A22E21"/><circle cx="126" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="126" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M137 468 A7 7 0 1 1 151 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="144" cy="471" r="2.1" fill="#A22E21"/><circle cx="162" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="162" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M173 468 A7 7 0 1 1 187 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="180" cy="471" r="2.1" fill="#A22E21"/><circle cx="198" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="198" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M209 468 A7 7 0 1 1 223 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="216" cy="471" r="2.1" fill="#A22E21"/><circle cx="234" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="234" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M245 468 A7 7 0 1 1 259 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="252" cy="471" r="2.1" fill="#A22E21"/><circle cx="270" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="270" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M281 468 A7 7 0 1 1 295 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="288" cy="471" r="2.1" fill="#A22E21"/><circle cx="306" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="306" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M317 468 A7 7 0 1 1 331 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="324" cy="471" r="2.1" fill="#A22E21"/><circle cx="342" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="342" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/><path d="M353 468 A7 7 0 1 1 367 468" fill="none" stroke="#1A1817" stroke-width="1.2"/><circle cx="360" cy="471" r="2.1" fill="#A22E21"/><circle cx="378" cy="464" r="1.1" fill="#1A1817" fill-opacity="0.55"/><circle cx="378" cy="472" r="1.1" fill="#1A1817" fill-opacity="0.55"/>
+  </g>
+  <g stroke="#1A1817" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

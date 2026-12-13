@@ -1,39 +1,24 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { CulturalMotif } from "@/components/ui/CulturalMotif";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center bg-[#0A0908] px-5 py-20 text-center">
-      <div className="max-w-lg space-y-6">
-        <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#C69C4E]">
-          Archive Entry Not Found
-        </p>
-        <h1 className="font-display text-5xl sm:text-6xl text-[#F4EFE6]">
-          This Story Lies Elsewhere
+    <div className="min-h-[calc(100svh-72px)] flex items-center justify-center bg-[#F3EFE8] px-6 py-20 text-center">
+      <div className="max-w-md space-y-5">
+        <p className="font-mono text-xs text-[#9E3B24]">404 · Page not found</p>
+        <h1 className="font-display text-4xl sm:text-5xl leading-tight tracking-[-0.02em] text-[#1D1B18]">
+          That record isn’t in the archive.
         </h1>
-        <div className="mx-auto max-w-xs text-[#C69C4E]">
-          <CulturalMotif variant="nigerian" className="w-full h-5" />
-        </div>
-        <p className="text-sm sm:text-base leading-relaxed text-[#B8AE9E]">
-          The archetype reading or cultural archive link you followed could not
-          be located. Begin a fresh Nigerian Mythology reading or browse the
-          full atlas.
+        <p className="text-sm leading-relaxed text-[#66635F]">
+          The result link or figure page may have moved. You can start a fresh
+          Nigerian mythology test or browse the full atlas below.
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <Link
-            href="/test/nigerian"
-            className="btn-tactile inline-flex items-center gap-2 bg-[#C69C4E] px-6 py-3.5 text-xs font-semibold tracking-[0.13em] uppercase text-[#0A0908] hover:bg-[#DDB66A]"
-          >
-            Discover Your Archetype
-            <ArrowRight className="h-4 w-4" />
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <Link href="/test/nigerian" className="btn-primary h-11 px-6 text-sm">
+            Take the test →
           </Link>
-          <Link
-            href="/"
-            className="btn-tactile inline-flex items-center border border-[#383028] px-6 py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-[#EFE9DC] hover:border-[#C69C4E]"
-          >
-            Return Home
+          <Link href="/" className="btn-secondary h-11 px-5 text-sm">
+            Back to home
           </Link>
         </div>
       </div>

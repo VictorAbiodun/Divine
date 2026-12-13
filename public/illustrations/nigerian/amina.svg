@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="amina">
+  <defs>
+    <pattern id="grain-amina" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.7" fill="#1C1714" fill-opacity="0.12"/>
+      <circle cx="7" cy="7" r="0.7" fill="#9A3622" fill-opacity="0.11"/>
+    </pattern>
+    <clipPath id="inner-amina"><rect x="20" y="20" width="360" height="460" rx="2"/></clipPath>
+  </defs>
+  <rect width="400" height="500" fill="#F4EDE0"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1C1714" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1C1714" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-amina)">
+    
+    <rect x="20" y="44" width="360" height="412" fill="url(#grain-amina)"/>
+    <circle cx="200" cy="184" r="118" fill="#BA8134" fill-opacity="0.22" stroke="#9A3622" stroke-width="1.4"/>
+    <circle cx="200" cy="184" r="102" fill="none" stroke="#BA8134" stroke-width="1" stroke-dasharray="5 4"/>
+
+    <!-- Crossed Leaf-Bladed Hausa Cavalry Spears (Mashi) -->
+    <g stroke="#1C1714" stroke-width="2">
+      <line x1="78" y1="364" x2="314" y2="82" stroke-width="3.4"/>
+      <path d="M326 68 L302 82 L310 88 L318 96 Z" fill="#9A3622"/>
+      <line x1="322" y1="364" x2="86" y2="82" stroke-width="3.4"/>
+      <path d="M74 68 L98 82 L90 88 L82 96 Z" fill="#9A3622"/>
+    </g>
+
+    <!-- NOBLE WARRIOR-QUEEN PROFILE OF SARAUNIYA AMINA -->
+    <g>
+      <!-- Sculpted Royal Northern Turban (Rawani) & flowing cloth tail -->
+      <path d="M138 158 C134 108 176 86 218 100 C248 110 258 142 252 170 C228 154 172 150 138 158 Z" fill="#9A3622" stroke="#1C1714" stroke-width="2"/>
+      <path d="M144 136 Q200 112 250 144 M152 120 Q200 100 242 126 M166 106 Q200 94 232 110" fill="none" stroke="#F4EDE0" stroke-width="1.4"/>
+      <path d="M142 156 C118 192 112 246 122 308 L152 308 C144 248 152 198 164 166 Z" fill="#9A3622" stroke="#1C1714" stroke-width="1.8"/>
+
+      <!-- Graceful Refined Warrior-Queen Side Profile (smooth forehead, nose, lips & jaw) -->
+      <path d="M162 158 C186 150 226 152 240 174 L242 184 L252 198 L242 204 L245 212 L241 218 L243 224 C238 236 224 242 206 242 L200 254 L166 254 L166 228 C158 210 156 184 162 158 Z" fill="#1C1714"/>
+      <path d="M224 184 Q232 181 236 186" fill="none" stroke="#F4EDE0" stroke-width="1.3"/>
+      <circle cx="186" cy="216" r="5" fill="none" stroke="#BA8134" stroke-width="1.8"/>
+
+      <!-- Armored Cavalry Tunic & Embossed Round Northern Leather Shield (Garkuwa) -->
+      <path d="M114 352 C122 282 154 252 200 252 C246 252 278 282 286 352 Z" fill="#1F334D" stroke="#1C1714" stroke-width="2"/>
+      <circle cx="200" cy="316" r="46" fill="#F4EDE0" stroke="#1C1714" stroke-width="2.2"/>
+      <circle cx="200" cy="316" r="36" fill="#BA8134" fill-opacity="0.34" stroke="#9A3622" stroke-width="1.6"/>
+      <g transform="translate(200,316)">
+    <path d="M0 -18 C15.299999999999999 -18 18 -15.299999999999999 18 0 C18 15.299999999999999 15.299999999999999 18 0 18 C-15.299999999999999 18 -18 15.299999999999999 -18 0 C-18 -15.299999999999999 -15.299999999999999 -18 0 -18 Z" fill="none" stroke="#1C1714" stroke-width="1.6"/>
+    <rect x="-11.16" y="-11.16" width="22.32" height="22.32" transform="rotate(45)" fill="none" stroke="#1C1714" stroke-width="1.6"/>
+    <circle cx="0" cy="-18" r="3.96" fill="none" stroke="#1C1714" stroke-width="1.36"/>
+    <circle cx="18" cy="0" r="3.96" fill="none" stroke="#1C1714" stroke-width="1.36"/>
+    <circle cx="0" cy="18" r="3.96" fill="none" stroke="#1C1714" stroke-width="1.36"/>
+    <circle cx="-18" cy="0" r="3.96" fill="none" stroke="#1C1714" stroke-width="1.36"/>
+    <circle cx="0" cy="0" r="2.88" fill="#1C1714"/>
+  </g>
+    </g>
+
+    <!-- Crenellated Earthen Ramparts: Ganuwar Amina -->
+    <path d="M20 456 L20 344 L20 322 L32 322 L32 344 L44 344 L44 322 L56 322 L56 344 L68 344 L68 322 L80 322 L80 344 L92 344 L92 322 L104 322 L104 344 L116 344 L116 322 L128 322 L128 344 L140 344 L140 322 L152 322 L152 344 L164 344 L164 322 L176 322 L176 344 L188 344 L188 322 L200 322 L200 344 L212 344 L212 322 L224 322 L224 344 L236 344 L236 322 L248 322 L248 344 L260 344 L260 322 L272 322 L272 344 L284 344 L284 322 L296 322 L296 344 L308 344 L308 322 L320 322 L320 344 L332 344 L332 322 L344 322 L344 344 L356 344 L356 322 L368 322 L368 344 L380 344 L380 456 Z" fill="#9A3622" stroke="#1C1714" stroke-width="2"/>
+    <path d="M168 456 L168 394 C168 368 232 368 232 394 L232 456 Z" fill="#1C1714"/>
+    <path d="M176 456 L176 398 C176 378 224 378 224 398 L224 456 Z" fill="#F4EDE0" fill-opacity="0.14"/>
+    <line x1="20" y1="366" x2="168" y2="366" stroke="#F4EDE0" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="232" y1="366" x2="380" y2="366" stroke="#F4EDE0" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="20" y1="406" x2="168" y2="406" stroke="#F4EDE0" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="232" y1="406" x2="380" y2="406" stroke="#F4EDE0" stroke-width="1" stroke-opacity="0.45"/>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#1C1714" fill-opacity="0.06"/><line x1="20" y1="20" x2="380" y2="20" stroke="#1C1714" stroke-width="0.9" stroke-opacity="0.55"/><line x1="20" y1="44" x2="380" y2="44" stroke="#1C1714" stroke-width="0.9" stroke-opacity="0.55"/><path d="M26 38 L26 31 L32 31 L36 25 L40 31 L46 31 L46 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="36" cy="35" r="1.8" fill="#9A3622"/><path d="M58 38 L58 31 L64 31 L68 25 L72 31 L78 31 L78 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="68" cy="35" r="1.8" fill="#9A3622"/><path d="M90 38 L90 31 L96 31 L100 25 L104 31 L110 31 L110 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="100" cy="35" r="1.8" fill="#9A3622"/><path d="M122 38 L122 31 L128 31 L132 25 L136 31 L142 31 L142 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="132" cy="35" r="1.8" fill="#9A3622"/><path d="M154 38 L154 31 L160 31 L164 25 L168 31 L174 31 L174 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="164" cy="35" r="1.8" fill="#9A3622"/><path d="M186 38 L186 31 L192 31 L196 25 L200 31 L206 31 L206 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="196" cy="35" r="1.8" fill="#9A3622"/><path d="M218 38 L218 31 L224 31 L228 25 L232 31 L238 31 L238 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="228" cy="35" r="1.8" fill="#9A3622"/><path d="M250 38 L250 31 L256 31 L260 25 L264 31 L270 31 L270 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="260" cy="35" r="1.8" fill="#9A3622"/><path d="M282 38 L282 31 L288 31 L292 25 L296 31 L302 31 L302 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="292" cy="35" r="1.8" fill="#9A3622"/><path d="M314 38 L314 31 L320 31 L324 25 L328 31 L334 31 L334 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="324" cy="35" r="1.8" fill="#9A3622"/><path d="M346 38 L346 31 L352 31 L356 25 L360 31 L366 31 L366 38" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="356" cy="35" r="1.8" fill="#9A3622"/>
+    <rect x="20" y="456" width="360" height="24" fill="#1C1714" fill-opacity="0.06"/><line x1="20" y1="456" x2="380" y2="456" stroke="#1C1714" stroke-width="0.9" stroke-opacity="0.55"/><line x1="20" y1="480" x2="380" y2="480" stroke="#1C1714" stroke-width="0.9" stroke-opacity="0.55"/><path d="M26 474 L26 467 L32 467 L36 461 L40 467 L46 467 L46 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="36" cy="471" r="1.8" fill="#9A3622"/><path d="M58 474 L58 467 L64 467 L68 461 L72 467 L78 467 L78 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="68" cy="471" r="1.8" fill="#9A3622"/><path d="M90 474 L90 467 L96 467 L100 461 L104 467 L110 467 L110 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="100" cy="471" r="1.8" fill="#9A3622"/><path d="M122 474 L122 467 L128 467 L132 461 L136 467 L142 467 L142 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="132" cy="471" r="1.8" fill="#9A3622"/><path d="M154 474 L154 467 L160 467 L164 461 L168 467 L174 467 L174 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="164" cy="471" r="1.8" fill="#9A3622"/><path d="M186 474 L186 467 L192 467 L196 461 L200 467 L206 467 L206 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="196" cy="471" r="1.8" fill="#9A3622"/><path d="M218 474 L218 467 L224 467 L228 461 L232 467 L238 467 L238 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="228" cy="471" r="1.8" fill="#9A3622"/><path d="M250 474 L250 467 L256 467 L260 461 L264 467 L270 467 L270 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="260" cy="471" r="1.8" fill="#9A3622"/><path d="M282 474 L282 467 L288 467 L292 461 L296 467 L302 467 L302 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="292" cy="471" r="1.8" fill="#9A3622"/><path d="M314 474 L314 467 L320 467 L324 461 L328 467 L334 467 L334 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="324" cy="471" r="1.8" fill="#9A3622"/><path d="M346 474 L346 467 L352 467 L356 461 L360 467 L366 467 L366 474" fill="none" stroke="#1C1714" stroke-width="1.15"/><circle cx="356" cy="471" r="1.8" fill="#9A3622"/>
+  </g>
+  <g stroke="#1C1714" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

@@ -7,6 +7,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "orunmila",
     slug: "orunmila",
+    imagePath: "/illustrations/nigerian/orunmila.svg",
     code: "ORUNMILA",
     name: "Orunmila",
     nativeName: "Ọ̀rúnmìlà",
@@ -22,7 +23,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Wisdom", "Ifá Divination", "Foresight", "Knowledge Systems", "Destiny"],
     symbols: ["Opon Ifá (divination tray)", "Ikin (sacred palm nuts)", "Opele chain", "Green & yellow ide beads"],
     accentColor: "#C69C4E",
-    imagePath: "/images/figures/orunmila.jpg",
     emblemGlyph: "OR",
     traitWeights: {
       intellect: 98,
@@ -85,6 +85,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "ogun",
     slug: "ogun",
+    imagePath: "/illustrations/nigerian/ogun.svg",
     code: "OGUN",
     name: "Ogun",
     nativeName: "Ògún",
@@ -100,7 +101,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Iron & Metallurgy", "Craftsmanship", "Technology", "Pathfinding", "Truth & Oaths"],
     symbols: ["Forged iron blade", "Anvil & tools", "Mariwo (palm fronds)", "Blacksmith furnace"],
     accentColor: "#B3743B",
-    imagePath: "/images/figures/ogun.jpg",
     emblemGlyph: "OG",
     traitWeights: {
       intellect: 62,
@@ -157,6 +157,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "sango",
     slug: "sango",
+    imagePath: "/illustrations/nigerian/sango.svg",
     code: "SANGO",
     name: "Sango",
     nativeName: "Ṣàngó",
@@ -172,7 +173,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Thunder & Fire", "Royal Authority", "Charismatic Leadership", "Retributive Justice", "Vitality"],
     symbols: ["Oshe Ṣàngó (double-headed dance wand)", "Crimson & white beads", "Bàtá drums", "Thunderstones (edùn àrá)"],
     accentColor: "#9E352F",
-    imagePath: "/images/figures/sango.jpg",
     emblemGlyph: "SA",
     traitWeights: {
       intellect: 56,
@@ -229,6 +229,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "obatala",
     slug: "obatala",
+    imagePath: "/illustrations/nigerian/obatala.svg",
     code: "OBATALA",
     name: "Obatala",
     nativeName: "Ọbàtálá",
@@ -244,7 +245,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Creation & Form", "Ethical Clarity", "Patience", "Sculpture & Craft", "Compassion"],
     symbols: ["White cloth (aṣọ funfun)", "Chalk (efun)", "Silver & ivory", "Sculpted clay"],
     accentColor: "#D8CFC0",
-    imagePath: "/images/figures/obatala.jpg",
     emblemGlyph: "OB",
     traitWeights: {
       intellect: 82,
@@ -301,6 +301,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "esu",
     slug: "esu",
+    imagePath: "/illustrations/nigerian/esu.svg",
     code: "ESU",
     name: "Esu",
     nativeName: "Èṣù-Ẹlẹ́gbára",
@@ -376,6 +377,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "osun",
     slug: "osun",
+    imagePath: "/illustrations/nigerian/osun.svg",
     code: "OSUN",
     name: "Osun",
     nativeName: "Ọ̀ṣun",
@@ -391,7 +393,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Diplomacy", "Sweet Waters", "Art & Beauty", "Prosperity", "Quiet Power"],
     symbols: ["Polished brass mirror (àwòjíjì)", "Brass bangles (ide)", "Peacock-feather fan (abẹ̀bẹ̀)", "Flowing river"],
     accentColor: "#D4A84E",
-    imagePath: "/images/figures/osun.jpg",
     emblemGlyph: "OS",
     traitWeights: {
       intellect: 66,
@@ -448,6 +449,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "oya",
     slug: "oya",
+    imagePath: "/illustrations/nigerian/oya.svg",
     code: "OYA",
     name: "Oya",
     nativeName: "Ọya",
@@ -519,6 +521,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "yemoja",
     slug: "yemoja",
+    imagePath: "/illustrations/nigerian/yemoja.svg",
     code: "YEMOJA",
     name: "Yemoja",
     nativeName: "Yemọja",
@@ -534,7 +537,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Nurturing", "Protection", "Maternal Waters", "Stewardship", "Continuity"],
     symbols: ["Ceremonial water pot", "Indigo adire cloth", "Clear crystal beads", "Silver bracelets"],
     accentColor: "#4F7496",
-    imagePath: "/images/figures/yemoja.jpg",
     emblemGlyph: "YE",
     traitWeights: {
       intellect: 58,
@@ -591,6 +593,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "moremi",
     slug: "moremi",
+    imagePath: "/illustrations/nigerian/moremi.svg",
     code: "MOREMI",
     name: "Moremi Ajasoro",
     nativeName: "Mọ́remí Àjàṣorò",
@@ -606,7 +609,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Civic Courage", "Intelligence Gathering", "Selfless Strategy", "Liberation", "Resolve"],
     symbols: ["Lit torch of Ile-Ife", "Coral beads", "Edi Festival flames"],
     accentColor: "#C47541",
-    imagePath: "/images/figures/moremi.jpg",
     emblemGlyph: "MO",
     traitWeights: {
       intellect: 78,
@@ -667,6 +669,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "agwu",
     slug: "agwu",
+    imagePath: "/illustrations/nigerian/agwu.svg",
     code: "AGWU",
     name: "Agwu",
     nativeName: "Agwụ / Agwụ Nsi",
@@ -682,7 +685,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Divination (Afa)", "Specialized Knowledge", "Healing & Herbs", "Creative Insight", "Complexity"],
     symbols: ["Afa divination beads", "White kaolin chalk (nzu)", "Carved dibia staff", "Medicinal herbs"],
     accentColor: "#C57C47",
-    imagePath: "/images/figures/agwu.jpg",
     emblemGlyph: "AG",
     traitWeights: {
       intellect: 98,
@@ -739,6 +741,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "ikenga",
     slug: "ikenga",
+    imagePath: "/illustrations/nigerian/ikenga.svg",
     code: "IKENGA",
     name: "Ikenga",
     nativeName: "Ìkenga",
@@ -754,7 +757,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Personal Achievement", "Industry", "Self-Reliance", "Right-Hand Strength", "Enterprise"],
     symbols: ["Carved horned figure", "Twin ram horns", "Ceremonial blade", "Ivory tusk"],
     accentColor: "#C88A3B",
-    imagePath: "/images/figures/ikenga.jpg",
     emblemGlyph: "IK",
     traitWeights: {
       intellect: 68,
@@ -811,6 +813,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "amadioha",
     slug: "amadioha",
+    imagePath: "/illustrations/nigerian/amadioha.svg",
     code: "AMADIOHA",
     name: "Amadioha",
     nativeName: "Amadịọha",
@@ -826,7 +829,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Thunder & Lightning", "Justice", "Oath-Keeping", "Moral Order", "Protection"],
     symbols: ["White ram", "Forged iron spear", "Lightning flash", "Chalk & camwood"],
     accentColor: "#B84933",
-    imagePath: "/images/figures/amadioha.jpg",
     emblemGlyph: "AM",
     traitWeights: {
       intellect: 60,
@@ -883,6 +885,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "ala",
     slug: "ala",
+    imagePath: "/illustrations/nigerian/ala.svg",
     code: "ALA",
     name: "Ala / Ani",
     nativeName: "Àlà / Ànị̀",
@@ -898,7 +901,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["Earth & Fertility", "Morality (Omenala)", "Community Law", "Creativity", "Ancestral Continuity"],
     symbols: ["Rich earth & yam harvest", "Mbari ceremonial house", "Nzu chalk", "Sacred python (eke in select areas)"],
     accentColor: "#B36A3E",
-    imagePath: "/images/figures/ala.jpg",
     emblemGlyph: "AL",
     traitWeights: {
       intellect: 70,
@@ -955,6 +957,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "anyanwu",
     slug: "anyanwu",
+    imagePath: "/illustrations/nigerian/anyanwu.svg",
     code: "ANYANWU",
     name: "Anyanwu",
     nativeName: "Anyanwụ",
@@ -970,7 +973,6 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
     domains: ["The Sun", "Light & Clarity", "Vitality", "Truth", "Renewal"],
     symbols: ["Morning sunrays", "Igbo-Ukwu bronze sun spiral", "White chalk (nzu)", "Open horizon"],
     accentColor: "#DDB66A",
-    imagePath: "/images/figures/anyanwu.jpg",
     emblemGlyph: "AN",
     traitWeights: {
       intellect: 76,
@@ -1031,6 +1033,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "bayajidda",
     slug: "bayajidda",
+    imagePath: "/illustrations/nigerian/bayajidda.svg",
     code: "BAYAJIDDA",
     name: "Bayajidda",
     nativeName: "Bayajidda (Abuyazidu)",
@@ -1102,6 +1105,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "daurama",
     slug: "daurama",
+    imagePath: "/illustrations/nigerian/daurama.svg",
     code: "DAURAMA",
     name: "Queen Daurama",
     nativeName: "Magajiya Daurama",
@@ -1173,6 +1177,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "gizo",
     slug: "gizo",
+    imagePath: "/illustrations/nigerian/gizo.svg",
     code: "GIZO",
     name: "Gizo",
     nativeName: "Gizo (Spider of Tatsuniya)",
@@ -1244,6 +1249,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "amina",
     slug: "amina",
+    imagePath: "/illustrations/nigerian/amina.svg",
     code: "AMINA",
     name: "Queen Amina",
     nativeName: "Sarauniya Amina ta Zazzau",
@@ -1319,6 +1325,7 @@ export const NIGERIAN_FIGURES: MythologicalFigure[] = [
   {
     id: "idia",
     slug: "idia",
+    imagePath: "/illustrations/nigerian/idia.svg",
     code: "IDIA",
     name: "Iyoba Idia",
     nativeName: "Ìyọ̀ba Idia of Benin",

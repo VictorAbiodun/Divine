@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="idia">
+  <defs>
+    <pattern id="grain-idia" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.7" fill="#1B1614" fill-opacity="0.12"/>
+      <circle cx="7" cy="7" r="0.7" fill="#8C5B28" fill-opacity="0.11"/>
+    </pattern>
+    <clipPath id="inner-idia"><rect x="20" y="20" width="360" height="460" rx="2"/></clipPath>
+  </defs>
+  <rect width="400" height="500" fill="#F5EFE2"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1B1614" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1B1614" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-idia)">
+    
+    <rect x="20" y="44" width="360" height="412" fill="#8C5B28" fill-opacity="0.1"/>
+    <rect x="34" y="56" width="332" height="388" fill="none" stroke="#8C5B28" stroke-width="1.2"/>
+    <g transform="translate(62,84)" stroke="#8C5B28" stroke-width="1.2" fill="none">
+      <ellipse cx="0" cy="-9" rx="4" ry="8"/><ellipse cx="0" cy="9" rx="4" ry="8"/>
+      <ellipse cx="-9" cy="0" rx="8" ry="4"/><ellipse cx="9" cy="0" rx="8" ry="4"/>
+      <circle cx="0" cy="0" r="2.5" fill="#9B2B1E" stroke="none"/>
+    </g><g transform="translate(338,84)" stroke="#8C5B28" stroke-width="1.2" fill="none">
+      <ellipse cx="0" cy="-9" rx="4" ry="8"/><ellipse cx="0" cy="9" rx="4" ry="8"/>
+      <ellipse cx="-9" cy="0" rx="8" ry="4"/><ellipse cx="9" cy="0" rx="8" ry="4"/>
+      <circle cx="0" cy="0" r="2.5" fill="#9B2B1E" stroke="none"/>
+    </g><g transform="translate(62,416)" stroke="#8C5B28" stroke-width="1.2" fill="none">
+      <ellipse cx="0" cy="-9" rx="4" ry="8"/><ellipse cx="0" cy="9" rx="4" ry="8"/>
+      <ellipse cx="-9" cy="0" rx="8" ry="4"/><ellipse cx="9" cy="0" rx="8" ry="4"/>
+      <circle cx="0" cy="0" r="2.5" fill="#9B2B1E" stroke="none"/>
+    </g><g transform="translate(338,416)" stroke="#8C5B28" stroke-width="1.2" fill="none">
+      <ellipse cx="0" cy="-9" rx="4" ry="8"/><ellipse cx="0" cy="9" rx="4" ry="8"/>
+      <ellipse cx="-9" cy="0" rx="8" ry="4"/><ellipse cx="9" cy="0" rx="8" ry="4"/>
+      <circle cx="0" cy="0" r="2.5" fill="#9B2B1E" stroke="none"/>
+    </g>
+
+    <!-- Dark Benin royal niche medallion elevating the carved ivory pendant -->
+    <ellipse cx="200" cy="244" rx="120" ry="158" fill="#1B1614" fill-opacity="0.9"/>
+    <ellipse cx="200" cy="244" rx="112" ry="150" fill="none" stroke="#8C5B28" stroke-width="1.2"/>
+
+    <!-- 16TH-CENTURY CARVED IVORY PENDANT MASK OF IYOBA IDIA -->
+    <g>
+      <!-- Openwork carved ivory lower collar & coral braid -->
+      <path d="M128 310 C128 364 162 384 200 386 C238 384 272 364 272 310 L260 310 C258 348 232 366 200 368 C168 366 142 348 140 310 Z" fill="#E6DAC4" stroke="#1B1614" stroke-width="1.6"/>
+      <circle cx="133.6" cy="345.6" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="141.2" cy="350.8" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="150.6" cy="355.4" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="161.5" cy="359.0" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="173.7" cy="361.8" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="186.6" cy="363.4" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="200.0" cy="364.0" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="213.4" cy="363.4" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="226.3" cy="361.8" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="238.5" cy="359.0" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="249.4" cy="355.4" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="258.8" cy="350.8" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/><circle cx="266.4" cy="345.6" r="4.5" fill="none" stroke="#8C5B28" stroke-width="1.4"/>
+
+      <!-- Elongated Graceful Ivory Mask Oval -->
+      <path d="M134 198 C134 134 162 110 200 110 C238 110 266 134 266 198 C266 280 234 344 200 348 C166 344 134 280 134 198 Z" fill="#F5EFE2" stroke="#1B1614" stroke-width="2"/>
+      <!-- Subtle sculpted ivory half-shadow plane on right cheek -->
+      <path d="M200 180 C230 180 262 186 262 204 C262 276 232 338 200 344 Z" fill="#E6DAC4" fill-opacity="0.45"/>
+
+      <!-- Curved Reticulated Okuku Coral-Bead Headdress -->
+      <path d="M134 192 C132 130 162 106 200 106 C238 106 268 130 266 192 C240 176 160 176 134 192 Z" fill="#E6DAC4" stroke="#1B1614" stroke-width="1.8"/>
+      <circle cx="150.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="162.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="174.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="186.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="198.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="210.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="222.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="234.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="246.0" cy="132" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="143.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="155.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="167.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="179.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="191.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="203.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="215.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="227.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="239.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="251.5" cy="143" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="137.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="149.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="161.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="173.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="185.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="197.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="209.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="221.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="233.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="245.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="257.0" cy="154" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="130.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="142.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="154.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="166.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="178.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="190.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="202.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="214.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="226.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="238.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="250.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="262.5" cy="165" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="124.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="136.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="148.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="160.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="172.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="184.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="196.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="208.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="220.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="232.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="244.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="256.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/><circle cx="268.0" cy="176" r="2.2" fill="#9B2B1E" stroke="#1B1614" stroke-width="0.6"/>
+      <g transform="translate(140,112.8)">
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" fill="#8C5B28" stroke="#1B1614" stroke-width="1.2"/>
+        <path d="M-4.5 1 L4.5 1 L3.5 13 L-3.5 13 Z" fill="#1B1614"/>
+      </g><g transform="translate(155,109.6)">
+        <path d="M0 -13 C4.5 -5 4.5 5 0 13 C-4.5 5 -4.5 -5 0 -13 Z" fill="#9B2B1E" stroke="#1B1614" stroke-width="1.1"/>
+      </g><g transform="translate(170,106.4)">
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" fill="#8C5B28" stroke="#1B1614" stroke-width="1.2"/>
+        <path d="M-4.5 1 L4.5 1 L3.5 13 L-3.5 13 Z" fill="#1B1614"/>
+      </g><g transform="translate(185,103.2)">
+        <path d="M0 -13 C4.5 -5 4.5 5 0 13 C-4.5 5 -4.5 -5 0 -13 Z" fill="#9B2B1E" stroke="#1B1614" stroke-width="1.1"/>
+      </g><g transform="translate(200,100)">
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" fill="#8C5B28" stroke="#1B1614" stroke-width="1.2"/>
+        <path d="M-4.5 1 L4.5 1 L3.5 13 L-3.5 13 Z" fill="#1B1614"/>
+      </g><g transform="translate(215,103.2)">
+        <path d="M0 -13 C4.5 -5 4.5 5 0 13 C-4.5 5 -4.5 -5 0 -13 Z" fill="#9B2B1E" stroke="#1B1614" stroke-width="1.1"/>
+      </g><g transform="translate(230,106.4)">
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" fill="#8C5B28" stroke="#1B1614" stroke-width="1.2"/>
+        <path d="M-4.5 1 L4.5 1 L3.5 13 L-3.5 13 Z" fill="#1B1614"/>
+      </g><g transform="translate(245,109.6)">
+        <path d="M0 -13 C4.5 -5 4.5 5 0 13 C-4.5 5 -4.5 -5 0 -13 Z" fill="#9B2B1E" stroke="#1B1614" stroke-width="1.1"/>
+      </g><g transform="translate(260,112.8)">
+        <ellipse cx="0" cy="-7" rx="5" ry="6.5" fill="#8C5B28" stroke="#1B1614" stroke-width="1.2"/>
+        <path d="M-4.5 1 L4.5 1 L3.5 13 L-3.5 13 Z" fill="#1B1614"/>
+      </g>
+
+      <!-- Ikharo Forehead Marks (4 subtle coral incisions above each brow + 2 central iron inlays) -->
+      <g stroke="#9B2B1E" stroke-width="1.7" stroke-linecap="round">
+        <line x1="168" y1="196" x2="168" y2="208"/><line x1="174" y1="196" x2="174" y2="208"/><line x1="180" y1="196" x2="180" y2="208"/>
+        <line x1="220" y1="196" x2="220" y2="208"/><line x1="226" y1="196" x2="226" y2="208"/><line x1="232" y1="196" x2="232" y2="208"/>
+      </g>
+      <rect x="194" y="192" width="4" height="20" rx="1.8" fill="#1B1614"/>
+      <rect x="202" y="192" width="4" height="20" rx="1.8" fill="#1B1614"/>
+
+      <!-- Serene Heavy-Lidded Sculptural Benin Eyes (poised downward gaze — never wide/surprised!) -->
+      <path d="M154 226 Q172 215 190 226 M210 226 Q228 215 246 226" fill="none" stroke="#1B1614" stroke-width="1.8"/>
+      <path d="M156 234 Q173 226 189 234 Q173 243 156 234 Z" fill="#F5EFE2" stroke="#1B1614" stroke-width="1.6"/>
+      <path d="M211 234 Q227 226 244 234 Q227 243 211 234 Z" fill="#F5EFE2" stroke="#1B1614" stroke-width="1.6"/>
+      <!-- Upper eyelid fold & poised iron inlay pupils -->
+      <path d="M157 233 Q173 230 188 233 M212 233 Q227 230 243 233" fill="none" stroke="#1B1614" stroke-width="1.6"/>
+      <circle cx="173" cy="235" r="3.4" fill="#1B1614"/>
+      <circle cx="227" cy="235" r="3.4" fill="#1B1614"/>
+
+      <!-- Sculpted Classical Benin Nose & Composed Full Lips -->
+      <path d="M200 222 L193 266 Q200 274 207 266 L200 222" fill="#E6DAC4" fill-opacity="0.55" stroke="#1B1614" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M189 266 Q193 271 196 268 M211 266 Q207 271 204 268" fill="none" stroke="#1B1614" stroke-width="1.3"/>
+      <path d="M178 296 Q189 289 200 294 Q211 289 222 296 Q200 314 178 296 Z" fill="#E6DAC4" stroke="#1B1614" stroke-width="1.6"/>
+      <path d="M180 297 Q200 301 220 297" fill="none" stroke="#1B1614" stroke-width="1.1"/>
+    </g>
+
+    <g transform="translate(200,420)" fill="none" stroke="#1B1614" stroke-width="1.5">
+      <line x1="-42" y1="0" x2="42" y2="0" stroke="#8C5B28"/>
+      <polygon points="0,-8 8,0 0,8 -8,0" fill="#9B2B1E" stroke="#1B1614"/>
+    </g>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#8C5B28" fill-opacity="0.1"/><line x1="20" y1="20" x2="380" y2="20" stroke="#1B1614" stroke-width="1"/><line x1="20" y1="44" x2="380" y2="44" stroke="#1B1614" stroke-width="1"/><ellipse cx="28" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="28" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="52" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="52" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="76" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="76" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="100" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="100" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="124" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="124" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="148" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="148" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="172" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="172" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="196" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="196" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="220" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="220" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="244" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="244" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="268" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="268" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="292" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="292" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="316" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="316" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="340" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="340" cy="32" r="2.2" fill="#8C5B28"/><ellipse cx="364" cy="32" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="364" cy="32" r="2.2" fill="#8C5B28"/>
+    <rect x="20" y="456" width="360" height="24" fill="#8C5B28" fill-opacity="0.1"/><line x1="20" y1="456" x2="380" y2="456" stroke="#1B1614" stroke-width="1"/><line x1="20" y1="480" x2="380" y2="480" stroke="#1B1614" stroke-width="1"/><ellipse cx="28" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="28" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="52" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="52" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="76" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="76" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="100" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="100" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="124" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="124" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="148" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="148" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="172" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="172" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="196" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="196" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="220" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="220" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="244" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="244" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="268" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="268" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="292" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="292" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="316" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="316" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="340" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="340" cy="468" r="2.2" fill="#8C5B28"/><ellipse cx="364" cy="468" rx="11" ry="7" fill="none" stroke="#1B1614" stroke-width="1.2"/><circle cx="364" cy="468" r="2.2" fill="#8C5B28"/>
+  </g>
+  <g stroke="#1B1614" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

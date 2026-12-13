@@ -15,12 +15,12 @@ export const MYTHOLOGIES: MythologyCategoryMeta[] = [
     region: "West Africa — Nigeria",
     description:
       "Our flagship personality reading draws across distinct Nigerian cultural worlds—Yoruba Orisha traditions, Igbo cosmology and personal archetypes, Hausa royal chronicles and oral folklore, and Benin court history—without blending them into a single religion.",
-    accentHex: "#C69C4E",
-    secondaryHex: "#A24A2E",
+    accentHex: "#9E3B24",
+    secondaryHex: "#1B2D48",
     motifKey: "nigerian",
-    heroImage: "/images/hero/nigerian-pantheon-hero.jpg",
+    heroImage: "/illustrations/nigerian/orunmila.svg",
     featured: true,
-    questionCount: 20,
+    questionCount: 16,
     culturalNote:
       "Each figure is grounded in its own ethnic, historical, and linguistic lineage—distinguishing deities, Orishas, Alusi spirits, historical queens, legendary founders, and folkloric figures.",
   },

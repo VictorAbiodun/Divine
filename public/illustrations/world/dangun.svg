@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="dangun">
+  <defs>
+    <clipPath id="inner-dangun"><rect x="20" y="20" width="360" height="460" rx="2"/></clipPath>
+  </defs>
+  <rect width="400" height="500" fill="#F5F0E6"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1B1A18" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1B1A18" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-dangun)">
+    
+    <circle cx="102" cy="116" r="32" fill="#A23526" stroke="#1B1A18" stroke-width="1.8"/>
+    <circle cx="298" cy="116" r="32" fill="#F5F0E6" stroke="#1B1A18" stroke-width="1.8"/>
+    <polygon points="20,384 78,224 136,384" fill="#1D3958" fill-opacity="0.28" stroke="#1B1A18" stroke-width="1.6"/>
+    <polygon points="264,384 322,224 380,384" fill="#1D3958" fill-opacity="0.28" stroke="#1B1A18" stroke-width="1.6"/>
+    <polygon points="88,384 156,192 224,384" fill="#2D5540" fill-opacity="0.24" stroke="#1B1A18" stroke-width="1.6"/>
+    <polygon points="176,384 244,192 312,384" fill="#2D5540" fill-opacity="0.24" stroke="#1B1A18" stroke-width="1.6"/>
+    <polygon points="116,384 200,148 284,384" fill="#1D3958" stroke="#1B1A18" stroke-width="2"/>
+    <g transform="translate(200,152)">
+      <path d="M-8 66 L-4 0 L4 0 L8 66 Z" fill="#BD8B3A" stroke="#1B1A18" stroke-width="1.6"/>
+      <ellipse cx="0" cy="-22" rx="46" ry="28" fill="#2D5540" stroke="#1B1A18" stroke-width="1.8"/>
+      <ellipse cx="-30" cy="-6" rx="28" ry="18" fill="#2D5540" stroke="#1B1A18" stroke-width="1.6"/>
+      <ellipse cx="30" cy="-6" rx="28" ry="18" fill="#2D5540" stroke="#1B1A18" stroke-width="1.6"/>
+      <path d="M-24 -22 Q0 -34 24 -22 M-18 -8 Q0 -18 18 -8" fill="none" stroke="#F5F0E6" stroke-width="1.3"/>
+    </g>
+    <circle cx="200" cy="316" r="46" fill="#BD8B3A" stroke="#1B1A18" stroke-width="2"/>
+    <circle cx="200" cy="316" r="34" fill="#F5F0E6" stroke="#1B1A18" stroke-width="1.2"/>
+    <polygon points="200,284 226,316 200,348 174,316" fill="none" stroke="#A23526" stroke-width="1.6"/>
+    <circle cx="200" cy="316" r="7" fill="#1B1A18"/>
+    <path d="M20 404 Q60 384 100 404 T180 404 T260 404 T340 404 T380 404" fill="none" stroke="#1D3958" stroke-width="2.2"/>
+    <path d="M20 424 Q60 404 100 424 T180 424 T260 424 T340 424 T380 424" fill="none" stroke="#2D5540" stroke-width="1.5"/>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#1D3958" fill-opacity="0.08"/>
+      <line x1="20" y1="20" x2="380" y2="20" stroke="#1B1A18" stroke-width="1"/>
+      <line x1="20" y1="44" x2="380" y2="44" stroke="#1B1A18" stroke-width="1"/><circle cx="36" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="36" cy="32" r="2.2" fill="#A23526"/><circle cx="68" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="68" cy="32" r="2.2" fill="#A23526"/><circle cx="100" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="100" cy="32" r="2.2" fill="#A23526"/><circle cx="132" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="132" cy="32" r="2.2" fill="#A23526"/><circle cx="164" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="164" cy="32" r="2.2" fill="#A23526"/><circle cx="196" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="196" cy="32" r="2.2" fill="#A23526"/><circle cx="228" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="228" cy="32" r="2.2" fill="#A23526"/><circle cx="260" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="260" cy="32" r="2.2" fill="#A23526"/><circle cx="292" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="292" cy="32" r="2.2" fill="#A23526"/><circle cx="324" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="324" cy="32" r="2.2" fill="#A23526"/><circle cx="356" cy="32" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="356" cy="32" r="2.2" fill="#A23526"/>
+    <rect x="20" y="456" width="360" height="24" fill="#1D3958" fill-opacity="0.08"/>
+      <line x1="20" y1="456" x2="380" y2="456" stroke="#1B1A18" stroke-width="1"/>
+      <line x1="20" y1="480" x2="380" y2="480" stroke="#1B1A18" stroke-width="1"/><circle cx="36" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="36" cy="468" r="2.2" fill="#A23526"/><circle cx="68" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="68" cy="468" r="2.2" fill="#A23526"/><circle cx="100" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="100" cy="468" r="2.2" fill="#A23526"/><circle cx="132" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="132" cy="468" r="2.2" fill="#A23526"/><circle cx="164" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="164" cy="468" r="2.2" fill="#A23526"/><circle cx="196" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="196" cy="468" r="2.2" fill="#A23526"/><circle cx="228" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="228" cy="468" r="2.2" fill="#A23526"/><circle cx="260" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="260" cy="468" r="2.2" fill="#A23526"/><circle cx="292" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="292" cy="468" r="2.2" fill="#A23526"/><circle cx="324" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="324" cy="468" r="2.2" fill="#A23526"/><circle cx="356" cy="468" r="6" fill="none" stroke="#2D5540" stroke-width="1.2"/><circle cx="356" cy="468" r="2.2" fill="#A23526"/>
+  </g>
+  <g stroke="#1B1A18" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

@@ -1,529 +1,233 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Compass, Share2, Sparkles, Layers } from "lucide-react";
-import { MYTHOLOGIES, NIGERIAN_TRADITIONS } from "@/data/mythologies";
+import { MYTHOLOGIES } from "@/data/mythologies";
+import { FIGURES_BY_MYTHOLOGY } from "@/data/figures";
 import {
-  NIGERIAN_FIGURES,
-  getPopularHomepageFigures,
-} from "@/data/figures";
-import { CulturalMotif } from "@/components/ui/CulturalMotif";
-import { FigurePortrait } from "@/components/ui/FigurePortrait";
-import { TraditionBadge } from "@/components/ui/TraditionBadge";
-import { MythologyCardArt } from "@/components/ui/MythologyCardArt";
+  LiveScenarioPreview,
+  TraditionsPeekSection,
+} from "@/components/home/HomeInteractiveSections";
 
-const NIGERIAN_SHOWCASE_IDS = [
-  "orunmila",
-  "ikenga",
-  "sango",
-  "ala",
-  "ogun",
-  "osun",
+const FEATURED_FIGURES = [
+  {
+    slug: "orunmila",
+    name: "Orunmila",
+    meta: "Yoruba · Orisha",
+    line: "Ifa divination, pattern recognition, patience and long-range counsel.",
+    src: "/illustrations/nigerian/orunmila.svg",
+  },
+  {
+    slug: "ikenga",
+    name: "Ikenga",
+    meta: "Igbo · Personal archetype",
+    line: "Personal enterprise, industry, self-mastery and earned accomplishment.",
+    src: "/illustrations/nigerian/ikenga.svg",
+  },
+  {
+    slug: "daurama",
+    name: "Queen Daurama",
+    meta: "Hausa · Legendary queen",
+    line: "Constitutional statesmanship, institutional continuity and calm alliance-building.",
+    src: "/illustrations/nigerian/daurama.svg",
+  },
+  {
+    slug: "idia",
+    name: "Iyoba Idia",
+    meta: "Edo / Benin · Queen Mother",
+    line: "Strategic foresight, political courage and enduring cultural stewardship.",
+    src: "/illustrations/nigerian/idia.svg",
+  },
 ];
 
-const HOW_IT_WORKS_STEPS = [
-  {
-    step: "01",
-    title: "Answer the scenarios",
-    description:
-      "Respond to twenty grounded dilemmas—how you navigate broken systems, rare insight, conflict, and risk—without obvious deity labels.",
-    icon: Compass,
-  },
-  {
-    step: "02",
-    title: "Map your 12-dimension pattern",
-    description:
-      "Our weighted scoring engine evaluates your complete answer signature across twelve behavioral dimensions, from foresight and craftsmanship to moral conviction.",
-    icon: Layers,
-  },
-  {
-    step: "03",
-    title: "Meet your mythological counterpart",
-    description:
-      "Uncover your closest match, two secondary resonances, specific reasoning tied to your choices, and documented cultural history with academic sources.",
-    icon: Sparkles,
-  },
-  {
-    step: "04",
-    title: "Share your result card",
-    description:
-      "Generate a bespoke WhatsApp Status portrait and unique shareable link so friends can preview your archetype and discover their own.",
-    icon: Share2,
-  },
-];
+const WORLD_THUMBS: Record<string, string> = {
+  greek: "/illustrations/world/athena.svg",
+  egyptian: "/illustrations/world/thoth.svg",
+  norse: "/illustrations/world/odin.svg",
+  hindu: "/illustrations/world/saraswati.svg",
+  chinese: "/illustrations/world/sun-wukong.svg",
+  korean: "/illustrations/world/dangun.svg",
+  japanese: "/illustrations/world/amaterasu.svg",
+};
 
 export default function HomePage() {
-  const nigerianShowcase = NIGERIAN_SHOWCASE_IDS.map((id) =>
-    NIGERIAN_FIGURES.find((f) => f.id === id),
-  ).filter((f): f is (typeof NIGERIAN_FIGURES)[number] => Boolean(f));
-
   const worldMythologies = MYTHOLOGIES.filter((m) => m.id !== "nigerian");
-  const popularFigures = getPopularHomepageFigures().slice(0, 8);
 
   return (
-    <div className="bg-[#0A0908] text-[#F4EFE6]">
-      {/* =====================================================================
-          1. HERO SECTION — Full-height museum exhibition opening (100svh)
-      ===================================================================== */}
-      <section className="relative min-h-[calc(100svh-4rem)] flex items-center overflow-hidden border-b border-[#25201B]">
-        {/* Background museum oil artwork */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero/nigerian-pantheon-hero.jpg"
-            alt="Cast brass royal sculptural silhouette emerging from obsidian shadow with antique bronze light"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-80"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/88 to-[#0A0908]/35"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0A0908] via-transparent to-[#0A0908]/50"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="max-w-2xl space-y-7">
-            <div className="inline-flex items-center gap-3 border border-[#3A3126] bg-[#12100E]/85 px-3.5 py-1.5 text-xs text-[#D8C5A0]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C69C4E]" />
-              Featured Experience: Nigerian Mythology (18 Archetypes)
-            </div>
-
-            <h1 className="font-display text-5xl font-medium leading-[1.03] tracking-tight text-[#F4EFE6] sm:text-6xl lg:text-7xl">
-              WHAT FORCE SHAPES YOUR NATURE?
-            </h1>
-
-            <p className="max-w-xl text-base leading-relaxed text-[#CFC6B6] sm:text-lg">
-              Across generations and civilisations, stories have given names to
-              the forces that shape human nature. Discover the mythological
-              figure whose story mirrors yours.
-            </p>
-
-            <div className="flex flex-col gap-3.5 pt-2 sm:flex-row sm:items-center">
-              <Link
-                href="/test/nigerian"
-                className="btn-tactile inline-flex items-center justify-center gap-2.5 bg-[#C69C4E] px-7 py-4 text-xs font-semibold tracking-[0.14em] uppercase text-[#0A0908] hover:bg-[#DDB66A]"
-              >
-                Discover Your Archetype
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="#nigerian-mythology"
-                className="btn-tactile inline-flex items-center justify-center border border-[#3E352B] bg-[#141210]/80 px-6 py-4 text-xs font-medium tracking-[0.12em] uppercase text-[#EFE9DC] hover:border-[#C69C4E] hover:text-[#DDB66A]"
-              >
-                Explore Nigerian Heritage
-              </Link>
-            </div>
-
-            {/* Grounded factual proof strip */}
-            <div className="grid grid-cols-3 gap-6 border-t border-[#2B241D] pt-7 max-w-lg">
-              <div>
-                <p className="font-display text-2xl sm:text-3xl text-[#DDB66A]">
-                  18
-                </p>
-                <p className="text-xs text-[#A59A89] mt-0.5">
-                  Nigerian figures across 4 traditions
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl sm:text-3xl text-[#DDB66A]">
-                  12
-                </p>
-                <p className="text-xs text-[#A59A89] mt-0.5">
-                  Weighted personality dimensions
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl sm:text-3xl text-[#DDB66A]">
-                  8
-                </p>
-                <p className="text-xs text-[#A59A89] mt-0.5">
-                  World mythological archives
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          2. NIGERIAN MYTHOLOGY FEATURE — Flagship Exhibition Showcase
-      ===================================================================== */}
-      <section
-        id="nigerian-mythology"
-        className="scroll-mt-20 surface-grain border-b border-[#25201B] bg-[#0F0D0B] py-20 sm:py-28"
-      >
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7 space-y-5">
-              <p className="text-sm font-medium text-[#C69C4E]">
-                Primary Collection — West Africa
-              </p>
-              <h2 className="font-display text-4xl font-medium leading-[1.08] text-[#F4EFE6] sm:text-5xl lg:text-[3.35rem]">
-                START WITH THE STORIES OF OUR LAND.
-              </h2>
-              <p className="max-w-2xl text-base leading-relaxed text-[#C2B8A8]">
-                Nigerian oral history is not one monolith. Our flagship reading
-                honors Yoruba Orisha philosophy, Igbo cosmology and personal
-                archetypes, Hausa royal chronicles and folklore, and Benin court
-                strategy—each grounded in its own cultural lineage and scholarly
-                record.
+    <div className="bg-[#F3EFE8] text-[#1D1B18]">
+      {/* ===================================================================
+          SCREEN 1 — HERO TRIPTYCH (3-column editorial collage)
+      =================================================================== */}
+      <section className="min-h-[calc(100svh-72px)] flex items-center py-10 lg:py-12">
+        <div className="wrap">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            {/* Left column: Plain direct H1 + single crisp fact */}
+            <div className="lg:col-span-3 space-y-4">
+              <h1 className="font-display text-[42px] sm:text-[50px] lg:text-[54px] leading-[1.03] tracking-[-0.025em] text-[#1D1B18]">
+                Nigerian mythology personality test
+              </h1>
+              <p className="text-[16px] leading-[1.55] text-[#66635F] max-w-[30ch]">
+                Sixteen quick scenarios across Yoruba, Igbo, Hausa and Edo
+                traditions — plus seven world mythologies.
               </p>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col gap-3 sm:flex-row lg:justify-end">
+            {/* Center column: Four handcrafted editorial print plates */}
+            <div className="lg:col-span-6">
+              <div className="grid grid-cols-2 gap-4 sm:gap-5 max-w-[560px] mx-auto">
+                <Link
+                  href="/archetype/orunmila"
+                  className="group aspect-[4/5] overflow-hidden rounded-[6px] border border-[#1D1B18]/12 bg-[#FAF7F0] shadow-[0_14px_34px_-22px_rgba(29,27,24,0.34)] lg:translate-y-3"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/illustrations/nigerian/orunmila.svg"
+                    alt="Orunmila Yoruba Opon Ifa woodcut plate"
+                    className="h-full w-full object-contain block transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </Link>
+                <Link
+                  href="/archetype/amina"
+                  className="group aspect-[4/5] overflow-hidden rounded-[6px] border border-[#1D1B18]/12 bg-[#FAF7F0] shadow-[0_14px_34px_-22px_rgba(29,27,24,0.34)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/illustrations/nigerian/amina.svg"
+                    alt="Queen Amina Hausa Zazzau woodcut plate"
+                    className="h-full w-full object-contain block transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </Link>
+                <Link
+                  href="/archetype/ikenga"
+                  className="group aspect-[4/5] overflow-hidden rounded-[6px] border border-[#1D1B18]/12 bg-[#FAF7F0] shadow-[0_14px_34px_-22px_rgba(29,27,24,0.34)] lg:translate-y-3"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/illustrations/nigerian/ikenga.svg"
+                    alt="Ikenga Igbo Uli woodcut plate"
+                    className="h-full w-full object-contain block transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </Link>
+                <Link
+                  href="/archetype/idia"
+                  className="group aspect-[4/5] overflow-hidden rounded-[6px] border border-[#1D1B18]/12 bg-[#FAF7F0] shadow-[0_14px_34px_-22px_rgba(29,27,24,0.34)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/illustrations/nigerian/idia.svg"
+                    alt="Iyoba Idia Benin ivory relief plate"
+                    className="h-full w-full object-contain block transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right column: Single consistent primary CTA + quiet browse link */}
+            <div className="lg:col-span-3 flex flex-col items-stretch lg:items-end gap-4">
               <Link
                 href="/test/nigerian"
-                className="btn-tactile inline-flex items-center justify-center gap-2 bg-[#C69C4E] px-6 py-3.5 text-xs font-semibold tracking-[0.13em] uppercase text-[#0A0908] hover:bg-[#DDB66A]"
+                className="btn-primary h-[60px] px-7 text-[17px] w-full lg:w-auto"
               >
-                Begin Nigerian Test
-                <ArrowRight className="h-4 w-4" />
+                <span>Take the test</span>
+                <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/mythology/nigerian"
-                className="btn-tactile inline-flex items-center justify-center border border-[#3B3228] px-6 py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-[#F4EFE6] hover:border-[#C69C4E] hover:text-[#DDB66A]"
+                className="link-editorial text-[15px] text-[#66635F] self-center lg:self-end"
               >
-                Explore Nigerian Mythology
+                <span>Browse all 19 figures</span>
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
-
-          <div className="my-10 text-[#C69C4E]">
-            <CulturalMotif variant="nigerian" className="w-full h-5" />
-          </div>
-
-          {/* 6 Bespoke Oil-Portrait Exhibition Plates */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {nigerianShowcase.map((figure) => (
-              <Link
-                key={figure.id}
-                href={`/archetype/${figure.slug}`}
-                className="group card-lift flex flex-col border border-[#2A241E] bg-[#141210] overflow-hidden hover:border-[#C69C4E]/60"
-              >
-                <div className="relative">
-                  <FigurePortrait
-                    figure={figure}
-                    aspect="portrait"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="border-0 border-b border-[#2A241E]"
-                  />
-                  <div className="absolute left-3.5 top-3.5">
-                    <TraditionBadge classification={figure.classification} />
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5 space-y-3">
-                  <div>
-                    <p className="text-xs text-[#A89B87]">
-                      {figure.culturalOrigin}
-                    </p>
-                    <h3 className="font-display text-2xl font-medium text-[#F4EFE6] mt-1 group-hover:text-[#DDB66A] transition-colors">
-                      {figure.name}
-                    </h3>
-                    <p className="text-sm font-medium text-[#C69C4E] mt-0.5">
-                      {figure.title}
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#BEB4A4] line-clamp-2">
-                      {figure.shortSummary}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#241F1A]">
-                    {figure.domains.slice(0, 3).map((domain) => (
-                      <span
-                        key={domain}
-                        className="text-[11px] text-[#9E9280] bg-[#1C1814] px-2 py-0.5"
-                      >
-                        {domain}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          2B. DISTINCT NIGERIAN CULTURAL TRADITIONS — Warm Archival Parchment Spread
-      ===================================================================== */}
-      <section className="parchment-grain border-b border-[#CFC2AD] py-20 sm:py-24">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-3xl space-y-4">
-            <p className="text-sm font-medium text-[#8C4327]">
-              Distinct Traditions — Never Flattened
-            </p>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-[#181410] sm:text-5xl">
-              Explore Yoruba, Igbo, Hausa &amp; Edo Lineages Individually
+      {/* ===================================================================
+          SCREEN 2 — LIVE SCENARIO PREVIEW (Surface ground #E7E3DC)
+      =================================================================== */}
+      <section className="border-t border-[#1D1B18]/10 bg-[#E7E3DC] py-20 lg:py-24">
+        <div className="wrap space-y-10">
+          <div className="max-w-[720px] space-y-3">
+            <h2 className="font-display text-[38px] sm:text-[48px] leading-[1.08] tracking-[-0.02em]">
+              Sixteen quick scenarios, not personality labels
             </h2>
-            <p className="text-base leading-relaxed text-[#4C4339]">
-              Every community across Nigeria carries its own cosmology, royal
-              chronicles, artistic grammar, and storytelling tradition. Browse
-              each heritage archive separately or take a focused assessment
-              within a single tradition.
+            <p className="text-[18px] leading-[1.5] text-[#4E4B47]">
+              Short everyday choices that take about a minute — every tap weights
+              twelve dimensions at once so no answer points straight to one figure.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {NIGERIAN_TRADITIONS.map((tradition) => {
-              const count = NIGERIAN_FIGURES.filter(
-                (f) => f.subTradition === tradition.id,
-              ).length;
-              return (
-                <div
-                  key={tradition.id}
-                  className="flex flex-col justify-between border border-[#CBBDA6] bg-[#FAF6EE] p-6 sm:p-8"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs font-medium text-[#6C5E4E]">
-                        {tradition.region}
-                      </span>
-                      <span className="border border-[#CBBDA6] bg-[#EFE7D7] px-2.5 py-0.5 text-xs font-medium text-[#3D3328]">
-                        {count} {count === 1 ? "Figure" : "Figures"}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-3xl font-semibold text-[#181410]">
-                      {tradition.name}
-                    </h3>
-
-                    <div style={{ color: tradition.secondaryHex }}>
-                      <CulturalMotif
-                        variant={tradition.motifKey}
-                        className="w-full h-4"
-                      />
-                    </div>
-
-                    <p className="text-sm font-medium text-[#7A3F26]">
-                      {tradition.tagline}
-                    </p>
-
-                    <p className="text-sm leading-relaxed text-[#4A4137]">
-                      {tradition.description}
-                    </p>
-
-                    <p className="text-xs leading-relaxed text-[#6E6153] border-l-2 border-[#C69C4E] pl-3">
-                      <strong className="font-medium text-[#3B3126]">
-                        Artistic lineage:
-                      </strong>{" "}
-                      {tradition.artisticHeritage}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center gap-3 pt-5 border-t border-[#E2D6C3]">
-                    <Link
-                      href={`/tradition/${tradition.id}`}
-                      className="btn-tactile inline-flex items-center gap-2 border border-[#181410] bg-[#181410] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#F4EFE6] hover:bg-[#2F2820]"
-                    >
-                      Explore {tradition.name.split(" ")[0]}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                    {tradition.hasDedicatedTest && (
-                      <Link
-                        href={`/test/${tradition.id}`}
-                        className="btn-tactile inline-flex items-center gap-1.5 border border-[#B9A88E] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#2A221A] hover:border-[#181410]"
-                      >
-                        Take {tradition.name.split(" ")[0]} Test
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <LiveScenarioPreview />
         </div>
       </section>
 
-      {/* =====================================================================
-          3. EXPLORE OTHER MYTHOLOGIES — Seven World Archives
-      ===================================================================== */}
-      <section className="border-b border-[#25201B] bg-[#0B0A09] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl space-y-4">
-              <p className="text-sm font-medium text-[#C69C4E]">
-                Global Archives
-              </p>
-              <h2 className="font-display text-4xl font-medium leading-tight text-[#F4EFE6] sm:text-5xl">
-                Explore Other World Mythologies
-              </h2>
-              <p className="text-base leading-relaxed text-[#B8AE9E]">
-                Each tradition carries its own dedicated scenario test, curated
-                figures, scoring signature, and visual heritage—never random
-                substitutions.
-              </p>
-            </div>
-            <Link
-              href="/mythologies"
-              className="btn-tactile inline-flex items-center gap-2 self-start border border-[#383028] px-5 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#EFE9DC] hover:border-[#C69C4E] hover:text-[#DDB66A]"
-            >
-              View Complete Atlas
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {worldMythologies.map((myth) => (
-              <div
-                key={myth.id}
-                className="card-lift flex flex-col justify-between border border-[#27211B] bg-[#13110F] hover:border-[#C69C4E]/55"
-              >
-                <div>
-                  <MythologyCardArt
-                    mythologyId={myth.id}
-                    accentHex={myth.accentHex}
-                    secondaryHex={myth.secondaryHex}
-                  />
-                  <div className="p-5 space-y-2.5">
-                    <p className="text-xs text-[#9C8F7E]">{myth.region}</p>
-                    <h3 className="font-display text-2xl font-medium text-[#F4EFE6]">
-                      {myth.name}
-                    </h3>
-                    <p
-                      className="text-xs font-medium"
-                      style={{ color: myth.accentHex }}
-                    >
-                      {myth.subtitle}
-                    </p>
-                    <p className="text-sm leading-relaxed text-[#B5AA9A] line-clamp-3">
-                      {myth.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 border-t border-[#221D18] px-5 py-4">
-                  <Link
-                    href={`/test/${myth.id}`}
-                    className="text-xs font-semibold tracking-[0.1em] uppercase text-[#DDB66A] hover:text-[#F4EFE6] transition-colors"
-                  >
-                    Take Test
-                  </Link>
-                  <Link
-                    href={`/mythology/${myth.id}`}
-                    className="inline-flex items-center gap-1 text-xs text-[#B8AE9E] hover:text-[#F4EFE6] transition-colors"
-                  >
-                    Archive
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          4. HOW IT WORKS — Ordered 4-Step Editorial Sequence
-      ===================================================================== */}
-      <section className="border-b border-[#25201B] bg-[#12100E] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-[#C69C4E]">Methodology</p>
-            <h2 className="font-display text-4xl font-medium text-[#F4EFE6] sm:text-5xl">
-              How Your Archetype Is Discovered
+      {/* ===================================================================
+          SCREEN 3 — FOUR NIGERIAN TRADITIONS (The single dark contrast band)
+      =================================================================== */}
+      <section className="bg-[#1D1B18] text-[#F3EFE8] py-20 lg:py-24">
+        <div className="wrap space-y-10">
+          <div className="max-w-[720px] space-y-3">
+            <h2 className="font-display text-[38px] sm:text-[48px] leading-[1.08] tracking-[-0.02em] text-[#F3EFE8]">
+              Four Nigerian traditions, kept distinct
             </h2>
-            <p className="text-base leading-relaxed text-[#B8AE9E]">
-              Every result is computed from your full answer pattern—never your
-              name, gender, or obvious stereotypes.
+            <p className="text-[18px] leading-[1.5] text-[#C8C3BC]">
+              Orishas, Alusi, historical queens and folklore characters each stay
+              inside their own documented cultural history.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS_STEPS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="border border-[#2A241E] bg-[#171411] p-6 space-y-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-3xl text-[#C69C4E]">
-                      {item.step}
-                    </span>
-                    <Icon
-                      className="h-5 w-5 text-[#9C8B74]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="font-display text-2xl font-medium text-[#F4EFE6]">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#B5AA9A]">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <TraditionsPeekSection />
         </div>
       </section>
 
-      {/* =====================================================================
-          5. POPULAR ARCHETYPES — Curated Figures Dossier Row
-      ===================================================================== */}
-      <section className="border-b border-[#25201B] bg-[#0A0908] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-sm font-medium text-[#C69C4E]">
-                Curated Dossiers
-              </p>
-              <h2 className="font-display text-4xl font-medium text-[#F4EFE6] sm:text-5xl">
-                Popular Archetypes
+      {/* ===================================================================
+          SCREEN 4 — FEATURED NIGERIAN FIGURES (Open museum exhibition tiles)
+      =================================================================== */}
+      <section className="bg-[#F3EFE8] py-20 lg:py-24">
+        <div className="wrap space-y-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-[680px] space-y-3">
+              <h2 className="font-display text-[38px] sm:text-[48px] leading-[1.08] tracking-[-0.02em]">
+                Nineteen figures from regional history
               </h2>
-              <p className="text-base leading-relaxed text-[#B8AE9E]">
-                Study documented figures, their cultural origins, domains, and
-                academic references—clearly distinguishing deities, spirits,
-                queens, founders, and tricksters.
+              <p className="text-[18px] leading-[1.5] text-[#66635F]">
+                Every result includes traditional spellings, domains, regional
+                context and published scholarship.
               </p>
             </div>
             <Link
               href="/mythology/nigerian"
-              className="btn-tactile inline-flex items-center gap-2 self-start border border-[#383028] px-5 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#EFE9DC] hover:border-[#C69C4E] hover:text-[#DDB66A]"
+              className="link-editorial text-[15px] shrink-0 self-start sm:self-auto"
             >
-              Browse All Archetypes
-              <ArrowRight className="h-4 w-4" />
+              <span>View all 19 figures</span>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {popularFigures.map((figure) => (
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURED_FIGURES.map((fig) => (
               <Link
-                key={figure.id}
-                href={`/archetype/${figure.slug}`}
-                className="group card-lift flex flex-col justify-between border border-[#26211C] bg-[#12100E] hover:border-[#C69C4E]/60"
+                key={fig.slug}
+                href={`/archetype/${fig.slug}`}
+                className="group flex flex-col gap-3.5"
               >
-                <div className="p-5 space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-[11px] text-[#9E9180]">
-                      {figure.culturalOrigin}
-                    </span>
-                    <span
-                      className="h-2 w-2 shrink-0 rounded-full mt-1.5"
-                      style={{ backgroundColor: figure.accentColor }}
-                    />
-                  </div>
-                  <h3 className="font-display text-2xl font-medium text-[#F4EFE6] group-hover:text-[#DDB66A] transition-colors">
-                    {figure.name}
-                  </h3>
-                  <p className="text-xs font-medium text-[#C69C4E]">
-                    {figure.title}
-                  </p>
-                  <TraditionBadge
-                    classification={figure.classification}
-                    className="text-[11px] py-0.5 px-2"
+                <div className="aspect-[4/5] overflow-hidden rounded-[6px] bg-[#FAF7F0] border border-[#1D1B18]/10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={fig.src}
+                    alt={`${fig.name} editorial print plate`}
+                    className="h-full w-full object-contain block transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                  <p className="text-xs leading-relaxed text-[#B3A898] pt-1">
-                    {figure.domains.slice(0, 3).join(" · ")}
-                  </p>
                 </div>
-                <div className="border-t border-[#221D18] px-5 py-3 text-xs text-[#C69C4E] flex items-center justify-between">
-                  <span>Read Dossier</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <div>
+                  <h3 className="font-display text-2xl leading-tight tracking-[-0.015em] text-[#1D1B18] group-hover:text-[#9E3B24] transition-colors">
+                    {fig.name}
+                  </h3>
+                  <p className="font-mono text-[11.5px] text-[#9E3B24] mt-1">
+                    {fig.meta}
+                  </p>
+                  <p className="text-[14.5px] leading-relaxed text-[#66635F] mt-1.5">
+                    {fig.line}
+                  </p>
                 </div>
               </Link>
             ))}
@@ -531,39 +235,195 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =====================================================================
-          6. FINAL CTA — Atmospheric Closing Invitation
-      ===================================================================== */}
-      <section className="surface-grain bg-[#110F0D] py-24 sm:py-32">
-        <div className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8 space-y-7">
-          <div className="mx-auto max-w-xs text-[#C69C4E]">
-            <CulturalMotif variant="nigerian" className="w-full h-5" />
+      {/* ===================================================================
+          SCREEN 5 — WHATSAPP STATUS 9:16 CARD SPLIT (Surface ground #E7E3DC)
+      =================================================================== */}
+      <section className="border-t border-[#1D1B18]/10 bg-[#E7E3DC] py-20 lg:py-24">
+        <div className="wrap">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5 space-y-6">
+              <h2 className="font-display text-[38px] sm:text-[48px] leading-[1.08] tracking-[-0.02em]">
+                A result built for WhatsApp Status
+              </h2>
+              <p className="text-[17px] leading-[1.55] text-[#4E4B47]">
+                Finish the test and receive a permanent result link plus a crisp
+                9:16 portrait print card ready for WhatsApp Status.
+              </p>
+
+              <ul className="divide-y divide-[#1D1B18]/12 border-y border-[#1D1B18]/12 text-[15px] text-[#4E4B47]">
+                <li className="py-3.5">
+                  <strong className="block font-medium text-[#1D1B18] mb-0.5">
+                    Grounded in your own answers
+                  </strong>
+                  Explains which specific choices led to your match, your blind
+                  spots and two closest secondary figures.
+                </li>
+                <li className="py-3.5">
+                  <strong className="block font-medium text-[#1D1B18] mb-0.5">
+                    Friends preview, then take their own
+                  </strong>
+                  Your unique URL never gets overwritten when a friend clicks
+                  through from your Status.
+                </li>
+                <li className="py-3.5">
+                  <strong className="block font-medium text-[#1D1B18] mb-0.5">
+                    Honest native sharing
+                  </strong>
+                  Uses mobile share sheets where supported, with instant PNG
+                  download and invite text everywhere else.
+                </li>
+              </ul>
+
+              <div>
+                <Link
+                  href="/test/nigerian"
+                  className="btn-primary h-12 px-6 text-[15px]"
+                >
+                  <span>Take the test</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 lg:col-start-7 grid grid-cols-1 gap-6 sm:grid-cols-[270px_1fr] sm:items-center">
+              {/* Sample 9:16 WhatsApp Status print card */}
+              <div className="mx-auto w-full max-w-[270px] aspect-[9/16] rounded-[14px] bg-[#1D1B18] text-[#F3EFE8] p-5 flex flex-col justify-between border border-[#1D1B18]/20">
+                <div className="flex justify-between font-mono text-[10px] text-[#A19D97]">
+                  <span>DIVINE ARCHETYPE</span>
+                  <span>YORUBA · ORISHA</span>
+                </div>
+                <div className="my-2 aspect-[4/5] overflow-hidden rounded-[6px] bg-[#FAF7F0]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/illustrations/nigerian/orunmila.svg"
+                    alt="Sample Orunmila 9:16 WhatsApp Status card"
+                    className="h-full w-full object-contain block"
+                  />
+                </div>
+                <div>
+                  <div className="font-display text-[26px] leading-tight text-[#F3EFE8]">
+                    Orunmila
+                  </div>
+                  <div className="text-xs text-[#D6C8B6] mt-1">
+                    The Keeper of Foresight · 91% alignment
+                  </div>
+                </div>
+                <div className="mt-2 pt-2.5 border-t border-[#F3EFE8]/16 font-mono text-[10px] text-[#A19D97] flex justify-between">
+                  <span>/result/ORUNMILA-8X29K</span>
+                  <span>Take yours →</span>
+                </div>
+              </div>
+
+              {/* Companion explanation card */}
+              <div className="rounded-xl border border-[#1D1B18]/18 bg-[#FAF8F3] p-6 space-y-4">
+                <h3 className="font-display text-[22px] text-[#1D1B18]">
+                  Why you matched Orunmila
+                </h3>
+                <p className="border-l-2 border-[#9E3B24] pl-3.5 text-sm leading-relaxed text-[#4E4B47]">
+                  Across sixteen scenarios, you paused to trace root causes
+                  before speaking — choosing counsel and durable repair over
+                  haste.
+                </p>
+                <div className="divide-y divide-[#1D1B18]/10 border-t border-[#1D1B18]/12 pt-2 text-[13.5px]">
+                  <div className="flex justify-between py-2">
+                    <span className="text-[#66635F]">Secondary match</span>
+                    <span className="font-mono text-xs text-[#1D1B18]">
+                      Agwu (Igbo) · 84%
+                    </span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-[#66635F]">Third match</span>
+                    <span className="font-mono text-xs text-[#1D1B18]">
+                      Obatala (Yoruba) · 80%
+                    </span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-[#66635F]">Greek counterpart</span>
+                    <span className="font-mono text-xs text-[#1D1B18]">
+                      Athena
+                    </span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-[#66635F]">Egyptian counterpart</span>
+                    <span className="font-mono text-xs text-[#1D1B18]">
+                      Thoth
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <h2 className="font-display text-4xl font-medium leading-[1.08] text-[#F4EFE6] sm:text-6xl">
-            YOUR STORY IS WAITING TO BE DISCOVERED.
-          </h2>
-
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#C2B8A8] sm:text-lg">
-            No account required. Twenty thoughtful scenarios, a full twelve-trait
-            breakdown, academic cultural background, and a shareable card ready
-            for your WhatsApp Status.
-          </p>
-
-          <div className="flex flex-col items-center justify-center gap-3.5 pt-2 sm:flex-row">
-            <Link
-              href="/test/nigerian"
-              className="btn-tactile inline-flex w-full sm:w-auto items-center justify-center gap-2.5 bg-[#C69C4E] px-8 py-4 text-xs font-semibold tracking-[0.14em] uppercase text-[#0A0908] hover:bg-[#DDB66A]"
-            >
-              Begin Nigerian Mythology Test
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+      {/* ===================================================================
+          SCREEN 6 — SEVEN WORLD MYTHOLOGIES LEDGER (Clean hairline rows)
+      =================================================================== */}
+      <section className="bg-[#F3EFE8] py-20 lg:py-24">
+        <div className="wrap space-y-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-[680px] space-y-3">
+              <h2 className="font-display text-[38px] sm:text-[48px] leading-[1.08] tracking-[-0.02em]">
+                Seven more world mythologies
+              </h2>
+              <p className="text-[18px] leading-[1.5] text-[#66635F]">
+                Each tradition runs its own quick twelve-scenario test with
+                distinct printmaking plates and published sources.
+              </p>
+            </div>
             <Link
               href="/mythologies"
-              className="btn-tactile inline-flex w-full sm:w-auto items-center justify-center border border-[#3C3329] px-7 py-4 text-xs font-medium tracking-[0.12em] uppercase text-[#EFE9DC] hover:border-[#C69C4E] hover:text-[#DDB66A]"
+              className="link-editorial text-[15px] shrink-0 self-start sm:self-auto"
             >
-              Choose Another Mythology
+              <span>Open full atlas</span>
+              <span aria-hidden="true">→</span>
             </Link>
+          </div>
+
+          <div className="border-t border-[#1D1B18]/14">
+            {worldMythologies.map((myth) => {
+              const figs = FIGURES_BY_MYTHOLOGY[myth.id];
+              const previewNames = figs
+                .slice(0, 7)
+                .map((f) => f.name)
+                .join(", ");
+              return (
+                <div
+                  key={myth.id}
+                  className="grid grid-cols-[44px_1fr_auto] lg:grid-cols-[44px_220px_1fr_92px_124px] items-center gap-4 lg:gap-6 border-b border-[#1D1B18]/12 py-3.5"
+                >
+                  <Link
+                    href={`/mythology/${myth.id}`}
+                    className="h-[52px] w-[42px] overflow-hidden rounded-[3px] border border-[#1D1B18]/14 bg-[#FAF7F0] block shrink-0"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={WORLD_THUMBS[myth.id]}
+                      alt={`${myth.name} print sample`}
+                      className="h-full w-full object-contain block"
+                    />
+                  </Link>
+                  <Link
+                    href={`/mythology/${myth.id}`}
+                    className="font-display text-[22px] tracking-[-0.015em] text-[#1D1B18] hover:text-[#9E3B24] transition-colors"
+                  >
+                    {myth.name}
+                  </Link>
+                  <p className="hidden lg:block text-[14.5px] text-[#66635F] truncate">
+                    {previewNames}
+                  </p>
+                  <span className="hidden lg:block text-right font-mono text-xs text-[#66635F]">
+                    {figs.length} figures
+                  </span>
+                  <Link
+                    href={`/test/${myth.id}`}
+                    className="text-right text-[14.5px] font-medium text-[#9E3B24] hover:underline whitespace-nowrap"
+                  >
+                    Start test →
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -1,14 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import {
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  MessageCircle,
-  Share2,
-} from "lucide-react";
+import { Check, Copy, Download, ExternalLink, MessageCircle, Share2 } from "lucide-react";
 import { DIMENSIONS } from "@/lib/dimensions";
 import type { DimensionId } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -30,7 +23,6 @@ export function WhatsAppShareStudio({
   mythologyLabel,
   topDimensions,
   siteUrl,
-  accentHex,
 }: WhatsAppShareStudioProps) {
   const [format, setFormat] = useState<"status" | "square">("status");
   const [copiedLink, setCopiedLink] = useState(false);
@@ -56,7 +48,7 @@ export function WhatsAppShareStudio({
       ? `${topTraitNames[0]}, ${topTraitNames[1]} and ${topTraitNames[2]}`
       : topTraitNames.join(" and ");
 
-  const shareText = `I discovered my mythological archetype!\n\nI am ${figureName.toUpperCase()} — ${figureTitle}.\n\nMy personality reflects ${traitSentence}.\n\nWhich ${mythologyLabel} mythological figure represents YOU?\n\nSee my result & discover yours here:\n${resultUrl}`;
+  const shareText = `I matched with ${figureName.toUpperCase()} — ${figureTitle}.\n\nMy strongest traits: ${traitSentence}.\n\nWhich ${mythologyLabel} mythological figure mirrors you?\n\nSee my result and take the 1-minute test:\n${resultUrl}`;
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
@@ -64,10 +56,10 @@ export function WhatsAppShareStudio({
     try {
       await navigator.clipboard.writeText(resultUrl);
       setCopiedLink(true);
-      setStatusMessage("Unique result link copied to your clipboard.");
+      setStatusMessage("Result link copied to your clipboard.");
       window.setTimeout(() => setCopiedLink(false), 2500);
     } catch {
-      setStatusMessage("Copy blocked by browser—select and copy the URL directly.");
+      setStatusMessage("Copy blocked by browser — select the link directly.");
     }
   };
 
@@ -75,10 +67,10 @@ export function WhatsAppShareStudio({
     try {
       await navigator.clipboard.writeText(shareText);
       setCopiedCaption(true);
-      setStatusMessage("WhatsApp caption and link copied—ready to paste on Status.");
+      setStatusMessage("WhatsApp caption and link copied.");
       window.setTimeout(() => setCopiedCaption(false), 2500);
     } catch {
-      setStatusMessage("Copy blocked by browser—please copy the caption manually.");
+      setStatusMessage("Copy blocked by browser — copy the caption manually.");
     }
   };
 
@@ -99,7 +91,7 @@ export function WhatsAppShareStudio({
       a.remove();
       URL.revokeObjectURL(blobUrl);
       setStatusMessage(
-        "Result card downloaded! Open WhatsApp → Status to upload it, then paste your result link.",
+        "Card downloaded. Open WhatsApp → Status to upload it, then paste your result link.",
       );
     } catch {
       setStatusMessage("Could not download the image right now. Please retry.");
@@ -134,9 +126,8 @@ export function WhatsAppShareStudio({
           title: `${figureName} — ${figureTitle} | Divine Archetype`,
           text: shareText,
         });
-        setStatusMessage("Opened your device share sheet — choose WhatsApp → My Status.");
+        setStatusMessage("Share sheet opened — select WhatsApp → My Status.");
       } else {
-        // Graceful desktop / unsupported browser fallback: download image + guide clearly
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = blobUrl;
@@ -146,16 +137,15 @@ export function WhatsAppShareStudio({
         a.remove();
         URL.revokeObjectURL(blobUrl);
         setStatusMessage(
-          "This browser does not support direct WhatsApp Status file sharing, so your PNG card has been saved. Upload it to WhatsApp Status and share your link below.",
+          "Direct WhatsApp Status file sharing isn't supported in this browser, so your PNG card has been saved. Upload it to WhatsApp Status and paste your link below.",
         );
       }
     } catch (err) {
-      // User cancelling native share sheet is not an error
       if (err instanceof Error && err.name === "AbortError") {
         setStatusMessage(null);
       } else {
         setStatusMessage(
-          "Could not launch native image sharing. Use Download Card and Share via WhatsApp below.",
+          "Could not open native share. Use Download card and Share via WhatsApp below.",
         );
       }
     } finally {
@@ -166,28 +156,28 @@ export function WhatsAppShareStudio({
   return (
     <section
       id="share-studio"
-      className="scroll-mt-24 border border-[#2D261F] bg-[#12100E] p-6 sm:p-10"
+      className="scroll-mt-24 rounded-xl border border-[#1D1B18]/16 bg-[#FAF8F3] p-6 sm:p-10"
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-        {/* Left: Live Generated Share Card Preview */}
+        {/* Left: Live Generated Print Card Preview */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-[#C69C4E]">
-              Generated Share Card
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="font-mono text-xs text-[#9E3B24]">
+              Generated print card
             </span>
             <div
               role="group"
               aria-label="Share card format"
-              className="inline-flex border border-[#2F2820] bg-[#0B0A09] p-0.5 text-xs"
+              className="inline-flex rounded-lg border border-[#1D1B18]/16 bg-[#F3EFE8] p-0.5 text-xs"
             >
               <button
                 type="button"
                 onClick={() => setFormat("status")}
                 className={cn(
-                  "px-3 py-1 transition-colors cursor-pointer",
+                  "rounded-md px-3 py-1.5 transition-colors cursor-pointer",
                   format === "status"
-                    ? "bg-[#C69C4E] text-[#0A0908] font-semibold"
-                    : "text-[#B5AA9A] hover:text-[#F4EFE6]",
+                    ? "bg-[#1D1B18] text-[#F3EFE8] font-medium"
+                    : "text-[#66635F] hover:text-[#1D1B18]",
                 )}
               >
                 WhatsApp Status (9:16)
@@ -196,10 +186,10 @@ export function WhatsAppShareStudio({
                 type="button"
                 onClick={() => setFormat("square")}
                 className={cn(
-                  "px-3 py-1 transition-colors cursor-pointer",
+                  "rounded-md px-3 py-1.5 transition-colors cursor-pointer",
                   format === "square"
-                    ? "bg-[#C69C4E] text-[#0A0908] font-semibold"
-                    : "text-[#B5AA9A] hover:text-[#F4EFE6]",
+                    ? "bg-[#1D1B18] text-[#F3EFE8] font-medium"
+                    : "text-[#66635F] hover:text-[#1D1B18]",
                 )}
               >
                 Square (1:1)
@@ -207,7 +197,7 @@ export function WhatsAppShareStudio({
             </div>
           </div>
 
-          <div className="mx-auto max-w-[310px] border border-[#302922] bg-[#0A0908] p-2">
+          <div className="mx-auto max-w-[300px] overflow-hidden rounded-xl border border-[#1D1B18]/16 bg-[#1D1B18]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={cardImageUrl}
@@ -220,152 +210,105 @@ export function WhatsAppShareStudio({
           </div>
         </div>
 
-        {/* Right: WhatsApp Status Actions & Invitation Copy */}
+        {/* Right: Actions & Copy */}
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-2">
-            <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#C69C4E]">
-              Share to WhatsApp Status &amp; Friends
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#F4EFE6]">
-              Invite Friends to Discover Their Archetype
+            <h2 className="font-display text-3xl sm:text-4xl tracking-[-0.02em] text-[#1D1B18]">
+              Share to WhatsApp Status
             </h2>
-            <p className="text-sm leading-relaxed text-[#B8AE9E]">
-              Your reading lives at its own permanent URL. When friends tap your
-              link from WhatsApp Status, they preview your archetype and can
-              start a brand-new reading without ever changing your result.
+            <p className="text-[15.5px] leading-relaxed text-[#4E4B47]">
+              Post your 9:16 print card to WhatsApp Status or send your unique
+              link. Friends who open it can preview your card and start their
+              own test without overwriting your result.
             </p>
           </div>
 
-          {/* Primary Action Buttons */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <button
               type="button"
               onClick={handleNativeImageShare}
               disabled={sharingImage}
-              className="btn-tactile inline-flex items-center justify-center gap-2.5 bg-[#C69C4E] px-5 py-3.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#0A0908] hover:bg-[#DDB66A] cursor-pointer disabled:opacity-60"
+              className="btn-primary h-12 px-5 text-sm"
             >
               <Share2 className="h-4 w-4" />
-              {sharingImage ? "Preparing Card..." : "Share Image to Status"}
+              <span>
+                {sharingImage ? "Preparing image..." : "Share card image"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadCard}
+              disabled={downloading}
+              className="btn-secondary h-12 px-5 text-sm"
+            >
+              <Download className="h-4 w-4" />
+              <span>{downloading ? "Downloading..." : "Download PNG card"}</span>
             </button>
 
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-tactile inline-flex items-center justify-center gap-2.5 border border-[#3E6A4E] bg-[#16291D] px-5 py-3.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#DCEFE2] hover:bg-[#1E3827]"
+              className="btn-secondary h-12 px-5 text-sm"
             >
-              <MessageCircle className="h-4 w-4" />
-              Share via WhatsApp
-              <ExternalLink className="h-3.5 w-3.5 opacity-75" />
+              <MessageCircle className="h-4 w-4 text-[#9E3B24]" />
+              <span>Share link via WhatsApp</span>
+              <ExternalLink className="h-3.5 w-3.5 text-[#66635F]" />
             </a>
 
             <button
               type="button"
-              onClick={handleDownloadCard}
-              disabled={downloading}
-              className="btn-tactile inline-flex items-center justify-center gap-2 border border-[#3A3229] bg-[#181512] px-5 py-3.5 text-xs font-semibold tracking-[0.11em] uppercase text-[#F4EFE6] hover:border-[#C69C4E] cursor-pointer disabled:opacity-60"
-            >
-              <Download className="h-4 w-4" />
-              {downloading ? "Saving PNG..." : "Download Result Card"}
-            </button>
-
-            <button
-              type="button"
               onClick={handleCopyLink}
-              className="btn-tactile inline-flex items-center justify-center gap-2 border border-[#3A3229] bg-[#181512] px-5 py-3.5 text-xs font-semibold tracking-[0.11em] uppercase text-[#F4EFE6] hover:border-[#C69C4E] cursor-pointer"
+              className="btn-secondary h-12 px-5 text-sm"
             >
               {copiedLink ? (
-                <>
-                  <Check className="h-4 w-4 text-[#C69C4E]" />
-                  Link Copied
-                </>
+                <Check className="h-4 w-4 text-[#9E3B24]" />
               ) : (
-                <>
-                  <Copy className="h-4 w-4" />
-                  Copy Result Link
-                </>
+                <Copy className="h-4 w-4" />
               )}
+              <span>{copiedLink ? "Link copied" : "Copy result link"}</span>
             </button>
           </div>
 
           {statusMessage && (
-            <div
+            <p
               role="status"
-              className="border border-[#C69C4E]/40 bg-[#C69C4E]/10 px-4 py-3 text-xs leading-relaxed text-[#E9D7B2]"
+              className="rounded-lg border border-[#9E3B24]/30 bg-[#F7ECE6] px-4 py-3 text-sm text-[#1D1B18]"
             >
               {statusMessage}
-            </div>
+            </p>
           )}
 
-          {/* Unique Result URL Display */}
-          <div className="space-y-2 border-t border-[#26201A] pt-5">
-            <label
-              htmlFor="unique-result-url"
-              className="block text-xs font-medium text-[#A89B87]"
-            >
-              Your Unique Shareable Result URL
-            </label>
-            <div className="flex items-center gap-2">
-              <input
-                id="unique-result-url"
-                type="text"
-                readOnly
-                value={resultUrl}
-                onFocus={(e) => e.currentTarget.select()}
-                className="w-full border border-[#302922] bg-[#0B0A09] px-3.5 py-2.5 text-sm text-[#E8DFCE] font-mono"
-              />
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="btn-tactile shrink-0 border border-[#3A3229] bg-[#181512] px-3.5 py-2.5 text-xs font-medium text-[#E8DFCE] hover:border-[#C69C4E] cursor-pointer"
-              >
-                {copiedLink ? "Copied" : "Copy"}
-              </button>
-            </div>
-          </div>
-
-          {/* Ready-to-Post WhatsApp Caption */}
-          <div className="space-y-2">
+          {/* Ready-to-paste WhatsApp caption */}
+          <div className="rounded-lg border border-[#1D1B18]/14 bg-[#F3EFE8] p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#A89B87]">
-                Ready-to-Post WhatsApp Caption
+              <span className="font-mono text-xs text-[#66635F]">
+                WhatsApp caption + unique link
               </span>
               <button
                 type="button"
                 onClick={handleCopyCaption}
-                className="inline-flex items-center gap-1.5 text-xs text-[#DDB66A] hover:text-[#F4EFE6] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9E3B24] hover:underline cursor-pointer"
               >
                 {copiedCaption ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" />
-                    Caption Copied
-                  </>
+                  <Check className="h-3.5 w-3.5" />
                 ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    Copy Caption
-                  </>
+                  <Copy className="h-3.5 w-3.5" />
                 )}
+                <span>{copiedCaption ? "Copied" : "Copy caption"}</span>
               </button>
             </div>
-            <pre
-              className="whitespace-pre-wrap border border-[#26201A] bg-[#0B0A09] p-4 font-sans text-xs sm:text-sm leading-relaxed text-[#CFC5B5]"
-              style={{ borderLeftColor: accentHex, borderLeftWidth: "2px" }}
-            >
+            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#3F3C38]">
               {shareText}
             </pre>
           </div>
 
-          <p className="text-xs leading-relaxed text-[#877C6C]">
-            <strong className="font-medium text-[#B3A896]">
-              How WhatsApp Status works:
-            </strong>{" "}
-            Websites cannot publish automatically to your WhatsApp Status
-            without your permission. On mobile, tap{" "}
-            <em>Share Image to Status</em> and choose WhatsApp → My Status. On
-            desktop or browsers without native file sharing, download the 9:16
-            PNG card, post it to WhatsApp Status, and add your copied link as a
-            caption or link sticker.
+          <p className="text-xs leading-relaxed text-[#66635F]">
+            Note: No website can publish directly to WhatsApp Status without
+            your confirmation. On supported mobile browsers, “Share card image”
+            opens your native share sheet so you can pick WhatsApp → My Status;
+            on desktop it saves the PNG straight to your device.
           </p>
         </div>
       </div>

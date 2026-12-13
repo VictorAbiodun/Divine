@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import {
   MYTHOLOGIES,
   MYTHOLOGY_MAP,
@@ -10,7 +9,6 @@ import {
 } from "@/data/mythologies";
 import { FIGURES_BY_MYTHOLOGY } from "@/data/figures";
 import type { MythologyId } from "@/lib/types";
-import { CulturalMotif } from "@/components/ui/CulturalMotif";
 import { FigurePortrait } from "@/components/ui/FigurePortrait";
 import { TraditionBadge } from "@/components/ui/TraditionBadge";
 
@@ -25,9 +23,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const meta = MYTHOLOGY_MAP[slug as MythologyId];
-  if (!meta) return { title: "Mythology Not Found" };
+  if (!meta) return { title: "Mythology not found" };
   return {
-    title: `${meta.name} — Archetypes & Personality Test`,
+    title: `${meta.name} — Archetypes & personality test`,
     description: meta.description,
   };
 }
@@ -45,188 +43,92 @@ export default async function MythologyDetailPage({
   const isNigerian = meta.id === "nigerian";
 
   return (
-    <div className="bg-[#0A0908] text-[#F4EFE6]">
-      {/* Exhibition Header */}
-      <section className="surface-grain border-b border-[#26201A] bg-[#0F0D0B] py-16 sm:py-24">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 space-y-7">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <Link
-              href="/mythologies"
-              className="text-[#9E9180] hover:text-[#DDB66A]"
-            >
+    <div className="bg-[#F3EFE8] text-[#1D1B18]">
+      {/* Header */}
+      <section className="border-b border-[#1D1B18]/12 py-14 lg:py-20">
+        <div className="wrap space-y-6">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#66635F]">
+            <Link href="/mythologies" className="hover:text-[#1D1B18]">
               Atlas
             </Link>
-            <span className="text-[#5C5347]">/</span>
-            <span style={{ color: meta.accentHex }} className="font-medium">
-              {meta.region}
-            </span>
+            <span>/</span>
+            <span className="text-[#9E3B24]">{meta.region}</span>
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8 space-y-4">
-              <h1 className="font-display text-5xl sm:text-6xl font-medium leading-[1.04]">
+            <div className="lg:col-span-8 space-y-3">
+              <h1 className="font-display text-5xl sm:text-6xl leading-[1.03] tracking-[-0.025em]">
                 {meta.name}
               </h1>
-              <p
-                className="font-display text-2xl italic"
-                style={{ color: meta.accentHex }}
-              >
+              <p className="font-display italic text-2xl text-[#66635F]">
                 {meta.subtitle}
               </p>
-              <p className="max-w-2xl text-base leading-relaxed text-[#C7BCAE]">
+              <p className="max-w-2xl text-[16.5px] leading-relaxed text-[#3F3C38]">
                 {meta.description}
               </p>
-              <p className="max-w-2xl text-xs leading-relaxed text-[#9C8F7D]">
+              <p className="max-w-2xl text-xs leading-relaxed text-[#66635F] border-l-2 border-[#9E3B24] pl-3.5">
                 {meta.culturalNote}
               </p>
             </div>
 
-            <div className="lg:col-span-4 flex flex-col gap-3">
+            <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-2.5">
               <Link
                 href={`/test/${meta.id}`}
-                className="btn-tactile inline-flex items-center justify-center gap-2 bg-[#C69C4E] px-7 py-4 text-xs font-semibold tracking-[0.14em] uppercase text-[#0A0908] hover:bg-[#DDB66A]"
+                className="btn-primary h-12 px-7 text-sm w-full sm:w-auto"
               >
-                Take {meta.shortName} Personality Test
-                <ArrowRight className="h-4 w-4" />
+                Take {meta.shortName} test →
               </Link>
-              <span className="text-center text-xs text-[#9C8F7D]">
-                {meta.questionCount} scenarios · {figures.length} documented
-                archetypes
+              <span className="font-mono text-xs text-[#66635F]">
+                {meta.questionCount} quick scenarios · {figures.length} figures
               </span>
             </div>
           </div>
 
-          <div style={{ color: meta.accentHex }}>
-            <CulturalMotif variant={meta.motifKey} className="w-full h-5" />
-          </div>
+          {isNigerian && (
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-[#1D1B18]/10">
+              {NIGERIAN_TRADITIONS.map((t) => (
+                <Link
+                  key={t.id}
+                  href={`/tradition/${t.id}`}
+                  className="rounded-lg border border-[#1D1B18]/16 bg-[#FAF8F3] px-3.5 py-2 text-xs font-medium text-[#1D1B18] hover:border-[#9E3B24] hover:text-[#9E3B24]"
+                >
+                  {t.name} →
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Figures Archive */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 space-y-16">
-        {isNigerian ? (
-          // Keep Yoruba, Igbo, Hausa, and Edo cleanly separated!
-          NIGERIAN_TRADITIONS.map((tradition) => {
-            const group = figures.filter(
-              (f) => f.subTradition === tradition.id,
-            );
-            return (
-              <div key={tradition.id} className="space-y-7">
-                <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-[#25201B] pb-6">
-                  <div className="space-y-2 max-w-2xl">
-                    <p
-                      className="text-xs font-medium tracking-[0.12em] uppercase"
-                      style={{ color: tradition.accentHex }}
-                    >
-                      {tradition.region}
-                    </p>
-                    <h2 className="font-display text-3xl sm:text-4xl text-[#F4EFE6]">
-                      {tradition.name}
-                    </h2>
-                    <p className="text-sm leading-relaxed text-[#B8AE9E]">
-                      {tradition.description}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    <Link
-                      href={`/tradition/${tradition.id}`}
-                      className="btn-tactile border border-[#383028] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#EFE9DC] hover:border-[#C69C4E]"
-                    >
-                      Tradition Page
-                    </Link>
-                    {tradition.hasDedicatedTest && (
-                      <Link
-                        href={`/test/${tradition.id}`}
-                        className="btn-tactile bg-[#C69C4E] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#0A0908] hover:bg-[#DDB66A]"
-                      >
-                        Take {tradition.name.split(" ")[0]} Test
-                      </Link>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.map((figure) => (
-                    <Link
-                      key={figure.id}
-                      href={`/archetype/${figure.slug}`}
-                      className="group card-lift flex flex-col border border-[#2A241E] bg-[#13110F] overflow-hidden hover:border-[#C69C4E]/60"
-                    >
-                      <div className="relative">
-                        <FigurePortrait
-                          figure={figure}
-                          aspect="portrait"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="border-0 border-b border-[#2A241E]"
-                        />
-                        <div className="absolute left-3.5 top-3.5">
-                          <TraditionBadge classification={figure.classification} />
-                        </div>
-                      </div>
-                      <div className="flex flex-1 flex-col justify-between p-5 space-y-3">
-                        <div>
-                          <h3 className="font-display text-2xl text-[#F4EFE6] group-hover:text-[#DDB66A] transition-colors">
-                            {figure.name}
-                          </h3>
-                          <p className="text-xs font-medium text-[#C69C4E] mt-0.5">
-                            {figure.title}
-                          </p>
-                          <p className="mt-2.5 text-sm leading-relaxed text-[#B8AE9E] line-clamp-2">
-                            {figure.shortSummary}
-                          </p>
-                        </div>
-                        <p className="pt-3 border-t border-[#241F1A] text-xs text-[#9C8F7D]">
-                          {figure.domains.slice(0, 3).join(" · ")}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
-          })
-        ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {figures.map((figure) => (
+      {/* Open museum exhibition grid of every figure */}
+      <section className="py-16">
+        <div className="wrap">
+          <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {figures.map((fig) => (
               <Link
-                key={figure.id}
-                href={`/archetype/${figure.slug}`}
-                className="group card-lift flex flex-col border border-[#2A241E] bg-[#13110F] overflow-hidden hover:border-[#C69C4E]/60"
+                key={fig.id}
+                href={`/archetype/${fig.slug}`}
+                className="group flex flex-col gap-3.5"
               >
-                <div className="relative">
-                  <FigurePortrait
-                    figure={figure}
-                    aspect="portrait"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="border-0 border-b border-[#2A241E]"
-                  />
-                  <div className="absolute left-3.5 top-3.5">
-                    <TraditionBadge classification={figure.classification} />
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5 space-y-3">
-                  <div>
-                    <h2 className="font-display text-2xl text-[#F4EFE6] group-hover:text-[#DDB66A] transition-colors">
-                      {figure.name}
+                <FigurePortrait figure={fig} aspect="portrait" />
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h2 className="font-display text-2xl leading-tight text-[#1D1B18] group-hover:text-[#9E3B24] transition-colors">
+                      {fig.name}
                     </h2>
-                    <p
-                      className="text-xs font-medium mt-0.5"
-                      style={{ color: figure.accentColor }}
-                    >
-                      {figure.title}
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#B8AE9E] line-clamp-3">
-                      {figure.shortSummary}
-                    </p>
+                    <span className="text-xs text-[#66635F]">
+                      {fig.culturalOrigin}
+                    </span>
                   </div>
-                  <p className="pt-3 border-t border-[#241F1A] text-xs text-[#9C8F7D]">
-                    {figure.domains.slice(0, 3).join(" · ")}
+                  <TraditionBadge classification={fig.classification} />
+                  <p className="text-sm leading-relaxed text-[#66635F] pt-1">
+                    {fig.shortSummary}
                   </p>
                 </div>
               </Link>
             ))}
           </div>
-        )}
+        </div>
       </section>
     </div>
   );

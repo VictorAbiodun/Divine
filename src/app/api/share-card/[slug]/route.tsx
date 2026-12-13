@@ -11,7 +11,7 @@ import { getSiteUrl } from "@/lib/utils";
 
 export const runtime = "nodejs";
 
-async function loadPortraitDataUri(imagePath?: string): Promise<string | null> {
+async function loadIllustrationDataUri(imagePath?: string): Promise<string | null> {
   if (!imagePath) return null;
   try {
     const absPath = path.join(
@@ -20,7 +20,14 @@ async function loadPortraitDataUri(imagePath?: string): Promise<string | null> {
       imagePath.replace(/^\//, ""),
     );
     const buffer = await fs.readFile(absPath);
-    return `data:image/jpeg;base64,${buffer.toString("base64")}`;
+    const ext = path.extname(absPath).toLowerCase();
+    const mime =
+      ext === ".svg"
+        ? "image/svg+xml"
+        : ext === ".png"
+          ? "image/png"
+          : "image/jpeg";
+    return `data:${mime};base64,${buffer.toString("base64")}`;
   } catch {
     return null;
   }
@@ -32,7 +39,6 @@ export async function GET(
 ) {
   const { slug } = await context.params;
   const result = await getTestResultBySlug(slug);
-
   if (!result) {
     return new Response("Result not found", { status: 404 });
   }
@@ -47,7 +53,7 @@ export async function GET(
   const width = 1080;
   const height = isSquare ? 1080 : 1920;
 
-  const portraitSrc = await loadPortraitDataUri(figure.imagePath);
+  const plateSrc = await loadIllustrationDataUri(figure.imagePath);
   const categoryMeta = getTestCategoryMeta(result.category);
   const topTraits = result.topDimensions
     .slice(0, 3)
@@ -64,27 +70,27 @@ export async function GET(
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0A0908",
-          color: "#F4EFE6",
-          padding: isSquare ? "54px" : "76px 68px",
+          backgroundColor: "#1D1B18",
+          color: "#F3EFE8",
+          padding: isSquare ? "56px" : "80px 72px",
           fontFamily: "Georgia, serif",
           position: "relative",
         }}
       >
-        {/* Outer architectural bronze border */}
+        {/* Subtle crisp archival inset hairline */}
         <div
           style={{
             position: "absolute",
-            top: "26px",
-            left: "26px",
-            right: "26px",
-            bottom: "26px",
-            border: `2px solid ${figure.accentColor}55`,
+            top: "28px",
+            left: "28px",
+            right: "28px",
+            bottom: "28px",
+            border: "1px solid rgba(243,239,232,0.18)",
             display: "flex",
           }}
         />
 
-        {/* Header Branding */}
+        {/* Top Branding Bar */}
         <div
           style={{
             display: "flex",
@@ -93,67 +99,44 @@ export async function GET(
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-            <div
+          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+            <span
               style={{
-                width: "46px",
-                height: "46px",
-                border: `2px solid ${figure.accentColor}`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: figure.accentColor,
-                fontSize: "20px",
-                fontWeight: 700,
+                fontSize: "26px",
+                color: "#F3EFE8",
+                letterSpacing: "1px",
               }}
             >
-              DA
-            </div>
-            <div
+              Divine Archetype
+            </span>
+            <span
               style={{
-                display: "flex",
-                flexDirection: "column",
+                fontSize: "16px",
+                color: "#A19D97",
+                fontFamily: "sans-serif",
               }}
             >
-              <span
-                style={{
-                  fontSize: "24px",
-                  letterSpacing: "5px",
-                  color: "#F4EFE6",
-                  fontWeight: 700,
-                }}
-              >
-                DIVINE ARCHETYPE
-              </span>
-              <span
-                style={{
-                  fontSize: "15px",
-                  letterSpacing: "2px",
-                  color: "#A89B87",
-                  fontFamily: "sans-serif",
-                }}
-              >
-                {categoryMeta.name.toUpperCase()}
-              </span>
-            </div>
+              {categoryMeta.name}
+            </span>
           </div>
 
           <div
             style={{
               display: "flex",
-              border: `1px solid ${figure.accentColor}80`,
-              backgroundColor: "#171411",
+              backgroundColor: "#9E3B24",
+              color: "#F3EFE8",
               padding: "10px 20px",
-              fontSize: "18px",
-              color: "#DDB66A",
+              borderRadius: "6px",
+              fontSize: "20px",
               fontFamily: "sans-serif",
+              fontWeight: 600,
             }}
           >
-            {result.primaryMatch.compatibility}% Match
+            {result.primaryMatch.compatibility}% match
           </div>
         </div>
 
-        {/* Centerpiece: Portrait / Emblem + Identity */}
+        {/* Center Content */}
         {isSquare ? (
           <div
             style={{
@@ -164,13 +147,13 @@ export async function GET(
               width: "100%",
             }}
           >
-            {/* Left Portrait */}
+            {/* Handcrafted SVG Plate */}
             <div
               style={{
-                width: "390px",
-                height: "520px",
-                border: `2px solid ${figure.accentColor}70`,
-                backgroundColor: "#14110F",
+                width: "400px",
+                height: "500px",
+                backgroundColor: "#FAF7F0",
+                borderRadius: "8px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -178,67 +161,49 @@ export async function GET(
                 flexShrink: 0,
               }}
             >
-              {portraitSrc ? (
+              {plateSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={portraitSrc}
+                  src={plateSrc}
                   alt={figure.name}
-                  width={390}
-                  height={520}
-                  style={{ width: "390px", height: "520px", objectFit: "cover" }}
+                  width={400}
+                  height={500}
+                  style={{ width: "400px", height: "500px", objectFit: "contain" }}
                 />
-              ) : (
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "260px",
-                    height: "260px",
-                    borderRadius: "999px",
-                    border: `2px solid ${figure.accentColor}`,
-                    color: figure.accentColor,
-                    fontSize: "84px",
-                  }}
-                >
-                  {figure.emblemGlyph}
-                </div>
-              )}
+              ) : null}
             </div>
 
-            {/* Right Identity */}
+            {/* Figure Details */}
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
-                gap: "18px",
+                gap: "16px",
                 flex: 1,
               }}
             >
               <span
                 style={{
                   fontSize: "18px",
-                  color: "#B8AE9E",
+                  color: "#A19D97",
                   fontFamily: "sans-serif",
                 }}
               >
-                {figure.culturalOrigin}
+                {figure.culturalOrigin} · {figure.classification}
               </span>
               <span
                 style={{
                   fontSize: "66px",
-                  lineHeight: 1.02,
-                  color: "#F4EFE6",
-                  fontWeight: 700,
+                  lineHeight: 1.03,
+                  color: "#F3EFE8",
                 }}
               >
-                {figure.name.toUpperCase()}
+                {figure.name}
               </span>
               <span
                 style={{
-                  fontSize: "30px",
-                  color: figure.accentColor,
+                  fontSize: "28px",
+                  color: "#D8C8B2",
                   fontStyle: "italic",
                 }}
               >
@@ -246,38 +211,26 @@ export async function GET(
               </span>
               <span
                 style={{
-                  fontSize: "18px",
-                  color: "#D8CDBB",
-                  border: "1px solid #352E26",
-                  backgroundColor: "#161310",
-                  padding: "8px 16px",
-                  alignSelf: "flex-start",
-                  fontFamily: "sans-serif",
-                }}
-              >
-                {figure.classification}
-              </span>
-              <span
-                style={{
-                  fontSize: "22px",
+                  fontSize: "20px",
                   lineHeight: 1.45,
-                  color: "#CFC5B5",
+                  color: "#D2CDC6",
                   fontFamily: "sans-serif",
                 }}
               >
                 {figure.shortSummary}
               </span>
-              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "6px" }}>
                 {topTraits.map((trait) => (
                   <span
                     key={trait}
                     style={{
-                      fontSize: "18px",
-                      color: "#0A0908",
-                      backgroundColor: "#C69C4E",
-                      padding: "8px 18px",
+                      border: "1px solid rgba(243,239,232,0.22)",
+                      backgroundColor: "#292724",
+                      padding: "8px 14px",
+                      borderRadius: "6px",
+                      fontSize: "16px",
+                      color: "#F3EFE8",
                       fontFamily: "sans-serif",
-                      fontWeight: 700,
                     }}
                   >
                     {trait}
@@ -287,75 +240,39 @@ export async function GET(
             </div>
           </div>
         ) : (
+          /* 9:16 WhatsApp Status Portrait Layout */
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              textAlign: "center",
-              gap: "28px",
+              gap: "32px",
               width: "100%",
             }}
           >
-            {/* Large Vertical Portrait for WhatsApp Status */}
+            {/* Large Handcrafted 4:5 Printmaking Plate */}
             <div
               style={{
-                width: "660px",
-                height: "840px",
-                border: `2px solid ${figure.accentColor}75`,
-                backgroundColor: "#14110F",
+                width: "700px",
+                height: "875px",
+                backgroundColor: "#FAF7F0",
+                borderRadius: "10px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 overflow: "hidden",
               }}
             >
-              {portraitSrc ? (
+              {plateSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={portraitSrc}
+                  src={plateSrc}
                   alt={figure.name}
-                  width={660}
-                  height={840}
-                  style={{ width: "660px", height: "840px", objectFit: "cover" }}
+                  width={700}
+                  height={875}
+                  style={{ width: "700px", height: "875px", objectFit: "contain" }}
                 />
-              ) : (
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "24px",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: "300px",
-                      height: "300px",
-                      borderRadius: "999px",
-                      border: `3px solid ${figure.accentColor}`,
-                      color: figure.accentColor,
-                      fontSize: "110px",
-                    }}
-                  >
-                    {figure.emblemGlyph}
-                  </div>
-                  <span
-                    style={{
-                      fontSize: "24px",
-                      letterSpacing: "4px",
-                      color: "#B8AE9E",
-                      fontFamily: "sans-serif",
-                    }}
-                  >
-                    {figure.traditionLabel.toUpperCase()}
-                  </span>
-                </div>
-              )}
+              ) : null}
             </div>
 
             <div
@@ -363,103 +280,107 @@ export async function GET(
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
+                textAlign: "center",
                 gap: "12px",
+                width: "100%",
               }}
             >
               <span
                 style={{
                   fontSize: "21px",
-                  color: "#B8AE9E",
+                  color: "#A19D97",
                   fontFamily: "sans-serif",
-                  letterSpacing: "2px",
                 }}
               >
-                {figure.culturalOrigin.toUpperCase()} • {figure.classification}
+                {figure.culturalOrigin} · {figure.classification}
               </span>
               <span
                 style={{
                   fontSize: "86px",
-                  lineHeight: 1.0,
-                  color: "#F4EFE6",
-                  fontWeight: 700,
-                  letterSpacing: "2px",
+                  lineHeight: 1.02,
+                  color: "#F3EFE8",
                 }}
               >
-                {figure.name.toUpperCase()}
+                {figure.name}
               </span>
               <span
                 style={{
-                  fontSize: "38px",
-                  color: figure.accentColor,
+                  fontSize: "34px",
+                  color: "#D8C8B2",
                   fontStyle: "italic",
                 }}
               >
                 {figure.title}
               </span>
-            </div>
-
-            <span
-              style={{
-                fontSize: "26px",
-                lineHeight: 1.48,
-                color: "#D3C9B9",
-                maxWidth: "860px",
-                fontFamily: "sans-serif",
-              }}
-            >
-              {figure.shortSummary}
-            </span>
-
-            <div style={{ display: "flex", gap: "16px", justifyContent: "center" }}>
-              {topTraits.map((trait) => (
-                <span
-                  key={trait}
-                  style={{
-                    fontSize: "22px",
-                    color: "#0A0908",
-                    backgroundColor: "#C69C4E",
-                    padding: "10px 26px",
-                    fontFamily: "sans-serif",
-                    fontWeight: 700,
-                  }}
-                >
-                  {trait}
-                </span>
-              ))}
+              <span
+                style={{
+                  fontSize: "24px",
+                  lineHeight: 1.45,
+                  color: "#D2CDC6",
+                  maxWidth: "820px",
+                  fontFamily: "sans-serif",
+                  marginTop: "6px",
+                }}
+              >
+                {figure.shortSummary}
+              </span>
+              <div
+                style={{
+                  display: "flex",
+                  gap: "14px",
+                  marginTop: "14px",
+                  justifyContent: "center",
+                }}
+              >
+                {topTraits.map((trait) => (
+                  <span
+                    key={trait}
+                    style={{
+                      border: "1px solid rgba(243,239,232,0.22)",
+                      backgroundColor: "#292724",
+                      padding: "10px 20px",
+                      borderRadius: "6px",
+                      fontSize: "20px",
+                      color: "#F3EFE8",
+                      fontFamily: "sans-serif",
+                    }}
+                  >
+                    {trait}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         )}
 
-        {/* Footer Invitation */}
+        {/* Invitation Footer */}
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
+            justifyContent: "space-between",
             alignItems: "center",
-            gap: "10px",
-            borderTop: "1px solid #2D261F",
-            paddingTop: isSquare ? "22px" : "30px",
+            borderTop: "1px solid rgba(243,239,232,0.18)",
+            paddingTop: "24px",
             width: "100%",
+            fontFamily: "sans-serif",
           }}
         >
+          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+            <span style={{ fontSize: "20px", color: "#F3EFE8", fontWeight: 500 }}>
+              Which {categoryMeta.shortName} figure mirrors your nature?
+            </span>
+            <span style={{ fontSize: "17px", color: "#A19D97" }}>
+              {displayUrl}
+            </span>
+          </div>
           <span
             style={{
-              fontSize: isSquare ? "22px" : "26px",
-              color: "#EFE9DC",
-              fontFamily: "sans-serif",
+              fontSize: "18px",
+              color: "#D8C8B2",
+              fontWeight: 500,
             }}
           >
-            Which {categoryMeta.shortName} mythological figure mirrors YOU?
-          </span>
-          <span
-            style={{
-              fontSize: isSquare ? "20px" : "24px",
-              color: "#DDB66A",
-              fontFamily: "sans-serif",
-              letterSpacing: "0.5px",
-            }}
-          >
-            {displayUrl}
+            Take the 1-min test →
           </span>
         </div>
       </div>
@@ -468,7 +389,7 @@ export async function GET(
       width,
       height,
       headers: {
-        "Cache-Control": "public, max-age=86400, s-maxage=86400",
+        "Cache-Control": "public, max-age=3600, s-maxage=86400",
       },
     },
   );

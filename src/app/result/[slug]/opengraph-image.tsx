@@ -10,7 +10,7 @@ export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function loadPortraitDataUri(imagePath?: string): Promise<string | null> {
+async function loadIllustrationDataUri(imagePath?: string): Promise<string | null> {
   if (!imagePath) return null;
   try {
     const absPath = path.join(
@@ -19,7 +19,14 @@ async function loadPortraitDataUri(imagePath?: string): Promise<string | null> {
       imagePath.replace(/^\//, ""),
     );
     const buffer = await fs.readFile(absPath);
-    return `data:image/jpeg;base64,${buffer.toString("base64")}`;
+    const ext = path.extname(absPath).toLowerCase();
+    const mime =
+      ext === ".svg"
+        ? "image/svg+xml"
+        : ext === ".png"
+          ? "image/png"
+          : "image/jpeg";
+    return `data:${mime};base64,${buffer.toString("base64")}`;
   } catch {
     return null;
   }
@@ -45,23 +52,23 @@ export default async function ResultOpenGraphImage({
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: "#0A0908",
-            color: "#F4EFE6",
+            backgroundColor: "#F3EFE8",
+            color: "#1D1B18",
             fontFamily: "Georgia, serif",
             gap: "16px",
           }}
         >
-          <span style={{ fontSize: "24px", letterSpacing: "6px", color: "#C69C4E" }}>
-            DIVINE ARCHETYPE
+          <span style={{ fontSize: "24px", color: "#9E3B24", fontFamily: "sans-serif" }}>
+            Divine Archetype
           </span>
-          <span style={{ fontSize: "58px" }}>Discover Your Mythological Nature</span>
+          <span style={{ fontSize: "58px" }}>Nigerian mythology personality test</span>
         </div>
       ),
       size,
     );
   }
 
-  const portraitSrc = await loadPortraitDataUri(figure.imagePath);
+  const plateSrc = await loadIllustrationDataUri(figure.imagePath);
   const topTraits = result.topDimensions
     .slice(0, 3)
     .map((d) => DIMENSIONS[d].shortName);
@@ -76,8 +83,8 @@ export default async function ResultOpenGraphImage({
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
-          backgroundColor: "#0A0908",
-          color: "#F4EFE6",
+          backgroundColor: "#F3EFE8",
+          color: "#1D1B18",
           padding: "46px 56px",
           gap: "48px",
           fontFamily: "Georgia, serif",
@@ -91,18 +98,19 @@ export default async function ResultOpenGraphImage({
             left: "18px",
             right: "18px",
             bottom: "18px",
-            border: `2px solid ${figure.accentColor}50`,
+            border: "1px solid rgba(29,27,24,0.16)",
             display: "flex",
           }}
         />
 
-        {/* Portrait frame */}
+        {/* Handcrafted Print Plate */}
         <div
           style={{
-            width: "360px",
+            width: "384px",
             height: "480px",
-            border: `2px solid ${figure.accentColor}75`,
-            backgroundColor: "#14110F",
+            backgroundColor: "#FAF7F0",
+            border: "1px solid rgba(29,27,24,0.14)",
+            borderRadius: "8px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -110,32 +118,16 @@ export default async function ResultOpenGraphImage({
             flexShrink: 0,
           }}
         >
-          {portraitSrc ? (
+          {plateSrc ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={portraitSrc}
+              src={plateSrc}
               alt={figure.name}
-              width={360}
+              width={384}
               height={480}
-              style={{ width: "360px", height: "480px", objectFit: "cover" }}
+              style={{ width: "384px", height: "480px", objectFit: "contain" }}
             />
-          ) : (
-            <div
-              style={{
-                width: "210px",
-                height: "210px",
-                borderRadius: "999px",
-                border: `2px solid ${figure.accentColor}`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "76px",
-                color: figure.accentColor,
-              }}
-            >
-              {figure.emblemGlyph}
-            </div>
-          )}
+          ) : null}
         </div>
 
         {/* Right Copy */}
@@ -151,43 +143,44 @@ export default async function ResultOpenGraphImage({
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span
               style={{
-                fontSize: "18px",
-                letterSpacing: "5px",
-                color: "#C69C4E",
+                fontSize: "20px",
+                color: "#66635F",
                 fontFamily: "sans-serif",
-                fontWeight: 700,
+                fontWeight: 500,
               }}
             >
-              DIVINE ARCHETYPE
+              Divine Archetype
             </span>
             <span
               style={{
+                backgroundColor: "#9E3B24",
+                color: "#F3EFE8",
+                padding: "8px 16px",
+                borderRadius: "6px",
                 fontSize: "18px",
-                color: "#DDB66A",
-                border: `1px solid ${figure.accentColor}70`,
-                padding: "6px 14px",
                 fontFamily: "sans-serif",
+                fontWeight: 600,
               }}
             >
-              {result.primaryMatch.compatibility}% Match
+              {result.primaryMatch.compatibility}% match
             </span>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-            <span style={{ fontSize: "19px", color: "#A89B87", fontFamily: "sans-serif" }}>
-              {figure.culturalOrigin} • {figure.classification}
+            <span style={{ fontSize: "18px", color: "#9E3B24", fontFamily: "sans-serif" }}>
+              {figure.culturalOrigin} · {figure.classification}
             </span>
-            <span style={{ fontSize: "68px", lineHeight: 1.0, fontWeight: 700 }}>
-              {figure.name.toUpperCase()}
+            <span style={{ fontSize: "66px", lineHeight: 1.02, color: "#1D1B18" }}>
+              {figure.name}
             </span>
-            <span style={{ fontSize: "30px", color: figure.accentColor, fontStyle: "italic" }}>
+            <span style={{ fontSize: "28px", color: "#66635F", fontStyle: "italic" }}>
               {figure.title}
             </span>
             <span
               style={{
-                fontSize: "21px",
-                lineHeight: 1.4,
-                color: "#CFC5B5",
+                fontSize: "19px",
+                lineHeight: 1.45,
+                color: "#4E4B47",
                 fontFamily: "sans-serif",
                 marginTop: "6px",
               }}
@@ -199,10 +192,11 @@ export default async function ResultOpenGraphImage({
           <div
             style={{
               display: "flex",
-              alignItems: "center",
               justifyContent: "space-between",
-              borderTop: "1px solid #2A241E",
-              paddingTop: "18px",
+              alignItems: "center",
+              borderTop: "1px solid rgba(29,27,24,0.14)",
+              paddingTop: "16px",
+              fontFamily: "sans-serif",
             }}
           >
             <div style={{ display: "flex", gap: "10px" }}>
@@ -210,26 +204,20 @@ export default async function ResultOpenGraphImage({
                 <span
                   key={t}
                   style={{
-                    backgroundColor: "#C69C4E",
-                    color: "#0A0908",
-                    padding: "6px 16px",
-                    fontSize: "16px",
-                    fontWeight: 700,
-                    fontFamily: "sans-serif",
+                    border: "1px solid rgba(29,27,24,0.16)",
+                    backgroundColor: "#FAF8F3",
+                    padding: "6px 12px",
+                    borderRadius: "5px",
+                    fontSize: "15px",
+                    color: "#1D1B18",
                   }}
                 >
                   {t}
                 </span>
               ))}
             </div>
-            <span
-              style={{
-                fontSize: "18px",
-                color: "#EFE9DC",
-                fontFamily: "sans-serif",
-              }}
-            >
-              Discover yours →
+            <span style={{ fontSize: "16px", color: "#9E3B24", fontWeight: 600 }}>
+              Take yours →
             </span>
           </div>
         </div>

@@ -4,6 +4,7 @@ export const KOREAN_FIGURES: MythologicalFigure[] = [
   {
     id: "dangun",
     slug: "dangun",
+    imagePath: "/illustrations/world/dangun.svg",
     code: "DANGUN",
     name: "Dangun",
     nativeName: "단군왕검 (Dangun Wanggeom)",
@@ -64,6 +65,7 @@ export const KOREAN_FIGURES: MythologicalFigure[] = [
   {
     id: "hwanung",
     slug: "hwanung",
+    imagePath: "/illustrations/world/hwanung.svg",
     code: "HWANUNG",
     name: "Hwanung",
     nativeName: "환웅",
@@ -124,6 +126,7 @@ export const KOREAN_FIGURES: MythologicalFigure[] = [
   {
     id: "jacheongbi",
     slug: "jacheongbi",
+    imagePath: "/illustrations/world/jacheongbi.svg",
     code: "JACHEONGBI",
     name: "Jacheongbi",
     nativeName: "자청비",
@@ -184,6 +187,7 @@ export const KOREAN_FIGURES: MythologicalFigure[] = [
   {
     id: "yongwang",
     slug: "yongwang",
+    imagePath: "/illustrations/world/yongwang.svg",
     code: "YONGWANG",
     name: "Yongwang",
     nativeName: "용왕 (Dragon King)",
@@ -244,6 +248,7 @@ export const KOREAN_FIGURES: MythologicalFigure[] = [
   {
     id: "princess-bari",
     slug: "princess-bari",
+    imagePath: "/illustrations/world/princess-bari.svg",
     code: "BARI",
     name: "Princess Bari",
     nativeName: "바리공주 (Baridegi)",

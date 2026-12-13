@@ -4,6 +4,7 @@ export const CHINESE_FIGURES: MythologicalFigure[] = [
   {
     id: "wenchang-wang",
     slug: "wenchang-wang",
+    imagePath: "/illustrations/world/wenchang-wang.svg",
     code: "WENCHANG",
     name: "Wenchang Wang",
     nativeName: "文昌王 (Wénchāng Dìjūn)",
@@ -64,6 +65,7 @@ export const CHINESE_FIGURES: MythologicalFigure[] = [
   {
     id: "lu-ban",
     slug: "lu-ban",
+    imagePath: "/illustrations/world/lu-ban.svg",
     code: "LUBAN",
     name: "Lu Ban",
     nativeName: "魯班 (Gongshu Ban)",
@@ -124,6 +126,7 @@ export const CHINESE_FIGURES: MythologicalFigure[] = [
   {
     id: "fuxi",
     slug: "fuxi",
+    imagePath: "/illustrations/world/fuxi.svg",
     code: "FUXI",
     name: "Fuxi",
     nativeName: "伏羲",
@@ -184,6 +187,7 @@ export const CHINESE_FIGURES: MythologicalFigure[] = [
   {
     id: "sun-wukong",
     slug: "sun-wukong",
+    imagePath: "/illustrations/world/sun-wukong.svg",
     code: "WUKONG",
     name: "Sun Wukong",
     nativeName: "孫悟空",
@@ -244,6 +248,7 @@ export const CHINESE_FIGURES: MythologicalFigure[] = [
   {
     id: "nezha",
     slug: "nezha",
+    imagePath: "/illustrations/world/nezha.svg",
     code: "NEZHA",
     name: "Nezha",
     nativeName: "哪吒",
@@ -304,6 +309,7 @@ export const CHINESE_FIGURES: MythologicalFigure[] = [
   {
     id: "guan-yu",
     slug: "guan-yu",
+    imagePath: "/illustrations/world/guan-yu.svg",
     code: "GUANYU",
     name: "Guan Yu",
     nativeName: "關羽 (Guan Gong)",
@@ -364,6 +370,7 @@ export const CHINESE_FIGURES: MythologicalFigure[] = [
   {
     id: "nuwa",
     slug: "nuwa",
+    imagePath: "/illustrations/world/nuwa.svg",
     code: "NUWA",
     name: "Nüwa",
     nativeName: "女媧",

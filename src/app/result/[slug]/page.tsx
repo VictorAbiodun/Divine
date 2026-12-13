@@ -2,21 +2,12 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowRight,
-  BookOpen,
-  Compass,
-  Quote,
-  Share2,
-  ShieldAlert,
-  Sparkles,
-} from "lucide-react";
 import { getTestResultBySlug } from "@/lib/persistence";
 import { getFigureById } from "@/data/figures";
 import { getTestCategoryMeta, MYTHOLOGY_MAP } from "@/data/mythologies";
 import { DIMENSIONS } from "@/lib/dimensions";
 import { getSiteUrl } from "@/lib/utils";
-import { CulturalMotif, type MotifVariant } from "@/components/ui/CulturalMotif";
+import type { MotifVariant } from "@/components/ui/CulturalMotif";
 import { FigurePortrait } from "@/components/ui/FigurePortrait";
 import { TraditionBadge } from "@/components/ui/TraditionBadge";
 import { TraitRadarChart } from "@/components/result/TraitRadarChart";
@@ -33,29 +24,25 @@ export async function generateMetadata({
 }: ResultPageProps): Promise<Metadata> {
   const { slug } = await params;
   const result = await getTestResultBySlug(slug);
-  if (!result) {
-    return { title: "Archetype Result Not Found" };
-  }
+  if (!result) return { title: "Result not found" };
   const figure = getFigureById(result.primaryFigureId);
-  if (!figure) {
-    return { title: "Archetype Result" };
-  }
+  if (!figure) return { title: "Result" };
 
   const categoryMeta = getTestCategoryMeta(result.category);
   const title = `${figure.name} — ${figure.title}`;
-  const description = `${figure.name} (${figure.culturalOrigin}) — ${figure.shortSummary} Discover which ${categoryMeta.shortName} mythological figure mirrors your nature.`;
+  const description = `${figure.name} (${figure.culturalOrigin}) — ${figure.shortSummary} Take the ${categoryMeta.shortName} mythology personality test.`;
 
   return {
     title,
     description,
     openGraph: {
-      title: `I matched with ${figure.name.toUpperCase()} — ${figure.title}`,
+      title: `I matched with ${figure.name} — ${figure.title}`,
       description,
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `I matched with ${figure.name.toUpperCase()} — ${figure.title}`,
+      title: `I matched with ${figure.name} — ${figure.title}`,
       description,
     },
   };
@@ -68,21 +55,13 @@ export default async function ResultPage({
   const { slug } = await params;
   const { fresh } = await searchParams;
   const result = await getTestResultBySlug(slug);
-
-  if (!result) {
-    notFound();
-  }
+  if (!result) notFound();
 
   const figure = getFigureById(result.primaryFigureId);
-  if (!figure) {
-    notFound();
-  }
+  if (!figure) notFound();
 
   const secondaryFigures = result.secondaryMatches
-    .map((m) => ({
-      match: m,
-      figure: getFigureById(m.figureId),
-    }))
+    .map((m) => ({ match: m, figure: getFigureById(m.figureId) }))
     .filter(
       (
         item,
@@ -98,7 +77,7 @@ export default async function ResultPage({
   const siteUrl = getSiteUrl();
 
   return (
-    <div className="bg-[#0A0908] text-[#F4EFE6]">
+    <div className="bg-[#F3EFE8] text-[#1D1B18]">
       <ResultRevealClient
         slug={result.slug}
         category={result.category}
@@ -110,510 +89,409 @@ export default async function ResultPage({
         isFreshReveal={isFreshReveal}
       />
 
-      {/* ===================================================================
-          A. MAIN RESULT HERO — Cinematic Exhibition Unveil
-      =================================================================== */}
-      <section className="surface-grain border-b border-[#26201A] bg-[#0F0D0B] py-14 sm:py-20">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            {/* Bespoke Portrait Plate */}
-            <div className="lg:col-span-5">
-              <div className="mx-auto max-w-md border border-[#302922] bg-[#14110F] p-2.5">
-                <FigurePortrait
-                  figure={figure}
-                  aspect="portrait"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 440px"
-                />
+      {/* A. MAIN RESULT MONOGRAPH HERO */}
+      <section className="border-b border-[#1D1B18]/12 py-12 lg:py-16">
+        <div className="wrap">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-4">
+              <div className="mx-auto max-w-[360px]">
+                <FigurePortrait figure={figure} aspect="portrait" priority />
               </div>
             </div>
 
-            {/* Matched Identity */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-8 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
                 <TraditionBadge classification={figure.classification} />
-                <span
-                  className="border px-2.5 py-1 text-xs font-semibold"
-                  style={{
-                    borderColor: `${figure.accentColor}75`,
-                    color: figure.accentColor,
-                  }}
-                >
-                  {result.primaryMatch.compatibility}% Resonance
+                <span className="font-mono text-xs text-[#9E3B24] font-medium">
+                  {result.primaryMatch.compatibility}% alignment
                 </span>
-                <span className="text-xs text-[#9C8F7D]">
-                  Archive ID: {result.slug}
+                <span className="font-mono text-xs text-[#66635F]">
+                  /result/{result.slug}
                 </span>
               </div>
 
               <div className="space-y-2">
-                <p className="text-sm text-[#B8AE9E]">
-                  {figure.culturalOrigin} — {figure.traditionLabel}
+                <p className="text-sm text-[#66635F]">
+                  {figure.culturalOrigin} · {figure.traditionLabel}
                 </p>
-                <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] text-[#F4EFE6]">
+                <h1 className="font-display text-5xl sm:text-6xl leading-[1.02] tracking-[-0.025em]">
                   {figure.name}
                 </h1>
                 {figure.nativeName && figure.nativeName !== figure.name && (
-                  <p className="text-sm text-[#9C8F7D]">
+                  <p className="text-sm text-[#66635F]">
                     Traditional spelling: {figure.nativeName}
                   </p>
                 )}
-                <p
-                  className="font-display text-2xl sm:text-3xl italic pt-1"
-                  style={{ color: figure.accentColor }}
-                >
+                <p className="font-display italic text-2xl sm:text-[26px] text-[#66635F] pt-1">
                   {figure.title}
                 </p>
               </div>
 
-              <div style={{ color: figure.accentColor }}>
-                <CulturalMotif variant={motifKey} className="w-full h-5" />
-              </div>
-
-              <p className="text-base sm:text-lg leading-relaxed text-[#D8CFC0] max-w-2xl">
+              <p className="text-[17px] leading-[1.6] text-[#1D1B18] max-w-2xl">
                 {figure.shortSummary}
               </p>
 
-              {/* Top 3 Matched Dimensions */}
+              {/* Top 3 Dimensions */}
               <div className="flex flex-wrap gap-2">
                 {result.topDimensions.map((dim) => (
                   <span
                     key={dim}
-                    className="border border-[#383026] bg-[#181511] px-3 py-1.5 text-xs text-[#EFE9DC]"
+                    className="rounded-md border border-[#1D1B18]/14 bg-[#FAF8F3] px-3 py-1.5 text-xs text-[#1D1B18]"
                   >
                     {DIMENSIONS[dim].name}{" "}
-                    <strong className="text-[#DDB66A] ml-1">
+                    <strong className="font-mono text-[#9E3B24] ml-1">
                       {result.dimensionScores[dim]}%
                     </strong>
                   </span>
                 ))}
               </div>
 
-              {/* Action Buttons */}
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
-                <a
-                  href="#share-studio"
-                  className="btn-tactile inline-flex items-center justify-center gap-2 bg-[#C69C4E] px-6 py-3.5 text-xs font-semibold tracking-[0.13em] uppercase text-[#0A0908] hover:bg-[#DDB66A]"
-                >
-                  <Share2 className="h-4 w-4" />
-                  Share to WhatsApp Status
+              {/* Action Row */}
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a href="#share-studio" className="btn-primary h-12 px-6 text-sm">
+                  Share to WhatsApp Status →
                 </a>
                 <Link
-                  href={`/test/${result.category}?ref=${encodeURIComponent(result.slug)}`}
-                  className="btn-tactile inline-flex items-center justify-center gap-2 border border-[#3B3228] px-6 py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-[#F4EFE6] hover:border-[#C69C4E] hover:text-[#DDB66A]"
+                  href={`/test/${result.category}`}
+                  className="btn-secondary h-12 px-5 text-sm"
                 >
-                  {isFreshReveal
-                    ? "Take Another Reading"
-                    : "Discover Your Own Archetype"}
-                  <ArrowRight className="h-4 w-4" />
+                  Retake test
                 </Link>
+                <Link
+                  href={`/archetype/${figure.slug}`}
+                  className="btn-secondary h-12 px-5 text-sm"
+                >
+                  Full figure dossier
+                </Link>
+              </div>
+
+              <p className="text-xs leading-relaxed text-[#66635F] max-w-2xl">
+                Personality storytelling grounded in published historical and
+                cultural scholarship — not a spiritual consultation or religious
+                identity.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* B. WHY YOU GOT THIS RESULT */}
+      <section className="border-b border-[#1D1B18]/12 bg-[#E7E3DC] py-16">
+        <div className="wrap space-y-10">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="font-display text-3xl sm:text-4xl tracking-[-0.02em]">
+              Why you matched {figure.name}
+            </h2>
+            <p className="text-base text-[#4E4B47]">
+              How your specific scenario answers aligned with this archetype’s
+              twelve-dimension signature.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="space-y-3">
+                {result.answerInsights.map((ins) => (
+                  <div
+                    key={ins.questionId}
+                    className="rounded-lg border-l-2 border-[#9E3B24] bg-[#FAF8F3] p-4 space-y-1"
+                  >
+                    <p className="font-mono text-xs text-[#9E3B24]">
+                      {DIMENSIONS[ins.topDimension].name}
+                    </p>
+                    <p className="text-[15px] text-[#1D1B18] leading-relaxed">
+                      {ins.insightTag}
+                    </p>
+                    <p className="text-xs text-[#66635F]">
+                      {ins.questionPrompt} — “{ins.chosenText}”
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-5">
+              <div className="rounded-xl border border-[#1D1B18]/14 bg-[#FAF8F3] p-6 space-y-4">
+                <div>
+                  <h3 className="text-sm font-medium text-[#1D1B18] mb-2">
+                    Core strengths
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-[#4E4B47] list-disc pl-4">
+                    {figure.strengths.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="border-t border-[#1D1B18]/10 pt-4">
+                  <h3 className="text-sm font-medium text-[#1D1B18] mb-2">
+                    Blind spots to watch
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-[#4E4B47] list-disc pl-4">
+                    {figure.blindSpots.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="border-t border-[#1D1B18]/10 pt-4">
+                  <h3 className="text-sm font-medium text-[#1D1B18] mb-1.5">
+                    Leadership &amp; decision style
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#4E4B47]">
+                    {figure.leadershipStyle}
+                  </p>
+                </div>
+
+                <div className="border-t border-[#1D1B18]/10 pt-4">
+                  <h3 className="text-sm font-medium text-[#1D1B18] mb-1.5">
+                    What sets this archetype apart
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#4E4B47]">
+                    {figure.distinctiveEssence}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 space-y-20">
-        {/* ===================================================================
-            B. WHY YOU GOT THIS RESULT — Personalized Evidence & Psychology
-        =================================================================== */}
-        <section className="space-y-10">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#C69C4E]">
-              Personalized Reading
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#F4EFE6]">
-              Why Your Pattern Mirrors {figure.name}
+      {/* C. 12-DIMENSION PERSONALITY BREAKDOWN */}
+      <section className="border-b border-[#1D1B18]/12 py-16">
+        <div className="wrap space-y-10">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="font-display text-3xl sm:text-4xl tracking-[-0.02em]">
+              Twelve-dimension breakdown
             </h2>
-            <p className="text-base leading-relaxed text-[#CFC5B5]">
-              {result.whyYouMatched}
+            <p className="text-base text-[#66635F]">
+              Your measured profile overlaid against {figure.name}’s reference
+              signature.
             </p>
           </div>
-
-          {/* Distinctive Essence & Decision / Leadership Styles */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <div className="border border-[#2A241E] bg-[#13110F] p-6 space-y-3">
-              <h3 className="font-display text-2xl text-[#DDB66A]">
-                What Sets You Apart
-              </h3>
-              <p className="text-sm leading-relaxed text-[#C7BCAE]">
-                {result.archetypeDistinction}
-              </p>
-            </div>
-
-            <div className="border border-[#2A241E] bg-[#13110F] p-6 space-y-3">
-              <h3 className="font-display text-2xl text-[#DDB66A]">
-                Leadership Style
-              </h3>
-              <p className="text-sm leading-relaxed text-[#C7BCAE]">
-                {figure.leadershipStyle}
-              </p>
-            </div>
-
-            <div className="border border-[#2A241E] bg-[#13110F] p-6 space-y-3">
-              <h3 className="font-display text-2xl text-[#DDB66A]">
-                Decision-Making Style
-              </h3>
-              <p className="text-sm leading-relaxed text-[#C7BCAE]">
-                {figure.decisionStyle}
-              </p>
-            </div>
-          </div>
-
-          {/* Specific Answers That Shaped Your Match */}
-          <div className="space-y-5">
-            <h3 className="font-display text-2xl sm:text-3xl text-[#F4EFE6]">
-              Pivotal Choices from Your Assessment
-            </h3>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {result.answerInsights.map((insight) => (
-                <div
-                  key={insight.questionId}
-                  className="border border-[#26201A] bg-[#110F0D] p-5 space-y-3"
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-[#C69C4E] font-medium">
-                      {DIMENSIONS[insight.topDimension].name}
-                    </span>
-                    <Quote
-                      className="h-3.5 w-3.5 text-[#6D6254]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="text-xs leading-relaxed text-[#9C9080]">
-                    {insight.questionPrompt}
-                  </p>
-                  <p className="text-sm text-[#EFE9DC] border-l-2 border-[#C69C4E] pl-3 leading-relaxed">
-                    “{insight.chosenText}”
-                  </p>
-                  <p className="text-xs leading-relaxed text-[#C7BCAE]">
-                    {insight.insightTag}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Strengths & Blind Spots */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="border border-[#2B251E] bg-[#13110F] p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2.5 text-[#DDB66A]">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                <h3 className="font-display text-2xl text-[#F4EFE6]">
-                  Core Strengths
-                </h3>
-              </div>
-              <ul className="space-y-3 text-sm text-[#CFC5B5]">
-                {figure.strengths.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C69C4E]"
-                    />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="border border-[#2B251E] bg-[#13110F] p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2.5 text-[#C76755]">
-                <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                <h3 className="font-display text-2xl text-[#F4EFE6]">
-                  Watchful Blind Spots
-                </h3>
-              </div>
-              <ul className="space-y-3 text-sm text-[#CFC5B5]">
-                {figure.blindSpots.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A84A3A]"
-                    />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            D. 12-DIMENSION PERSONALITY BREAKDOWN & RADAR CHART
-        =================================================================== */}
-        <section className="space-y-8 border-t border-[#25201B] pt-16">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#C69C4E]">
-              12-Dimension Profile
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#F4EFE6]">
-              Your Personality Architecture
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#B8AE9E]">
-              Each score reflects your cumulative pattern across all assessment
-              scenarios. The dashed contour overlays {figure.name}’s signature
-              weights so you can inspect exactly where you align and where your
-              personal edge differs.
-            </p>
-          </div>
-
           <TraitRadarChart
             userScores={result.dimensionScores}
             figureWeights={figure.traitWeights}
             figureName={figure.name}
-            accentHex={figure.accentColor}
           />
-        </section>
+        </div>
+      </section>
 
-        {/* ===================================================================
-            WHATSAPP STATUS SHARING STUDIO
-        =================================================================== */}
-        <WhatsAppShareStudio
-          slug={result.slug}
-          figureName={figure.name}
-          figureTitle={figure.title}
-          mythologyLabel={categoryMeta.shortName}
-          topDimensions={result.topDimensions}
-          siteUrl={siteUrl}
-          accentHex={figure.accentColor}
-        />
+      {/* D. NEXT TWO CLOSEST MATCHES */}
+      {secondaryFigures.length > 0 && (
+        <section className="border-b border-[#1D1B18]/12 bg-[#E7E3DC] py-16">
+          <div className="wrap space-y-8">
+            <div className="max-w-2xl space-y-2">
+              <h2 className="font-display text-3xl sm:text-4xl tracking-[-0.02em]">
+                Next closest matches
+              </h2>
+              <p className="text-base text-[#4E4B47]">
+                No personality fits one box cleanly. These two figures also
+                aligned strongly with your answers.
+              </p>
+            </div>
 
-        {/* ===================================================================
-            C. SECONDARY MATCHES — Next Two Closest Figures
-        =================================================================== */}
-        <section className="space-y-8 border-t border-[#25201B] pt-16">
-          <div className="max-w-3xl space-y-2">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#C69C4E]">
-              Close Resonances
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#F4EFE6]">
-              Your Secondary Matches
-            </h2>
-            <p className="text-sm sm:text-base text-[#B8AE9E]">
-              Human nature rarely fits a single note. These two archetypes came
-              closest behind {figure.name} in your {categoryMeta.name} scoring.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {secondaryFigures.map(({ match, figure: secFig }, idx) => (
-              <div
-                key={secFig.id}
-                className="flex flex-col sm:flex-row border border-[#2B251E] bg-[#13110F] overflow-hidden"
-              >
-                <div className="sm:w-44 shrink-0">
-                  <FigurePortrait
-                    figure={secFig}
-                    aspect="portrait"
-                    sizes="(max-width: 640px) 100vw, 176px"
-                    className="h-full border-0 sm:border-r border-b sm:border-b-0 border-[#2B251E]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {secondaryFigures.map(({ match, figure: sec }) => (
+                <div
+                  key={sec.id}
+                  className="grid grid-cols-[104px_1fr] gap-5 rounded-xl border border-[#1D1B18]/14 bg-[#FAF8F3] p-5 items-start"
+                >
+                  <FigurePortrait figure={sec} aspect="portrait" />
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-[#9C8F7D]">
-                        #{idx + 2} Closest Match
-                      </span>
-                      <span className="text-xs font-semibold text-[#DDB66A]">
-                        {match.compatibility}% Resonance
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-display text-2xl text-[#1D1B18]">
+                        {sec.name}
+                      </h3>
+                      <span className="font-mono text-xs text-[#9E3B24]">
+                        {match.compatibility}% match
                       </span>
                     </div>
-                    <h3 className="font-display text-3xl text-[#F4EFE6]">
-                      {secFig.name}
-                    </h3>
-                    <p className="text-xs font-medium text-[#C69C4E]">
-                      {secFig.title}
+                    <p className="font-mono text-[11px] text-[#66635F]">
+                      {sec.culturalOrigin} · {sec.classification}
                     </p>
-                    <TraditionBadge
-                      classification={secFig.classification}
-                      className="text-[11px] py-0.5"
-                    />
-                    <p className="text-sm leading-relaxed text-[#C2B7A7] pt-1">
-                      {match.matchReason}
+                    <p className="text-sm leading-relaxed text-[#4E4B47]">
+                      {match.matchReason || sec.shortSummary}
                     </p>
+                    <Link
+                      href={`/archetype/${sec.slug}`}
+                      className="link-editorial text-xs mt-1"
+                    >
+                      Read dossier →
+                    </Link>
                   </div>
-
-                  <Link
-                    href={`/archetype/${secFig.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#DDB66A] hover:text-[#F4EFE6]"
-                  >
-                    Read {secFig.name}’s Full Dossier
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
+      )}
 
-        {/* ===================================================================
-            E. MYTHOLOGICAL STORY & SCHOLARLY RECORD (Warm Parchment Plate)
-        =================================================================== */}
-        <section className="parchment-grain border border-[#CFC2AD] p-7 sm:p-12 space-y-8">
-          <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      {/* E. MYTHOLOGICAL STORY & PUBLISHED SOURCES */}
+      <section className="border-b border-[#1D1B18]/12 py-16">
+        <div className="wrap">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase text-[#8A4428]">
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                Documented Cultural Heritage
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#181410]">
-                The Tradition Behind {figure.name}
+              <h2 className="font-display text-3xl sm:text-4xl tracking-[-0.02em]">
+                Mythological background — {figure.name}
               </h2>
-              <p className="text-base leading-relaxed text-[#2C251E]">
+              <p className="text-base leading-[1.7] text-[#3F3C38]">
                 {figure.mythologicalStory}
               </p>
-
-              <div className="space-y-3 pt-2 border-t border-[#D3C6B0]">
-                <h3 className="font-display text-2xl font-semibold text-[#181410]">
-                  Regional Context &amp; Lineage Distinctions
-                </h3>
-                <p className="text-sm leading-relaxed text-[#463D34]">
+              <p className="text-sm leading-relaxed text-[#4E4B47] border-l-2 border-[#9E3B24] pl-4">
+                {figure.modernDistinction}
+              </p>
+              {figure.regionalVariations && (
+                <p className="text-sm leading-relaxed text-[#66635F]">
+                  <strong className="font-medium text-[#1D1B18]">
+                    Regional notes:{" "}
+                  </strong>
                   {figure.regionalVariations}
                 </p>
-              </div>
-
-              <div className="border-l-2 border-[#8A4428] bg-[#E8DEC9] p-4 text-xs leading-relaxed text-[#3E342A]">
-                <strong className="font-semibold text-[#181410]">
-                  Editorial &amp; Cultural Distinction:
-                </strong>{" "}
-                {figure.modernDistinction}
-              </div>
+              )}
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="border border-[#CBBDA6] bg-[#FAF6EE] p-6 space-y-4">
-                <h3 className="font-display text-2xl font-semibold text-[#181410]">
-                  Archival Notes
-                </h3>
-                <dl className="space-y-3 text-sm">
-                  <div>
-                    <dt className="text-xs font-medium text-[#706354]">
-                      Classification
-                    </dt>
-                    <dd className="font-medium text-[#181410] mt-0.5">
-                      {figure.classification}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-[#706354]">
-                      Alternative Names &amp; Spellings
-                    </dt>
-                    <dd className="text-[#362E26] mt-0.5">
-                      {figure.alternativeNames.join(", ")}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-[#706354]">
-                      Traditional Domains
-                    </dt>
-                    <dd className="text-[#362E26] mt-0.5">
-                      {figure.domains.join(" · ")}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-[#706354]">
-                      Associated Symbols
-                    </dt>
-                    <dd className="text-[#362E26] mt-0.5">
-                      {figure.symbols.join(" · ")}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="border border-[#CBBDA6] bg-[#FAF6EE] p-6 space-y-3">
-                <h3 className="font-display text-2xl font-semibold text-[#181410]">
-                  Credible Sources &amp; References
-                </h3>
-                <ul className="space-y-3 text-xs leading-relaxed text-[#3E352B]">
-                  {figure.sources.map((src) => (
-                    <li
-                      key={`${src.title}-${src.author}`}
-                      className="border-b border-[#E6DAC6] pb-2.5 last:border-b-0 last:pb-0"
-                    >
-                      <p className="font-semibold text-[#181410]">
-                        {src.title}
-                        {src.year ? ` (${src.year})` : ""}
-                      </p>
-                      <p className="text-[#66594A]">{src.author}</p>
-                      {src.note && <p className="text-[#564B3F] mt-0.5">{src.note}</p>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            F. OTHER MYTHOLOGIES — Dedicated Matching Experiences
-        =================================================================== */}
-        <section className="space-y-8 border-t border-[#25201B] pt-16">
-          <div className="max-w-3xl space-y-3">
-            <div className="flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#C69C4E]">
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              Cross-Tradition Discovery
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-medium text-[#F4EFE6]">
-              Explore Your Counterpart in Other Mythologies
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#B8AE9E]">
-              Each world mythology on Divine Archetype has its own dedicated
-              scenario-based assessment and cultural lens. Below is an early
-              mathematical resonance preview from your 12-dimension vector—take
-              any tradition’s dedicated test for a full independent reading.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {result.crossMythology.map((item) => {
-              const mythMeta = MYTHOLOGY_MAP[item.mythologyId];
-              return (
-                <div
-                  key={item.mythologyId}
-                  className="card-lift flex flex-col justify-between border border-[#2A241E] bg-[#13110F] p-5 hover:border-[#C69C4E]/60"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span style={{ color: mythMeta.accentHex }} className="font-medium">
-                        {mythMeta.shortName} Tradition
+              <div className="rounded-xl border border-[#1D1B18]/14 bg-[#FAF8F3] p-6 space-y-4">
+                <div>
+                  <h3 className="font-mono text-xs text-[#9E3B24] mb-2">
+                    Traditional domains
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {figure.domains.map((d) => (
+                      <span
+                        key={d}
+                        className="rounded border border-[#1D1B18]/14 bg-[#F3EFE8] px-2.5 py-1 text-xs text-[#1D1B18]"
+                      >
+                        {d}
                       </span>
-                      <span className="text-[#9E9180]">
-                        {item.compatibility}% signal
-                      </span>
-                    </div>
-                    <h3 className="font-display text-2xl text-[#F4EFE6]">
-                      {item.figureName}
-                    </h3>
-                    <p className="text-xs text-[#C69C4E]">{item.figureTitle}</p>
-                    <p className="text-xs text-[#9C9080] leading-relaxed">
-                      Resonance estimate from your current 12-trait vector. Take
-                      the dedicated {mythMeta.name} test for a full reading.
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-[#241F1A] pt-3.5">
-                    <Link
-                      href={`/test/${item.mythologyId}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#DDB66A] hover:text-[#F4EFE6]"
-                    >
-                      Take {mythMeta.shortName} Test
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <Link
-                      href={`/archetype/${item.figureSlug}`}
-                      className="text-xs text-[#A89B87] hover:text-[#F4EFE6]"
-                    >
-                      Profile
-                    </Link>
+                    ))}
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="border-t border-[#1D1B18]/10 pt-4">
+                  <h3 className="font-mono text-xs text-[#9E3B24] mb-2">
+                    Associated symbols
+                  </h3>
+                  <ul className="space-y-1 text-sm text-[#4E4B47]">
+                    {figure.symbols.map((sym) => (
+                      <li key={sym}>· {sym}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {figure.alternativeNames.length > 0 && (
+                  <div className="border-t border-[#1D1B18]/10 pt-4">
+                    <h3 className="font-mono text-xs text-[#9E3B24] mb-1">
+                      Alternative spellings
+                    </h3>
+                    <p className="text-sm text-[#4E4B47]">
+                      {figure.alternativeNames.join(", ")}
+                    </p>
+                  </div>
+                )}
+
+                <div className="border-t border-[#1D1B18]/10 pt-4">
+                  <h3 className="font-mono text-xs text-[#9E3B24] mb-2">
+                    Sources &amp; references
+                  </h3>
+                  <ul className="space-y-2 text-xs text-[#66635F]">
+                    {figure.sources.map((src) => (
+                      <li key={src.title}>
+                        <strong className="font-medium text-[#1D1B18]">
+                          {src.author}
+                        </strong>
+                        {src.year ? ` (${src.year})` : ""} —{" "}
+                        <em>{src.title}</em>
+                        {src.note ? `. ${src.note}` : "."}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* F. WHATSAPP STATUS SHARE STUDIO */}
+      <section className="border-b border-[#1D1B18]/12 bg-[#E7E3DC] py-16">
+        <div className="wrap">
+          <WhatsAppShareStudio
+            slug={result.slug}
+            figureName={figure.name}
+            figureTitle={figure.title}
+            mythologyLabel={categoryMeta.shortName}
+            topDimensions={result.topDimensions}
+            siteUrl={siteUrl}
+            accentHex={figure.accentColor}
+          />
+        </div>
+      </section>
+
+      {/* G. CROSS-MYTHOLOGY COUNTERPARTS */}
+      {result.crossMythology.length > 0 && (
+        <section className="py-16">
+          <div className="wrap space-y-8">
+            <div className="max-w-2xl space-y-2">
+              <h2 className="font-display text-3xl sm:text-4xl tracking-[-0.02em]">
+                Counterparts across world mythologies
+              </h2>
+              <p className="text-base text-[#66635F]">
+                Calculated by comparing your twelve-dimension pattern against
+                each tradition separately — never random substitutions.
+              </p>
+            </div>
+
+            <div className="border-t border-[#1D1B18]/14">
+              {result.crossMythology.map((cm) => {
+                const cmFig = getFigureById(cm.figureId);
+                const mythMeta = MYTHOLOGY_MAP[cm.mythologyId];
+                if (!cmFig || !mythMeta) return null;
+                return (
+                  <div
+                    key={cm.mythologyId}
+                    className="grid grid-cols-[42px_1fr_auto] sm:grid-cols-[44px_180px_1fr_92px_124px] items-center gap-4 border-b border-[#1D1B18]/12 py-3.5"
+                  >
+                    <Link
+                      href={`/archetype/${cmFig.slug}`}
+                      className="h-[52px] w-[42px] overflow-hidden rounded-[3px] border border-[#1D1B18]/14 bg-[#FAF7F0] block"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={cmFig.imagePath}
+                        alt={cmFig.name}
+                        className="h-full w-full object-contain block"
+                      />
+                    </Link>
+                    <span className="font-mono text-xs text-[#66635F]">
+                      {mythMeta.name}
+                    </span>
+                    <Link
+                      href={`/archetype/${cmFig.slug}`}
+                      className="font-display text-xl text-[#1D1B18] hover:text-[#9E3B24]"
+                    >
+                      {cmFig.name}{" "}
+                      <span className="font-sans text-sm text-[#66635F]">
+                        — {cmFig.title}
+                      </span>
+                    </Link>
+                    <span className="hidden sm:block text-right font-mono text-xs text-[#9E3B24]">
+                      {cm.compatibility}%
+                    </span>
+                    <Link
+                      href={`/test/${cm.mythologyId}`}
+                      className="text-right text-sm font-medium text-[#9E3B24] hover:underline whitespace-nowrap"
+                    >
+                      Take test →
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
-      </div>
+      )}
     </div>
   );
 }

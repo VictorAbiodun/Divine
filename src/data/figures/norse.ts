@@ -4,6 +4,7 @@ export const NORSE_FIGURES: MythologicalFigure[] = [
   {
     id: "odin",
     slug: "odin",
+    imagePath: "/illustrations/world/odin.svg",
     code: "ODIN",
     name: "Odin",
     nativeName: "Óðinn",
@@ -64,6 +65,7 @@ export const NORSE_FIGURES: MythologicalFigure[] = [
   {
     id: "thor",
     slug: "thor",
+    imagePath: "/illustrations/world/thor.svg",
     code: "THOR",
     name: "Thor",
     nativeName: "Þórr",
@@ -124,6 +126,7 @@ export const NORSE_FIGURES: MythologicalFigure[] = [
   {
     id: "loki",
     slug: "loki",
+    imagePath: "/illustrations/world/loki.svg",
     code: "LOKI",
     name: "Loki",
     nativeName: "Loki Laufeyjarson",
@@ -184,6 +187,7 @@ export const NORSE_FIGURES: MythologicalFigure[] = [
   {
     id: "freyja",
     slug: "freyja",
+    imagePath: "/illustrations/world/freyja.svg",
     code: "FREYJA",
     name: "Freyja",
     nativeName: "Freyja",
@@ -244,6 +248,7 @@ export const NORSE_FIGURES: MythologicalFigure[] = [
   {
     id: "tyr",
     slug: "tyr",
+    imagePath: "/illustrations/world/tyr.svg",
     code: "TYR",
     name: "Tyr",
     nativeName: "Týr",
@@ -304,6 +309,7 @@ export const NORSE_FIGURES: MythologicalFigure[] = [
   {
     id: "heimdall",
     slug: "heimdall",
+    imagePath: "/illustrations/world/heimdall.svg",
     code: "HEIMDALL",
     name: "Heimdall",
     nativeName: "Heimdallr",
@@ -364,6 +370,7 @@ export const NORSE_FIGURES: MythologicalFigure[] = [
   {
     id: "freyr",
     slug: "freyr",
+    imagePath: "/illustrations/world/freyr.svg",
     code: "FREYR",
     name: "Freyr",
     nativeName: "Freyr (Yngvi-Freyr)",
@@ -424,6 +431,7 @@ export const NORSE_FIGURES: MythologicalFigure[] = [
   {
     id: "frigg",
     slug: "frigg",
+    imagePath: "/illustrations/world/frigg.svg",
     code: "FRIGG",
     name: "Frigg",
     nativeName: "Frigg",

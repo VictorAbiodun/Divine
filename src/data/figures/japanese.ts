@@ -4,6 +4,7 @@ export const JAPANESE_FIGURES: MythologicalFigure[] = [
   {
     id: "amaterasu",
     slug: "amaterasu",
+    imagePath: "/illustrations/world/amaterasu.svg",
     code: "AMATERASU",
     name: "Amaterasu",
     nativeName: "天照大御神 (Amaterasu-ōmikami)",
@@ -64,6 +65,7 @@ export const JAPANESE_FIGURES: MythologicalFigure[] = [
   {
     id: "susanoo",
     slug: "susanoo",
+    imagePath: "/illustrations/world/susanoo.svg",
     code: "SUSANOO",
     name: "Susanoo",
     nativeName: "須佐之男命 (Susanoo-no-Mikoto)",
@@ -124,6 +126,7 @@ export const JAPANESE_FIGURES: MythologicalFigure[] = [
   {
     id: "tsukuyomi",
     slug: "tsukuyomi",
+    imagePath: "/illustrations/world/tsukuyomi.svg",
     code: "TSUKUYOMI",
     name: "Tsukuyomi",
     nativeName: "月読命 (Tsukuyomi-no-Mikoto)",
@@ -184,6 +187,7 @@ export const JAPANESE_FIGURES: MythologicalFigure[] = [
   {
     id: "inari",
     slug: "inari",
+    imagePath: "/illustrations/world/inari.svg",
     code: "INARI",
     name: "Inari",
     nativeName: "稲荷大神 (Inari Ōkami)",
@@ -244,6 +248,7 @@ export const JAPANESE_FIGURES: MythologicalFigure[] = [
   {
     id: "raijin",
     slug: "raijin",
+    imagePath: "/illustrations/world/raijin.svg",
     code: "RAIJIN",
     name: "Raijin",
     nativeName: "雷神 (Kaminari-sama)",
@@ -304,6 +309,7 @@ export const JAPANESE_FIGURES: MythologicalFigure[] = [
   {
     id: "omoikane",
     slug: "omoikane",
+    imagePath: "/illustrations/world/omoikane.svg",
     code: "OMOIKANE",
     name: "Omoikane",
     nativeName: "思金神 (Omoikane-no-Kami)",

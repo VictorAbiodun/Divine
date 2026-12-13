@@ -4,6 +4,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "athena",
     slug: "athena",
+    imagePath: "/illustrations/world/athena.svg",
     code: "ATHENA",
     name: "Athena",
     nativeName: "Ἀθηνᾶ",
@@ -64,6 +65,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "zeus",
     slug: "zeus",
+    imagePath: "/illustrations/world/zeus.svg",
     code: "ZEUS",
     name: "Zeus",
     nativeName: "Ζεύς",
@@ -124,6 +126,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "apollo",
     slug: "apollo",
+    imagePath: "/illustrations/world/apollo.svg",
     code: "APOLLO",
     name: "Apollo",
     nativeName: "Ἀπόλλων",
@@ -184,6 +187,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "hermes",
     slug: "hermes",
+    imagePath: "/illustrations/world/hermes.svg",
     code: "HERMES",
     name: "Hermes",
     nativeName: "Ἑρμῆς",
@@ -244,6 +248,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "ares",
     slug: "ares",
+    imagePath: "/illustrations/world/ares.svg",
     code: "ARES",
     name: "Ares",
     nativeName: "Ἄρης",
@@ -304,6 +309,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "poseidon",
     slug: "poseidon",
+    imagePath: "/illustrations/world/poseidon.svg",
     code: "POSEIDON",
     name: "Poseidon",
     nativeName: "Ποσειδῶν",
@@ -364,6 +370,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "artemis",
     slug: "artemis",
+    imagePath: "/illustrations/world/artemis.svg",
     code: "ARTEMIS",
     name: "Artemis",
     nativeName: "Ἄρτεμις",
@@ -424,6 +431,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "hades",
     slug: "hades",
+    imagePath: "/illustrations/world/hades.svg",
     code: "HADES",
     name: "Hades",
     nativeName: "ᾍδης",
@@ -484,6 +492,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "hephaestus",
     slug: "hephaestus",
+    imagePath: "/illustrations/world/hephaestus.svg",
     code: "HEPHAESTUS",
     name: "Hephaestus",
     nativeName: "Ἥφαιστος",
@@ -544,6 +553,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "aphrodite",
     slug: "aphrodite",
+    imagePath: "/illustrations/world/aphrodite.svg",
     code: "APHRODITE",
     name: "Aphrodite",
     nativeName: "Ἀφροδίτη",
@@ -604,6 +614,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "demeter",
     slug: "demeter",
+    imagePath: "/illustrations/world/demeter.svg",
     code: "DEMETER",
     name: "Demeter",
     nativeName: "Δημήτηρ",
@@ -664,6 +675,7 @@ export const GREEK_FIGURES: MythologicalFigure[] = [
   {
     id: "hera",
     slug: "hera",
+    imagePath: "/illustrations/world/hera.svg",
     code: "HERA",
     name: "Hera",
     nativeName: "Ἥρα",

@@ -1,22 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Newsreader, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { getSiteUrl } from "@/lib/utils";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -25,11 +32,11 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DIVINE ARCHETYPE — Discover the Mythological Force That Mirrors Your Nature",
-    template: "%s | DIVINE ARCHETYPE",
+    default: "Divine Archetype — Nigerian mythology personality test",
+    template: "%s | Divine Archetype",
   },
   description:
-    "Discover which figure from Nigerian mythology—Yoruba, Igbo, Hausa, and Edo traditions—or world mythologies mirrors your personality, values, and decision-making style.",
+    "Sixteen quick everyday scenarios across Yoruba, Igbo, Hausa and Edo traditions — plus seven world mythologies. Get a detailed breakdown and a 9:16 WhatsApp Status print card.",
   keywords: [
     "Nigerian mythology personality test",
     "Yoruba Orisha archetype",
@@ -40,25 +47,16 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "DIVINE ARCHETYPE",
-    title: "DIVINE ARCHETYPE — Every Personality Has a Mythology",
+    siteName: "Divine Archetype",
+    title: "Divine Archetype — Nigerian mythology personality test",
     description:
-      "Take the interactive Nigerian and world mythology personality discovery experience. Uncover your archetype, personality breakdown, and shareable WhatsApp Status card.",
-    images: [
-      {
-        url: "/images/hero/nigerian-pantheon-hero.jpg",
-        width: 1408,
-        height: 768,
-        alt: "Divine Archetype — Nigerian & World Mythology Personality Platform",
-      },
-    ],
+      "Sixteen quick scenarios across Yoruba, Igbo, Hausa and Edo traditions — plus seven world mythologies and a shareable WhatsApp Status print card.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DIVINE ARCHETYPE — Discover the Force That Mirrors Your Nature",
+    title: "Divine Archetype — Nigerian mythology personality test",
     description:
-      "Start with Nigerian mythology (Yoruba, Igbo, Hausa & Edo traditions) or explore Greek, Egyptian, Norse, Hindu, Chinese, Korean, and Japanese archetypes.",
-    images: ["/images/hero/nigerian-pantheon-hero.jpg"],
+      "Match your personality with Yoruba, Igbo, Hausa, Edo and seven world mythological traditions.",
   },
 };
 
@@ -66,10 +64,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0A0908" },
-    { media: "(prefers-color-scheme: light)", color: "#0A0908" },
-  ],
+  themeColor: "#F3EFE8",
 };
 
 export default function RootLayout({
@@ -80,11 +75,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable} dark`}
+      className={`${newsreader.variable} ${hankenGrotesk.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-dvh flex flex-col bg-[#0A0908] text-[#F4EFE6] antialiased selection:bg-[#C69C4E]/30 selection:text-[#F4EFE6]">
+      <body className="min-h-dvh flex flex-col bg-[#F3EFE8] text-[#1D1B18] antialiased selection:bg-[#9E3B24]/15 selection:text-[#1D1B18]">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pt-[72px]">{children}</main>
         <Footer />
       </body>
     </html>

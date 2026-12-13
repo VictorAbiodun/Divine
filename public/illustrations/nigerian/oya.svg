@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="oya">
+  <defs>
+    <pattern id="hatch-oya" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#1A1617" stroke-width="0.65" stroke-opacity="0.13"/>
+    </pattern>
+    <pattern id="hatch2-oya" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#1A1617" stroke-width="0.6" stroke-opacity="0.11"/>
+    </pattern>
+    <pattern id="woodcut-oya" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#1A1617" stroke-width="0.55" stroke-opacity="0.15"/>
+    </pattern>
+    <pattern id="adire-dots-oya" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.85" fill="#1A1617" fill-opacity="0.17"/>
+      <circle cx="9" cy="9" r="0.85" fill="#1A1617" fill-opacity="0.17"/>
+    </pattern>
+    <clipPath id="inner-oya">
+      <rect x="20" y="20" width="360" height="460" rx="2"/>
+    </clipPath>
+    
+  </defs>
+  <rect width="400" height="500" fill="#F4EFE6"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1A1617" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1A1617" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-oya)">
+    
+    <rect x="20" y="44" width="360" height="412" fill="url(#hatch2-oya)"/>
+    <path d="M154 252 C172.4 138 236.8 128 246 228" fill="none" stroke="#7A242B" stroke-width="1.8" stroke-opacity="0.58"/><path d="M134 260 C160.4 128 252.8 120 266 240" fill="none" stroke="#1A1617" stroke-width="1" stroke-opacity="0.53"/><path d="M114 268 C148.4 118 268.8 112 286 252" fill="none" stroke="#7A242B" stroke-width="1.8" stroke-opacity="0.49"/><path d="M94 276 C136.4 108 284.8 104 306 264" fill="none" stroke="#1A1617" stroke-width="1" stroke-opacity="0.44"/><path d="M74 284 C124.4 98 300.8 96 326 276" fill="none" stroke="#7A242B" stroke-width="1.8" stroke-opacity="0.40"/><path d="M54 292 C112.4 88 316.8 88 346 288" fill="none" stroke="#1A1617" stroke-width="1" stroke-opacity="0.35"/><path d="M34 300 C100.4 78 332.8 80 366 300" fill="none" stroke="#7A242B" stroke-width="1.8" stroke-opacity="0.31"/><path d="M14 308 C88.4 68 348.8 72 386 312" fill="none" stroke="#1A1617" stroke-width="1" stroke-opacity="0.26"/>
+    <path d="M68 430 C84 399.2 54 368.4 74 342" fill="none" stroke="#7A242B" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/><path d="M101 430 C117 393.6 87 357.2 107 326" fill="none" stroke="#B56B38" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/><path d="M134 430 C150 388 120 346 140 310" fill="none" stroke="#7A242B" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/><path d="M167 430 C183 399.2 153 368.4 173 342" fill="none" stroke="#B56B38" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/><path d="M200 430 C216 393.6 186 357.2 206 326" fill="none" stroke="#7A242B" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/><path d="M233 430 C249 388 219 346 239 310" fill="none" stroke="#B56B38" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/><path d="M266 430 C282 399.2 252 368.4 272 342" fill="none" stroke="#7A242B" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/><path d="M299 430 C315 393.6 285 357.2 305 326" fill="none" stroke="#B56B38" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/><path d="M332 430 C348 388 318 346 338 310" fill="none" stroke="#7A242B" stroke-width="3.6" stroke-opacity="0.34" stroke-linecap="round"/>
+
+    <!-- Central Copper Storm-Disc Medallion -->
+    <circle cx="200" cy="236" r="102" fill="#7A242B" fill-opacity="0.11" stroke="#7A242B" stroke-width="1.6"/>
+    <circle cx="200" cy="236" r="82" fill="#F4EFE6" stroke="#1A1617" stroke-width="1.8"/>
+
+    <!-- MAJESTIC CURVING EFON (WATER-BUFFALO) HORNS crowning central boss -->
+    <g>
+      <path d="M190 198 C114 190 54 138 66 74 C88 120 134 142 192 154 Z" fill="#1A1617"/>
+      <path d="M210 198 C286 190 346 138 334 74 C312 120 266 142 208 154 Z" fill="#1A1617"/>
+      <!-- Woodcut incised horn ridges -->
+      <path d="M152 146 L146 174 M134 136 L126 164 M114 124 L106 150 M94 110 L88 134 M248 146 L254 174 M266 136 L274 164 M286 124 L294 150 M306 110 L312 134" stroke="#F4EFE6" stroke-width="1.5"/>
+      <!-- Sculpted central copper shield-boss uniting the twin horns -->
+      <path d="M174 156 L226 156 L216 206 L200 220 L184 206 Z" fill="#7A242B" stroke="#1A1617" stroke-width="2"/>
+      <polygon points="200,164 212,184 200,204 188,184" fill="#B56B38" stroke="#F4EFE6" stroke-width="1.2"/>
+    </g>
+
+    <!-- Crossed Forged Copper Scimitar/Wind-Blade & Ceremonial Irukere Horsehair Flywhisk -->
+    <g>
+      <!-- Sweeping curved copper blade of Oya -->
+      <path d="M126 346 L248 214 C272 224 276 254 252 282 L144 362 Z" fill="#B56B38" stroke="#1A1617" stroke-width="1.8"/>
+      <path d="M138 346 L250 232" stroke="#F4EFE6" stroke-width="1.3"/>
+      <rect x="112" y="344" width="26" height="9" rx="2" transform="rotate(-44 125 348)" fill="#1A1617"/>
+
+      <!-- Lush Flowing Ceremonial Irukere Flywhisk crossing opposite diagonal -->
+      <g transform="translate(226,286) rotate(-38)">
+        <rect x="-6" y="24" width="12" height="74" rx="4" fill="#7A242B" stroke="#1A1617" stroke-width="1.8"/>
+        <line x1="-6" y1="40" x2="6" y2="40" stroke="#B56B38" stroke-width="2"/>
+        <line x1="-6" y1="56" x2="6" y2="56" stroke="#B56B38" stroke-width="2"/>
+        <line x1="-6" y1="72" x2="6" y2="72" stroke="#B56B38" stroke-width="2"/>
+        <!-- Flowing dark & ivory woodcut horsehair plume -->
+        <path d="M-8 24 C-34 -10 -36 -54 -14 -92 C0 -74 0 -74 14 -92 C36 -54 34 -10 8 24 Z" fill="#1A1617"/>
+        <path d="M-4 22 C-20 -12 -20 -48 -8 -78 M0 22 L0 -84 M4 22 C20 -12 20 -48 8 -78" fill="none" stroke="#F4EFE6" stroke-width="1.5"/>
+      </g>
+    </g>
+
+    <!-- Sweeping Odo Oya (River Niger) storm waves at base -->
+    <path d="M20 408 Q110 388 200 408 T380 408" fill="none" stroke="#7A242B" stroke-width="2.2"/>
+    <path d="M20 424 Q110 404 200 424 T380 424" fill="none" stroke="#1A1617" stroke-width="1.5"/>
+    <path d="M20 438 Q110 422 200 438 T380 438" fill="none" stroke="#B56B38" stroke-width="1.3"/>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#7A242B" fill-opacity="0.06"/><line x1="20" y1="20" x2="380" y2="20" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.5"/><line x1="20" y1="44" x2="380" y2="44" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.5"/><polygon points="30,24 38,32 30,40 22,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="30" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="54,24 62,32 54,40 46,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="54" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="78,24 86,32 78,40 70,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="78" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="102,24 110,32 102,40 94,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="102" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="126,24 134,32 126,40 118,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="126" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="150,24 158,32 150,40 142,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="150" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="174,24 182,32 174,40 166,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="174" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="198,24 206,32 198,40 190,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="198" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="222,24 230,32 222,40 214,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="222" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="246,24 254,32 246,40 238,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="246" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="270,24 278,32 270,40 262,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="270" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="294,24 302,32 294,40 286,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="294" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="318,24 326,32 318,40 310,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="318" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="342,24 350,32 342,40 334,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="342" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="366,24 374,32 366,40 358,32" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="366" cy="32" r="1.8" fill="#B56B38" fill-opacity="0.8"/><rect x="20" y="456" width="360" height="24" fill="#7A242B" fill-opacity="0.06"/><line x1="20" y1="456" x2="380" y2="456" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.5"/><line x1="20" y1="480" x2="380" y2="480" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.5"/><polygon points="30,460 38,468 30,476 22,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="30" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="54,460 62,468 54,476 46,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="54" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="78,460 86,468 78,476 70,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="78" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="102,460 110,468 102,476 94,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="102" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="126,460 134,468 126,476 118,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="126" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="150,460 158,468 150,476 142,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="150" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="174,460 182,468 174,476 166,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="174" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="198,460 206,468 198,476 190,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="198" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="222,460 230,468 222,476 214,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="222" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="246,460 254,468 246,476 238,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="246" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="270,460 278,468 270,476 262,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="270" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="294,460 302,468 294,476 286,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="294" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="318,460 326,468 318,476 310,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="318" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="342,460 350,468 342,476 334,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="342" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/><polygon points="366,460 374,468 366,476 358,468" fill="none" stroke="#7A242B" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="366" cy="468" r="1.8" fill="#B56B38" fill-opacity="0.8"/>
+  </g>
+  <g stroke="#1A1617" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="obatala">
+  <defs>
+    <pattern id="hatch-obatala" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#1F2022" stroke-width="0.65" stroke-opacity="0.13"/>
+    </pattern>
+    <pattern id="hatch2-obatala" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#1F2022" stroke-width="0.6" stroke-opacity="0.11"/>
+    </pattern>
+    <pattern id="woodcut-obatala" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.15"/>
+    </pattern>
+    <pattern id="adire-dots-obatala" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.85" fill="#1F2022" fill-opacity="0.17"/>
+      <circle cx="9" cy="9" r="0.85" fill="#1F2022" fill-opacity="0.17"/>
+    </pattern>
+    <clipPath id="inner-obatala">
+      <rect x="20" y="20" width="360" height="460" rx="2"/>
+    </clipPath>
+    
+  </defs>
+  <rect width="400" height="500" fill="#F7F5F0"/>
+  <rect x="12" y="12" width="376" height="476" fill="none" stroke="#1F2022" stroke-width="1.2" stroke-opacity="0.55"/>
+  <rect x="17" y="17" width="366" height="466" fill="none" stroke="#1F2022" stroke-width="0.6" stroke-opacity="0.35"/>
+  <g clip-path="url(#inner-obatala)">
+    
+    <!-- Deep charcoal archival relief niche so Obatala's pure white Aso Funfun & ivory sculpture glow with museum dignity -->
+    <rect x="20" y="44" width="360" height="412" fill="#F7F5F0"/>
+    <path d="M48 456 L48 190 C48 102 114 62 200 62 C286 62 352 102 352 190 L352 456 Z" fill="#1F2022"/>
+    <circle cx="200" cy="204" r="92" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.28"/><circle cx="200" cy="204" r="108" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.24"/><circle cx="200" cy="204" r="124" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.21"/><circle cx="200" cy="204" r="140" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.17"/><circle cx="200" cy="204" r="156" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.14"/><circle cx="200" cy="204" r="172" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.10"/>
+
+    <!-- Flowing Pure White Aso Funfun Ceremonial Robes -->
+    <path d="M62 456 C72 362 120 320 172 310 L228 310 C280 320 328 362 338 456 Z" fill="#FFFFFF" stroke="#1F2022" stroke-width="2"/>
+    <path d="M98 456 C112 374 142 336 176 322 M136 456 C148 386 166 346 186 328 M264 456 C252 386 234 346 214 328 M302 456 C288 374 258 336 224 322" fill="none" stroke="#54585C" stroke-width="1.3"/>
+    <path d="M156 324 Q200 364 244 324 M140 348 Q200 392 260 348" fill="none" stroke="#1F2022" stroke-width="1.2" stroke-opacity="0.55"/>
+
+    <!-- Ringed Classical Ife Neck -->
+    <path d="M178 274 L178 322 Q200 334 222 322 L222 274 Z" fill="#F7F5F0" stroke="#1F2022" stroke-width="1.8"/>
+    <path d="M180 292 Q200 299 220 292 M180 306 Q200 313 220 306" fill="none" stroke="#54585C" stroke-width="1.2"/>
+
+    <!-- CLASSICAL ILE-IFE SCULPTURAL HEAD (Refined Museum Proportions) -->
+    <g>
+      <path d="M152 196 C152 124 248 124 248 196 C248 244 226 280 200 284 C174 280 152 244 152 196 Z" fill="#FFFFFF" stroke="#1F2022" stroke-width="2"/>
+      <!-- Subtle sculptural cheek shadow plane -->
+      <path d="M200 144 C228 144 246 168 246 198 C246 240 226 276 200 282 Z" fill="#C8C5BD" fill-opacity="0.28"/>
+      <line x1="160" y1="148" x2="160" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="165" y1="148" x2="165" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="170" y1="148" x2="170" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="175" y1="148" x2="175" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="180" y1="148" x2="180" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="185" y1="148" x2="185" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="190" y1="148" x2="190" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="210" y1="148" x2="210" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="215" y1="148" x2="215" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="220" y1="148" x2="220" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="225" y1="148" x2="225" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="230" y1="148" x2="230" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="235" y1="148" x2="235" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/><line x1="240" y1="148" x2="240" y2="262" stroke="#1F2022" stroke-width="0.55" stroke-opacity="0.22"/>
+      <!-- Tall Ribbed Classical Ile-Ife Crown with Crest Plume -->
+      <path d="M150 168 C150 106 250 106 250 168 C226 154 174 154 150 168 Z" fill="#F7F5F0" stroke="#1F2022" stroke-width="1.8"/>
+      <path d="M154 154 Q200 140 246 154 M160 140 Q200 126 240 140 M170 126 Q200 116 230 126" fill="none" stroke="#1F2022" stroke-width="1.2"/>
+      <path d="M194 118 L200 84 L206 118 Z" fill="#FFFFFF" stroke="#1F2022" stroke-width="1.6"/>
+      <circle cx="200" cy="116" r="5" fill="#1F2022"/>
+
+      <!-- Dignified serene downward-cast sculptural eyes (museum bronze/terracotta serenity) -->
+      <path d="M164 196 Q177 188 190 196 M210 196 Q223 188 236 196" fill="none" stroke="#1F2022" stroke-width="1.8"/>
+      <path d="M166 203 Q177 198 189 203 Q177 209 166 203 Z" fill="#F7F5F0" stroke="#1F2022" stroke-width="1.4"/>
+      <path d="M211 203 Q223 198 234 203 Q223 209 211 203 Z" fill="#F7F5F0" stroke="#1F2022" stroke-width="1.4"/>
+      <path d="M167 203 Q177 206 188 203 M212 203 Q223 206 233 203" fill="none" stroke="#1F2022" stroke-width="1.6"/>
+      <!-- Sculpted classical nose & serene full lips -->
+      <path d="M200 192 L195 224 Q200 229 205 224" fill="none" stroke="#1F2022" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M184 244 Q192 239 200 242 Q208 239 216 244 Q200 255 184 244 Z" fill="#C8C5BD" fill-opacity="0.5" stroke="#1F2022" stroke-width="1.4"/>
+      <path d="M186 244 Q200 247 214 244" fill="none" stroke="#1F2022" stroke-width="1"/>
+    </g>
+
+    <!-- Sacred Igbin (White Snail Shell of Patience) on dark niche left -->
+    <g transform="translate(96,382)">
+      <circle cx="0" cy="0" r="28" fill="#1F2022" stroke="#FFFFFF" stroke-width="1"/>
+      <path d="M-16 10 C-18 -14 10 -24 20 -6 C26 4 16 18 2 18 C-10 18 -12 4 -2 2 C6 0 8 8 2 10" fill="#FFFFFF" stroke="#1F2022" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Opa Osoro White Ceremonial Staff with Perched Bird Finial on right -->
+    <g transform="translate(308,266)">
+      <line x1="0" y1="-104" x2="0" y2="162" stroke="#FFFFFF" stroke-width="2.6"/>
+      <circle cx="0" cy="-56" r="8" fill="#FFFFFF" stroke="#1F2022" stroke-width="1.4"/>
+      <circle cx="0" cy="-22" r="6" fill="#C8C5BD" stroke="#1F2022" stroke-width="1.4"/>
+      <circle cx="0" cy="12" r="8" fill="#FFFFFF" stroke="#1F2022" stroke-width="1.4"/>
+      <path d="M-14 -106 C-8 -122 8 -124 18 -114 L26 -116 L18 -106 C10 -98 -8 -98 -14 -106 Z" fill="#FFFFFF" stroke="#1F2022" stroke-width="1.5"/>
+    </g>
+  
+    <rect x="20" y="20" width="360" height="24" fill="#1F2022" fill-opacity="0.06"/><line x1="20" y1="20" x2="380" y2="20" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.5"/><line x1="20" y1="44" x2="380" y2="44" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.5"/><polygon points="30,24 38,32 30,40 22,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="30" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="54,24 62,32 54,40 46,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="54" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="78,24 86,32 78,40 70,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="78" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="102,24 110,32 102,40 94,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="102" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="126,24 134,32 126,40 118,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="126" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="150,24 158,32 150,40 142,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="150" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="174,24 182,32 174,40 166,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="174" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="198,24 206,32 198,40 190,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="198" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="222,24 230,32 222,40 214,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="222" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="246,24 254,32 246,40 238,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="246" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="270,24 278,32 270,40 262,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="270" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="294,24 302,32 294,40 286,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="294" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="318,24 326,32 318,40 310,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="318" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="342,24 350,32 342,40 334,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="342" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="366,24 374,32 366,40 358,32" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="366" cy="32" r="1.8" fill="#54585C" fill-opacity="0.8"/><rect x="20" y="456" width="360" height="24" fill="#1F2022" fill-opacity="0.06"/><line x1="20" y1="456" x2="380" y2="456" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.5"/><line x1="20" y1="480" x2="380" y2="480" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.5"/><polygon points="30,460 38,468 30,476 22,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="30" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="54,460 62,468 54,476 46,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="54" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="78,460 86,468 78,476 70,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="78" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="102,460 110,468 102,476 94,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="102" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="126,460 134,468 126,476 118,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="126" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="150,460 158,468 150,476 142,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="150" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="174,460 182,468 174,476 166,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="174" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="198,460 206,468 198,476 190,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="198" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="222,460 230,468 222,476 214,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="222" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="246,460 254,468 246,476 238,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="246" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="270,460 278,468 270,476 262,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="270" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="294,460 302,468 294,476 286,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="294" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="318,460 326,468 318,476 310,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="318" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="342,460 350,468 342,476 334,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="342" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/><polygon points="366,460 374,468 366,476 358,468" fill="none" stroke="#1F2022" stroke-width="0.9" stroke-opacity="0.55"/><circle cx="366" cy="468" r="1.8" fill="#54585C" fill-opacity="0.8"/>
+  </g>
+  <g stroke="#1F2022" stroke-width="1.1" fill="none" stroke-opacity="0.7">
+    <path d="M12 24 L24 24 L24 12"/><path d="M388 24 L376 24 L376 12"/>
+    <path d="M12 476 L24 476 L24 488"/><path d="M388 476 L376 476 L376 488"/>
+  </g>
+</svg>

@@ -77,7 +77,7 @@ export interface MythologicalFigure {
   domains: string[];
   symbols: string[];
   accentColor: string;
-  imagePath?: string; // Path to bespoke portrait in /public/images/figures/...
+  imagePath?: string; // Path to handcrafted editorial plate in /public/illustrations/...
   emblemGlyph: string; // Heritage monogram / sacred motif id for plate fallback
   traitWeights: DimensionVector; // 0 to 100 ideal signature across all 12 dimensions
   distinctiveEssence: string;

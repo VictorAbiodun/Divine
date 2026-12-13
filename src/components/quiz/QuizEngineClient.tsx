@@ -3,10 +3,9 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import type { QuizQuestion, TestCategoryId } from "@/lib/types";
-import { cn } from "@/lib/utils";
-import { CulturalMotif, type MotifVariant } from "@/components/ui/CulturalMotif";
+import type { MotifVariant } from "@/components/ui/CulturalMotif";
 
 interface QuizEngineClientProps {
   category: TestCategoryId;
@@ -22,24 +21,20 @@ interface QuizEngineClientProps {
 export function QuizEngineClient({
   category,
   categoryName,
-  categorySubtitle,
-  culturalNote,
-  accentHex,
-  motifKey,
   questions,
   referredBy,
 }: QuizEngineClientProps) {
   const router = useRouter();
-  const storageKey = `divine-archetype-quiz-v1:${category}`;
+  const storageKey = `divine-archetype-quiz-v2:${category}`;
 
-  const [started, setStarted] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const advanceTimerRef = useRef<number | null>(null);
+  const referralLoggedRef = useRef(false);
 
-  // Restore unfinished session for this category cleanly
+  // Restore any in-progress session cleanly
   useEffect(() => {
     try {
       const saved = window.sessionStorage.getItem(storageKey);
@@ -55,29 +50,29 @@ export function QuizEngineClient({
             Math.max(0, parsed.currentIndex ?? 0),
           );
           setCurrentIndex(safeIdx);
-          setStarted(true);
         }
       }
     } catch {
-      // Ignore storage restrictions
+      // ignore storage errors
     }
   }, [storageKey, questions.length]);
 
   useEffect(() => {
-    if (!started) return;
+    if (Object.keys(answers).length === 0) return;
     try {
       window.sessionStorage.setItem(
         storageKey,
         JSON.stringify({ answers, currentIndex }),
       );
     } catch {
-      // Ignore storage quota errors
+      // ignore quota errors
     }
-  }, [answers, currentIndex, started, storageKey]);
+  }, [answers, currentIndex, storageKey]);
 
   // Log anonymous referral start once if user arrived from a friend's result
   useEffect(() => {
-    if (!started || !referredBy) return;
+    if (!referredBy || referralLoggedRef.current) return;
+    referralLoggedRef.current = true;
     fetch("/api/referrals", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -87,7 +82,7 @@ export function QuizEngineClient({
         eventType: "started",
       }),
     }).catch(() => {});
-  }, [started, referredBy, category]);
+  }, [referredBy, category]);
 
   useEffect(() => {
     return () => {
@@ -127,7 +122,7 @@ export function QuizEngineClient({
 
         if (!res.ok || !data.slug) {
           throw new Error(
-            data.error ?? "We could not complete your reading. Please try again.",
+            data.error ?? "We could not score your answers right now. Please try again.",
           );
         }
 
@@ -143,7 +138,7 @@ export function QuizEngineClient({
         setError(
           err instanceof Error
             ? err.message
-            : "Something went wrong while computing your archetype.",
+            : "Something went wrong while computing your match.",
         );
       }
     },
@@ -166,11 +161,11 @@ export function QuizEngineClient({
       if (!isLast) {
         advanceTimerRef.current = window.setTimeout(() => {
           setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1));
-        }, 210);
+        }, 180);
       } else if (Object.keys(updated).length === questions.length) {
         advanceTimerRef.current = window.setTimeout(() => {
           void handleSubmit(updated);
-        }, 260);
+        }, 220);
       }
     },
     [answers, currentIndex, currentQuestion, handleSubmit, questions.length, submitting],
@@ -187,9 +182,9 @@ export function QuizEngineClient({
     }
   };
 
-  // Keyboard shortcuts (1-4 or A-D) for snappy desktop navigation — no animation delay
+  // Keyboard shortcuts (1-4 or A-D, arrows)
   useEffect(() => {
-    if (!started || submitting || !currentQuestion) return;
+    if (submitting || !currentQuestion) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -221,7 +216,6 @@ export function QuizEngineClient({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
-    started,
     submitting,
     currentQuestion,
     currentIndex,
@@ -230,268 +224,186 @@ export function QuizEngineClient({
     handleSelectOption,
   ]);
 
-  // Submitting / Ceremonial Scoring Screen
   if (submitting) {
     return (
-      <div className="min-h-[calc(100dvh-4rem)] flex items-center justify-center bg-[#0A0908] px-5 py-16">
-        <div className="max-w-lg text-center space-y-6 animate-reveal-plate">
-          <div
-            className="mx-auto flex h-14 w-14 items-center justify-center border"
-            style={{ borderColor: accentHex, color: accentHex }}
-          >
-            <Sparkles className="h-6 w-6 animate-ceremony-line" />
+      <div className="min-h-[calc(100svh-72px)] flex items-center justify-center bg-[#F3EFE8] px-6 py-16">
+        <div className="max-w-md text-center space-y-5">
+          <p className="font-mono text-xs text-[#9E3B24]">
+            Scoring twelve personality dimensions
+          </p>
+          <h1 className="font-display text-3xl sm:text-4xl leading-tight text-[#1D1B18]">
+            Preparing your {categoryName} result
+          </h1>
+          <div className="mx-auto h-[2px] w-40 overflow-hidden bg-[#1D1B18]/12">
+            <div className="h-full w-2/3 bg-[#9E3B24] animate-pulse" />
           </div>
-          <div className="space-y-2">
-            <p className="text-xs tracking-[0.18em] uppercase text-[#A89B87]">
-              Evaluating 12 Personality Dimensions
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl text-[#F4EFE6]">
-              Mapping your signature across {categoryName}
-            </h1>
-          </div>
-          <div className="mx-auto max-w-xs" style={{ color: accentHex }}>
-            <CulturalMotif variant={motifKey} className="w-full h-5" />
-          </div>
-          <p className="text-sm text-[#A59A89]">
-            Comparing your full answer pattern, computing secondary matches, and
-            preparing your unique shareable archive link.
+          <p className="text-sm text-[#66635F] leading-relaxed">
+            Matching your full answer pattern, finding secondary matches, and
+            creating your shareable result link.
           </p>
         </div>
       </div>
     );
   }
 
-  // Brief Intro Screen before Q1
-  if (!started) {
-    return (
-      <div className="min-h-[calc(100dvh-4rem)] flex items-center bg-[#0A0908] surface-grain py-14 px-5 sm:px-8">
-        <div className="relative z-10 mx-auto w-full max-w-3xl border border-[#2B251E] bg-[#12100E] p-7 sm:p-12 space-y-7">
-          {referredBy && (
-            <div className="border border-[#C69C4E]/40 bg-[#C69C4E]/10 px-4 py-3 text-xs leading-relaxed text-[#E7D4AE]">
-              Invited from a friend’s archetype reading ({referredBy}). Your
-              responses create your own independent result and unique link—your
-              friend’s reading will never be altered.
+  if (!currentQuestion) return null;
+
+  const selectedOptionId = answers[currentQuestion.id];
+  const formattedCurrent = String(currentIndex + 1).padStart(2, "0");
+  const formattedTotal = String(questions.length).padStart(2, "0");
+
+  return (
+    <div className="min-h-[calc(100svh-72px)] bg-[#F3EFE8] text-[#1D1B18] flex flex-col">
+      {/* Quiet top progress strip */}
+      <div className="border-b border-[#1D1B18]/10 bg-[#FAF8F3]">
+        <div className="mx-auto max-w-[780px] px-6 py-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 font-mono text-xs text-[#66635F]">
+            <span className="text-[#1D1B18] font-medium">{categoryName}</span>
+            <span>·</span>
+            <span>
+              Scenario {formattedCurrent} of {formattedTotal}
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline font-mono text-xs text-[#66635F]">
+              {progressPercent}%
+            </span>
+            {answeredCount > 0 && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 text-xs text-[#66635F] hover:text-[#9E3B24] cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Restart</span>
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="h-[2px] w-full bg-[#1D1B18]/10">
+          <div
+            className="h-full bg-[#9E3B24] transition-all duration-300"
+            style={{ width: `${Math.max(6, progressPercent)}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Main distraction-free scenario card */}
+      <div className="flex-1 flex items-center">
+        <div className="mx-auto w-full max-w-[780px] px-6 py-10 sm:py-14 space-y-8">
+          {referredBy && currentIndex === 0 && (
+            <div className="rounded-lg border border-[#1D1B18]/14 bg-[#E7E3DC] px-4 py-3 text-sm text-[#4E4B47]">
+              Taking your own fresh test — your friend’s shared result stays
+              untouched and you will receive your own unique link.
             </div>
           )}
 
           <div className="space-y-3">
-            <p
-              className="text-xs font-medium tracking-[0.14em] uppercase"
-              style={{ color: accentHex }}
-            >
-              {categorySubtitle}
+            <p className="font-mono text-xs text-[#9E3B24]">
+              {currentQuestion.scenarioContext} · Tap to continue
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#F4EFE6] leading-tight">
-              {categoryName} Personality Reading
-            </h1>
-          </div>
-
-          <div style={{ color: accentHex }}>
-            <CulturalMotif variant={motifKey} className="w-full h-5" />
-          </div>
-
-          <p className="text-base leading-relaxed text-[#C7BCAE]">
-            You will face{" "}
-            <strong className="font-medium text-[#F4EFE6]">
-              {questions.length} scenario-based choices
-            </strong>{" "}
-            assessing twelve dimensions of temperament, leadership, foresight,
-            craft, and conviction. Answer honestly according to what you
-            actually do—not what sounds impressive.
-          </p>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 border-y border-[#26201A] py-5 text-sm">
-            <div>
-              <p className="font-display text-xl text-[#DDB66A]">
-                {questions.length} Scenarios
-              </p>
-              <p className="text-xs text-[#9E9281] mt-0.5">
-                Takes roughly 3–5 minutes
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-xl text-[#DDB66A]">No Account</p>
-              <p className="text-xs text-[#9E9281] mt-0.5">
-                Zero personal identifiers collected
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-xl text-[#DDB66A]">
-                Shareable Card
-              </p>
-              <p className="text-xs text-[#9E9281] mt-0.5">
-                Unique link + WhatsApp Status image
-              </p>
-            </div>
-          </div>
-
-          <p className="text-xs leading-relaxed text-[#8E8374]">
-            {culturalNote} This is a reflective personality and cultural
-            storytelling experience, not a religious consultation.
-          </p>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center pt-1">
-            <button
-              type="button"
-              onClick={() => setStarted(true)}
-              className="btn-tactile inline-flex items-center justify-center gap-2.5 bg-[#C69C4E] px-7 py-4 text-xs font-semibold tracking-[0.14em] uppercase text-[#0A0908] hover:bg-[#DDB66A] cursor-pointer"
-            >
-              Begin Reading
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <Link
-              href="/mythologies"
-              className="btn-tactile inline-flex items-center justify-center border border-[#352E26] px-6 py-4 text-xs font-medium tracking-[0.12em] uppercase text-[#D8CEBE] hover:border-[#C69C4E]"
-            >
-              Switch Mythology
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const chosenOptionId = answers[currentQuestion.id];
-
-  return (
-    <div className="min-h-[calc(100dvh-4rem)] flex flex-col justify-between bg-[#0A0908] px-5 py-8 sm:px-8 sm:py-12">
-      <div className="mx-auto w-full max-w-3xl space-y-8">
-        {/* Top bar: Category + Progress */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between gap-4 text-xs">
-            <span className="font-medium text-[#C69C4E]">{categoryName}</span>
-            <div className="flex items-center gap-4 text-[#A59A89]">
-              <span>
-                Scenario {currentIndex + 1} of {questions.length}
-              </span>
-              <button
-                type="button"
-                onClick={handleReset}
-                title="Restart this reading"
-                className="inline-flex items-center gap-1 text-[#8D8273] hover:text-[#F4EFE6] transition-colors cursor-pointer"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Reset</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Crisp progress hairline */}
-          <div
-            role="progressbar"
-            aria-valuenow={progressPercent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="Assessment progress"
-            className="h-1 w-full bg-[#221D18] overflow-hidden"
-          >
-            <div
-              className="h-full transition-all duration-300"
-              style={{
-                width: `${progressPercent}%`,
-                backgroundColor: accentHex,
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Question Plate */}
-        <div
-          key={currentQuestion.id}
-          className="space-y-7 animate-reveal-plate"
-        >
-          <div className="space-y-3">
-            <p className="text-xs font-medium text-[#A89B87]">
-              {currentQuestion.scenarioContext}
-            </p>
-            <h1 className="font-display text-2xl sm:text-4xl font-medium leading-[1.2] text-[#F4EFE6]">
+            <h1 className="font-display text-[30px] sm:text-[38px] leading-[1.15] tracking-[-0.02em] text-[#1D1B18]">
               {currentQuestion.prompt}
             </h1>
           </div>
 
-          {/* 4 Scenario Answer Cards */}
-          <div className="grid grid-cols-1 gap-3.5">
+          <div
+            className="grid gap-3"
+            role="radiogroup"
+            aria-label={currentQuestion.prompt}
+          >
             {currentQuestion.options.map((option) => {
-              const selected = chosenOptionId === option.id;
+              const isSelected = selectedOptionId === option.id;
               return (
                 <button
                   key={option.id}
                   type="button"
+                  role="radio"
+                  aria-checked={isSelected}
                   onClick={() => handleSelectOption(option.id)}
-                  aria-pressed={selected}
-                  className={cn(
-                    "btn-tactile group flex w-full items-start gap-4 border p-5 text-left cursor-pointer",
-                    selected
-                      ? "border-[#C69C4E] bg-[#1E1913] text-[#F4EFE6]"
-                      : "border-[#2B251E] bg-[#13110F] text-[#D4CBB9] hover:border-[#5C4E3C] hover:bg-[#191612]",
-                  )}
+                  className={`group grid grid-cols-[32px_1fr] items-center gap-4 rounded-xl border px-5 py-4 sm:py-5 text-left transition-all cursor-pointer ${
+                    isSelected
+                      ? "border-[#9E3B24] bg-[#F7ECE6] text-[#1D1B18]"
+                      : "border-[#1D1B18]/14 bg-[#FAF8F3] text-[#1D1B18] hover:border-[#1D1B18]/35 hover:bg-white"
+                  }`}
                 >
                   <span
-                    className={cn(
-                      "flex h-7 w-7 shrink-0 items-center justify-center border text-xs font-semibold transition-colors mt-0.5",
-                      selected
-                        ? "border-[#C69C4E] bg-[#C69C4E] text-[#0A0908]"
-                        : "border-[#3B3329] text-[#A89B87] group-hover:border-[#C69C4E]/60 group-hover:text-[#DDB66A]",
-                    )}
+                    className={`grid h-7 w-7 place-items-center rounded-[5px] border font-mono text-xs transition-colors ${
+                      isSelected
+                        ? "border-[#9E3B24] bg-[#9E3B24] text-[#F3EFE8]"
+                        : "border-[#1D1B18]/20 bg-white text-[#66635F] group-hover:border-[#1D1B18]/45"
+                    }`}
                   >
                     {option.label}
                   </span>
-                  <span className="text-sm sm:text-base leading-relaxed">
+                  <span className="text-[16px] sm:text-[17px] leading-snug">
                     {option.text}
                   </span>
                 </button>
               );
             })}
           </div>
-        </div>
 
-        {error && (
-          <div
-            role="alert"
-            className="border border-[#8C2D2D] bg-[#8C2D2D]/15 px-4 py-3 text-sm text-[#F2C6C6]"
-          >
-            {error}
+          {error && (
+            <div
+              role="alert"
+              className="rounded-lg border border-[#9E3B24]/40 bg-[#F7ECE6] px-4 py-3 text-sm text-[#9E3B24]"
+            >
+              {error}
+            </div>
+          )}
+
+          {/* Bottom navigation controls */}
+          <div className="flex items-center justify-between pt-2 border-t border-[#1D1B18]/10">
+            <button
+              type="button"
+              onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
+              disabled={currentIndex === 0}
+              className="btn-secondary h-11 px-4 text-sm disabled:opacity-40 disabled:pointer-events-none"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Previous</span>
+            </button>
+
+            <span className="hidden sm:inline font-mono text-xs text-[#66635F]">
+              Keys A–D or 1–4
+            </span>
+
+            {currentIndex < questions.length - 1 ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentIndex((prev) =>
+                    Math.min(questions.length - 1, prev + 1),
+                  )
+                }
+                disabled={!selectedOptionId}
+                className="btn-primary h-11 px-5 text-sm disabled:opacity-40 disabled:pointer-events-none"
+              >
+                <span>Next</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void handleSubmit(answers)}
+                disabled={!allAnswered}
+                className="btn-primary h-11 px-5 text-sm disabled:opacity-40 disabled:pointer-events-none"
+              >
+                <span>See my match</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
           </div>
-        )}
-      </div>
 
-      {/* Bottom Controls */}
-      <div className="mx-auto mt-10 flex w-full max-w-3xl items-center justify-between border-t border-[#241F1A] pt-6 safe-bottom">
-        <button
-          type="button"
-          onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-          disabled={currentIndex === 0}
-          className="btn-tactile inline-flex items-center gap-2 border border-[#302922] px-4 py-2.5 text-xs font-medium tracking-[0.1em] uppercase text-[#C9C0B1] disabled:opacity-35 disabled:cursor-not-allowed hover:border-[#C69C4E] cursor-pointer"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Previous
-        </button>
-
-        <p className="hidden sm:block text-xs text-[#7D7366]">
-          Keys A–D or 1–4 select an option
-        </p>
-
-        {currentIndex < questions.length - 1 ? (
-          <button
-            type="button"
-            onClick={() => setCurrentIndex((prev) => prev + 1)}
-            disabled={!chosenOptionId}
-            className="btn-tactile inline-flex items-center gap-2 border border-[#C69C4E] px-5 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#DDB66A] disabled:opacity-35 disabled:cursor-not-allowed hover:bg-[#C69C4E] hover:text-[#0A0908] cursor-pointer"
-          >
-            Next
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => void handleSubmit(answers)}
-            disabled={!allAnswered}
-            className="btn-tactile inline-flex items-center gap-2 bg-[#C69C4E] px-6 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#0A0908] disabled:opacity-35 disabled:cursor-not-allowed hover:bg-[#DDB66A] cursor-pointer"
-          >
-            Reveal Archetype
-            <Sparkles className="h-3.5 w-3.5" />
-          </button>
-        )}
+          <p className="text-xs text-[#66635F] text-center">
+            Cultural personality storytelling for entertainment — not a religious
+            determination.{" "}
+            <Link href="/mythologies" className="underline hover:text-[#1D1B18]">
+              Switch mythology
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
